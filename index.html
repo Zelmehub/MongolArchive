@@ -1749,7 +1749,12 @@ GITHUB PAGES DEPLOYMENT:
 
     // Determine active article
     const filtered = activeEraFilter ? db.articles.filter(a => a.era === activeEraFilter) : db.articles;
-    let article = activeArticleSlug ? db.articles.find(a => a.slug === activeArticleSlug) : null;
+    let article = activeArticleSlug ? db.articles.find(a =>
+      a.slug === activeArticleSlug ||
+      a.id === activeArticleSlug ||
+      (a.slug || '').toLowerCase() === activeArticleSlug.toLowerCase() ||
+      (a.title || '').toLowerCase() === activeArticleSlug.toLowerCase()
+    ) : null;
 
     if (!article) {
       tocList.innerHTML = `<li style="font-size:12px;color:var(--text-muted);padding:4px 8px;">—</li>`;
