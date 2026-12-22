@@ -61,6 +61,10 @@ GITHUB PAGES DEPLOYMENT:
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#9a6e1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MongolArchive">
 <title>MongolArchive — Монголын Түүхийн Нэвтэрхий Толь</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Mongolian&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
@@ -636,6 +640,195 @@ GITHUB PAGES DEPLOYMENT:
     .chat-members { display: none; }
     .form-row { grid-template-columns: 1fr; }
     .auth-area .btn-label { display: none; }
+  }
+  /* ===== Dark Mode ===== */
+  :root[data-theme="dark"] {
+    --bg: #0f1419;
+    --surface: #171d24;
+    --surface-alt: #1f2730;
+    --border: #2f3b47;
+    --border-light: #252f39;
+    --text: #e6edf3;
+    --text-muted: #919dab;
+    --primary: #58a6ff;
+    --primary-hover: #79b8ff;
+    --gold: #d4a74a;
+    --gold-bg: #262013;
+    --red-link: #f87171;
+  }
+  :root[data-theme="dark"] .nav-tab.active,
+  :root[data-theme="dark"] .sidebar-link.active,
+  :root[data-theme="dark"] .channel-item.active {
+    background: #1c2c42;
+  }
+  :root[data-theme="dark"] .article-body blockquote {
+    color: #f3e6c6;
+  }
+  :root[data-theme="dark"] .infobox-header {
+    color: #f3e6c6;
+  }
+  :root[data-theme="dark"] .infobox-vertical-wrap {
+    background: #1d1911;
+  }
+  :root[data-theme="dark"] .toast {
+    background: #e6edf3;
+    color: #0f1419;
+  }
+
+  /* ===== Theme Toggle Button ===== */
+  .theme-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  /* ===== Mobile Drawer Backdrop ===== */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 940;
+    display: none;
+  }
+  .drawer-backdrop.open { display: block; }
+
+  /* ===== Image Lightbox ===== */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 3500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 92vh;
+    border-radius: 8px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+  .article-body img, .infobox-img-wrap img, .chat-msg-img {
+    cursor: zoom-in;
+  }
+
+  /* ===== Back to Top ===== */
+  .btn-top {
+    position: fixed;
+    right: 16px;
+    bottom: 24px;
+    z-index: 900;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    display: none;
+    font-size: 16px;
+  }
+  .btn-top.show { display: grid; place-items: center; }
+
+  /* ===== Horizontal Scrollable Admin Tables ===== */
+  .admin-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  /* ===== Enhanced Mobile Support (< 768px) ===== */
+  @media (max-width: 768px) {
+    :root { --nav-h: 54px; --bottom-nav-h: 58px; }
+
+    body {
+      padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Prevent iOS Safari auto-zoom on form focus */
+    input, select, textarea { font-size: 16px !important; }
+
+    .topbar { gap: 8px; padding: 0 10px; }
+    .brand span { font-size: 14px; }
+    .search-wrap { flex: 1; min-width: 0; }
+    .search-input { padding: 6px 10px 6px 28px; }
+
+    /* Convert top nav tabs into native-style sticky bottom navigation */
+    .nav-tabs {
+      display: flex !important;
+      position: fixed;
+      top: auto;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+      padding: 4px 6px env(safe-area-inset-bottom, 4px);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: none;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 1100;
+      margin-left: 0;
+      flex-wrap: nowrap;
+    }
+    .nav-tab {
+      flex: 1;
+      text-align: center;
+      padding: 8px 4px;
+      font-size: 11px;
+      line-height: 1.2;
+      white-space: normal;
+      border-radius: 8px;
+    }
+
+    /* Article & Typography */
+    .article-title { font-size: 24px; }
+    .article-body { font-size: 15.5px; }
+
+    /* Chat uses 100dvh so mobile keyboard never hides input */
+    .chat-layout {
+      height: calc(100dvh - var(--nav-h) - var(--bottom-nav-h) - env(safe-area-inset-bottom, 0px));
+      min-height: 0;
+    }
+    .chat-composer { padding: 8px 10px; gap: 6px; }
+    .chat-msg-img { max-width: 100%; }
+
+    /* Map height fits cleanly between header and bottom nav */
+    .map-container { padding: 10px 12px; }
+    #history-map {
+      height: calc(100dvh - var(--nav-h) - var(--bottom-nav-h) - 90px);
+      min-height: 360px;
+    }
+
+    /* Full-screen touch-friendly modals on mobile */
+    .modal-backdrop { padding: 0; align-items: flex-end; }
+    .modal, .modal.modal-xl {
+      max-width: 100%;
+      width: 100%;
+      max-height: 94dvh;
+      border-radius: 14px 14px 0 0;
+    }
+    .admin-tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 10px;
+    }
+    .admin-tab { white-space: nowrap; flex-shrink: 0; }
+
+    /* Move back-to-top button above bottom nav */
+    .btn-top { bottom: calc(var(--bottom-nav-h) + 14px); right: 12px; }
+    .footer { display: none; }
   }
 </style>
 </head>
@@ -2436,6 +2629,104 @@ GITHUB PAGES DEPLOYMENT:
     renderAll();
     handleHash();
   })();
+})();
+</script>
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+<button class="btn-top" id="btn-top" aria-label="Дээш">↑</button>
+
+<script>
+  (() => {
+  // 1. Dark Mode Toggle (saved in localStorage)
+  const authArea = document.getElementById('auth-area');
+  const themeBtn = document.createElement('button');
+  themeBtn.type = 'button';
+  themeBtn.className = 'theme-toggle';
+  themeBtn.title = 'Гэрэл / Харанхуй горим';
+  const applyTheme = (t) => {
+    document.documentElement.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('mongolarchive_theme', t);
+  };
+  applyTheme(localStorage.getItem('mongolarchive_theme') || 'light');
+  themeBtn.onclick = () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  };
+  authArea?.parentNode?.insertBefore(themeBtn, authArea);
+
+  // 2. Mobile Drawer Backdrop (tap outside to close)
+  const backdrop = document.getElementById('drawer-backdrop');
+  const closeDrawers = () => {
+    document.getElementById('wiki-sidebar')?.classList.remove('drawer-open');
+    document.getElementById('chat-sidebar')?.classList.remove('drawer-open');
+    backdrop?.classList.remove('open');
+  };
+  document.getElementById('btn-hamburger')?.addEventListener('click', () => {
+    setTimeout(() => {
+      const open =
+        document.getElementById('wiki-sidebar')?.classList.contains('drawer-open') ||
+        document.getElementById('chat-sidebar')?.classList.contains('drawer-open');
+      backdrop?.classList.toggle('open', !!open);
+    }, 0);
+  });
+  backdrop?.addEventListener('click', closeDrawers);
+  document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', closeDrawers));
+
+  // 3. Mobile Hidden Admin Trigger: Triple-tap the M logo
+  let logoTaps = 0, logoTimer = null;
+  document.querySelector('.brand-mark')?.addEventListener('click', (e) => {
+    logoTaps++;
+    clearTimeout(logoTimer);
+    if (logoTaps >= 3) {
+      e.stopPropagation();
+      logoTaps = 0;
+      document.dispatchEvent(new KeyboardEvent('keydown', { ctrlKey: true, shiftKey: true, key: 'A' }));
+    } else {
+      logoTimer = setTimeout(() => { logoTaps = 0; }, 550);
+    }
+  });
+
+  // 4. Image Lightbox (click/tap any article, infobox, or chat image)
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest('.article-body img, .infobox-img-wrap img, .chat-msg-img');
+    if (img && img.src) {
+      lbImg.src = img.src;
+      lb.classList.add('open');
+    }
+  });
+  lb?.addEventListener('click', () => lb.classList.remove('open'));
+
+  // 5. Keyboard Shortcuts ('/' focus search, 'Escape' close modals/lightbox)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) {
+      e.preventDefault();
+      document.getElementById('global-search')?.focus();
+    }
+    if (e.key === 'Escape') {
+      lb?.classList.remove('open');
+      closeDrawers();
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+    }
+  });
+
+  // 6. Back-to-Top Button
+  const btnTop = document.getElementById('btn-top');
+  window.addEventListener('scroll', () => {
+    btnTop?.classList.toggle('show', window.scrollY > 320);
+  }, { passive: true });
+  btnTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // 7. Dynamic Browser Tab Title on Hash Navigation
+  const updateTitle = () => {
+    const h1 = document.querySelector('#article-main .article-title');
+    document.title = h1 && location.hash.startsWith('#article/') && location.hash.length > 9
+      ? `${h1.textContent} — MongolArchive`
+      : 'MongolArchive — Монголын Түүхийн Нэвтэрхий Толь';
+  };
+  window.addEventListener('hashchange', () => setTimeout(updateTitle, 60));
 })();
 </script>
 </body>
