@@ -1743,7 +1743,7 @@ GITHUB PAGES DEPLOYMENT:
           return `<li><a class="sidebar-link ${activeEraFilter === e.name ? 'active' : ''}" data-era="${escHtml(e.name)}">${escHtml(e.name)} (${cnt})</a></li>`;
         }).join('');
       eraList.querySelectorAll('.sidebar-link').forEach(a => {
-        a.onclick = () => { activeEraFilter = a.dataset.era || null; activeArticleSlug = null; renderEncyclopedia(); };
+        a.onclick = () => { activeEraFilter = a.dataset.era || null; activeArticleSlug = null; if (location.hash !== '#article/') location.hash = '#article/'; renderEncyclopedia(); };
       });
     }
 
