@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<!--
+================================================================================
+MONGOLARCHIVE — GitHub Pages Static App + C++ Wasm + Triple-Mode Storage
+================================================================================
+
+OPTIONAL FIREBASE v10+ FIRESTORE SECURITY RULES
+Paste these exact rules into Firebase Console -> Firestore Database -> Rules:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null &&
+             request.auth.token.email == "zelmetuvshin@gmail.com";
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    match /articles/{articleId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /eras/{eraId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /pins/{pinId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /channels/{channelId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /messages/{messageId} {
+      allow read: if true;
+      allow create: if isSignedIn();
+      allow update, delete: if isAdmin() ||
+        (isSignedIn() && resource.data.userId == request.auth.uid);
+    }
+    match /users/{userId} {
+      allow read: if true;
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if isAdmin() || (isSignedIn() && request.auth.uid == userId);
+      allow delete: if isAdmin();
+    }
+  }
+}
+
+GITHUB PAGES DEPLOYMENT:
+1. Upload `index.html` (and optionally compiled `engine.js` + `engine.wasm`)
+   to your repository root.
+2. Enable GitHub Pages from Settings -> Pages -> Deploy from branch (`main`).
+3. Hidden Admin Login: Press Ctrl+Shift+A (Cmd+Shift+A on Mac) or triple-click
+   the footer copyright text.
+================================================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MongolArchive — Монголын Түүхийн Нэвтэрхий Толь</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Mongolian&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --surface-alt: #f2f3f5;
+    --border: #d0d7de;
+    --border-light: #e6eaee;
+    --text: #1f2328;
+    --text-muted: #59636e;
+    --primary: #3366cc;
+    --primary-hover: #254fa3;
+    --gold: #9a6e1f;
+    --gold-bg: #fbf6eb;
+    --red-link: #b91c1c;
+    --danger: #cf222e;
+    --success: #1a7f37;
+    --role-admin: #9b1c1c;
+    --role-historian: #7c4d00;
+    --role-researcher: #1d4ed8;
+    --role-hero: #0f766e;
+    --role-member: #4b5563;
+    --nav-h: 58px;
+    --radius: 8px;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-serif: 'Noto Serif', Georgia, serif;
+    --font-mongol: 'Noto Sans Mongolian', 'Mongolian Baiti', serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    height: 100%;
+    line-height: 1.55;
+  }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, input, select, textarea { font-family: inherit; }
+
+  /* Top Navigation Bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 1000;
+    height: var(--nav-h);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 16px;
+  }
+  .hamburger {
+    display: none;
+    background: none; border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 9px;
+    cursor: pointer; font-size: 16px; color: var(--text);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 16px; color: var(--text);
+    white-space: nowrap; cursor: pointer;
+  }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 6px;
+    background: linear-gradient(135deg, var(--gold), #6b470c);
+    color: #fff; display: grid; place-items: center;
+    font-family: var(--font-serif); font-size: 15px;
+  }
+  .status-pills {
+    display: flex; align-items: center; gap: 4px;
+  }
+  .pill {
+    font-size: 10px; font-weight: 600;
+    padding: 2px 6px; border-radius: 999px;
+    border: 1px solid var(--border-light);
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .pill.wasm { background: #eef4ff; color: #1d4ed8; border-color: #c7d9ff; }
+  .pill.cloud { background: #ecfdf3; color: #027a48; border-color: #abefc6; }
+  .pill.cppdb { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+
+  /* Global Search */
+  .search-wrap {
+    position: relative;
+    flex: 1; max-width: 340px; min-width: 140px;
+  }
+  .search-input {
+    width: 100%; padding: 7px 12px 7px 32px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    font-size: 13px; color: var(--text);
+    outline: none; transition: border-color .15s, background .15s;
+  }
+  .search-input:focus { border-color: var(--primary); background: var(--surface); }
+  .search-icon {
+    position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    font-size: 13px; color: var(--text-muted); pointer-events: none;
+  }
+  .search-results {
+    position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-height: 360px; overflow-y: auto;
+    display: none; z-index: 1200;
+  }
+  .search-results.open { display: block; }
+  .search-item {
+    padding: 9px 12px; cursor: pointer;
+    border-bottom: 1px solid var(--border-light);
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .search-item:last-child { border-bottom: none; }
+  .search-item:hover { background: var(--bg); }
+  .search-item-title { font-weight: 600; font-size: 13px; color: var(--primary); }
+  .search-item-meta { font-size: 11px; color: var(--text-muted); display: flex; gap: 8px; }
+
+  /* Nav Tabs */
+  .nav-tabs {
+    display: flex; align-items: center; gap: 4px; margin-left: auto;
+  }
+  .nav-tab {
+    background: none; border: none;
+    padding: 7px 11px; border-radius: 6px;
+    font-size: 13px; font-weight: 500;
+    color: var(--text-muted); cursor: pointer;
+    white-space: nowrap; transition: background .15s, color .15s;
+  }
+  .nav-tab:hover { background: var(--surface-alt); color: var(--text); }
+  .nav-tab.active {
+    background: #eef4ff; color: var(--primary); font-weight: 600;
+  }
+
+  /* Auth Area */
+  .auth-area {
+    display: flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+    padding: 6px 12px; border-radius: 6px;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: background .15s, border-color .15s;
+  }
+  .btn:hover { background: var(--surface-alt); }
+  .btn-primary {
+    background: var(--primary); border-color: var(--primary); color: #fff;
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-danger {
+    background: var(--danger); border-color: var(--danger); color: #fff;
+  }
+  .btn-gold {
+    background: var(--gold); border-color: var(--gold); color: #fff;
+  }
+  .btn-sm { padding: 4px 8px; font-size: 12px; }
+
+  .user-chip {
+    display: flex; align-items: center; gap: 7px;
+    padding: 3px 9px 3px 4px;
+    border: 1px solid var(--border); border-radius: 999px;
+    background: var(--surface); cursor: pointer; font-size: 12px;
+  }
+  .avatar {
+    width: 26px; height: 26px; border-radius: 50%;
+    display: inline-grid; place-items: center;
+    color: #fff; font-weight: 700; font-size: 11px;
+    flex-shrink: 0;
+  }
+  .avatar-lg { width: 36px; height: 36px; font-size: 14px; }
+
+  .role-badge {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    padding: 1px 6px; border-radius: 999px; color: #fff;
+  }
+  .role-Админ { background: var(--role-admin); }
+  .role-Түүхч { background: var(--role-historian); }
+  .role-Судлаач { background: var(--role-researcher); }
+  .role-Баатар { background: var(--role-hero); }
+  .role-Гишүүн { background: var(--role-member); }
+
+  /* Layout Container */
+  .app-main {
+    min-height: calc(100vh - var(--nav-h) - 52px);
+    display: flex; flex-direction: column;
+  }
+  .view-section { display: none; flex: 1; }
+  .view-section.active { display: flex; flex-direction: column; }
+
+  /* Encyclopedia 3-Column Wikipedia Layout */
+  .wiki-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr) 290px;
+    gap: 20px;
+    max-width: 1440px; width: 100%;
+    margin: 0 auto; padding: 20px;
+    flex: 1;
+  }
+  .wiki-sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 14px;
+    align-self: start;
+    position: sticky; top: calc(var(--nav-h) + 16px);
+    max-height: calc(100vh - var(--nav-h) - 36px);
+    overflow-y: auto;
+  }
+  .sidebar-title {
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .04em;
+    color: var(--text-muted); margin: 0 0 8px;
+    padding-bottom: 5px; border-bottom: 1px solid var(--border-light);
+  }
+  .sidebar-list { list-style: none; padding: 0; margin: 0 0 16px; }
+  .sidebar-list li { margin: 2px 0; }
+  .sidebar-link {
+    display: block; padding: 5px 8px; border-radius: 5px;
+    font-size: 13px; color: var(--text); cursor: pointer;
+  }
+  .sidebar-link:hover { background: var(--bg); text-decoration: none; color: var(--primary); }
+  .sidebar-link.active { background: #eef4ff; color: var(--primary); font-weight: 600; }
+  .sidebar-link.toc-h3 { padding-left: 20px; font-size: 12px; color: var(--text-muted); }
+
+  .wiki-content {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 26px 32px;
+    min-width: 0;
+  }
+  .article-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px; margin-bottom: 18px;
+  }
+  .article-title {
+    font-family: var(--font-serif);
+    font-size: 30px; margin: 0 0 6px; line-height: 1.25;
+  }
+  .article-meta {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    font-size: 12px; color: var(--text-muted);
+  }
+  .era-badge {
+    background: var(--gold-bg); color: var(--gold);
+    border: 1px solid #e7d4a7;
+    padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11px;
+  }
+  .year-badge {
+    background: #eef4ff; color: var(--primary);
+    padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11px;
+  }
+  .article-body { font-size: 15px; line-height: 1.72; }
+  .article-body h2 {
+    font-family: var(--font-serif); font-size: 21px;
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 4px; margin: 24px 0 10px;
+  }
+  .article-body h3 { font-size: 17px; margin: 18px 0 8px; }
+  .article-body blockquote {
+    margin: 14px 0; padding: 10px 16px;
+    border-left: 3px solid var(--gold);
+    background: var(--gold-bg); border-radius: 0 6px 6px 0;
+    color: #3d2e14;
+  }
+  .article-body figure {
+    margin: 16px 0; padding: 8px;
+    background: var(--bg); border: 1px solid var(--border-light);
+    border-radius: 6px; text-align: center;
+  }
+  .article-body figure img {
+    max-width: 100%; max-height: 360px; border-radius: 4px;
+  }
+  .article-body figcaption {
+    font-size: 12px; color: var(--text-muted); margin-top: 6px;
+  }
+  .wikilink-missing { color: var(--red-link); border-bottom: 1px dashed var(--red-link); }
+  .references-box {
+    margin-top: 28px; padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--text-muted);
+  }
+  .references-box h2 { font-size: 16px; color: var(--text); margin: 0 0 8px; }
+
+  /* Wikipedia Right Infobox */
+  .wiki-infobox {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    align-self: start;
+    position: sticky; top: calc(var(--nav-h) + 16px);
+  }
+  .infobox-header {
+    background: var(--gold-bg);
+    border-bottom: 1px solid #e7d4a7;
+    padding: 10px 14px;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-weight: 700; font-size: 16px; color: #4a350f;
+  }
+  .infobox-vertical-wrap {
+    display: flex; justify-content: center; padding: 10px 12px 2px;
+    border-bottom: 1px solid var(--border-light);
+    background: #fffdf8;
+  }
+  .vertical-mongol {
+    font-family: var(--font-mongol);
+    writing-mode: vertical-lr;
+    text-orientation: mixed;
+    font-size: 20px; line-height: 1.5;
+    color: var(--gold); max-height: 130px;
+  }
+  .infobox-img-wrap { padding: 10px; text-align: center; border-bottom: 1px solid var(--border-light); }
+  .infobox-img-wrap img { max-width: 100%; border-radius: 4px; max-height: 260px; object-fit: cover; }
+  .infobox-caption { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
+  .infobox-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .infobox-table th, .infobox-table td {
+    padding: 7px 10px; border-bottom: 1px solid var(--border-light);
+    vertical-align: top; text-align: left;
+  }
+  .infobox-table th { width: 42%; background: var(--bg); color: var(--text-muted); font-weight: 600; }
+  .infobox-nav {
+    display: flex; justify-content: space-between; gap: 6px;
+    padding: 10px; background: var(--bg);
+  }
+  .infobox-nav button { flex: 1; font-size: 11px; padding: 6px 4px; }
+
+  /* Empty States */
+  .empty-state {
+    text-align: center; padding: 48px 20px; color: var(--text-muted);
+    background: var(--surface); border: 1px dashed var(--border);
+    border-radius: var(--radius); margin: 16px auto; max-width: 560px; width: 100%;
+  }
+  .empty-icon { font-size: 38px; margin-bottom: 10px; opacity: .7; }
+  .empty-state h3 { margin: 0 0 6px; color: var(--text); font-size: 17px; }
+  .empty-state p { margin: 0; font-size: 13.5px; }
+
+  /* Timeline View */
+  .timeline-container {
+    max-width: 920px; width: 100%; margin: 0 auto; padding: 24px 20px;
+  }
+  .timeline-spine {
+    position: relative; padding-left: 28px;
+    border-left: 3px solid #e0d2b1; margin-top: 16px;
+  }
+  .timeline-card {
+    position: relative; background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 14px 18px; margin-bottom: 16px;
+    cursor: pointer; transition: transform .12s, box-shadow .12s, border-color .12s;
+  }
+  .timeline-card:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+    border-color: var(--gold);
+  }
+  .timeline-card::before {
+    content: ""; position: absolute; left: -36px; top: 18px;
+    width: 13px; height: 13px; border-radius: 50%;
+    background: var(--gold); border: 3px solid var(--bg);
+  }
+  .timeline-card-head {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px;
+  }
+  .timeline-year {
+    font-weight: 700; font-size: 13px; color: var(--gold);
+    background: var(--gold-bg); padding: 2px 9px; border-radius: 999px;
+  }
+  .timeline-card h3 { margin: 2px 0 4px; font-size: 16px; color: var(--primary); }
+  .timeline-excerpt { margin: 0; font-size: 13px; color: var(--text-muted); }
+
+  /* Map View */
+  .map-container {
+    flex: 1; display: flex; flex-direction: column; padding: 16px 20px; max-width: 1440px; width: 100%; margin: 0 auto;
+  }
+  #history-map {
+    width: 100%; height: calc(100vh - var(--nav-h) - 165px);
+    min-height: 460px; border-radius: var(--radius);
+    border: 1px solid var(--border); z-index: 1;
+  }
+  .popup-card { min-width: 190px; }
+  .popup-card img { width: 100%; max-height: 110px; object-fit: cover; border-radius: 4px; margin-bottom: 6px; }
+  .popup-card h4 { margin: 0 0 4px; font-size: 14px; }
+  .popup-card p { margin: 0 0 8px; font-size: 12px; color: #555; }
+
+  /* Discord-Style Chat View */
+  .chat-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr) 230px;
+    height: calc(100vh - var(--nav-h) - 52px);
+    min-height: 520px;
+    background: var(--surface);
+    border-top: 1px solid var(--border-light);
+  }
+  .chat-sidebar, .chat-members {
+    background: var(--surface-alt);
+    border-right: 1px solid var(--border-light);
+    padding: 12px; overflow-y: auto;
+  }
+  .chat-members { border-right: none; border-left: 1px solid var(--border-light); }
+  .channel-item {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 10px; border-radius: 6px;
+    cursor: pointer; font-size: 13.5px; color: var(--text-muted); margin-bottom: 2px;
+  }
+  .channel-item:hover { background: #e3e6ea; color: var(--text); }
+  .channel-item.active { background: #dbe3f5; color: var(--primary); font-weight: 600; }
+
+  .chat-main { display: flex; flex-direction: column; min-width: 0; }
+  .chat-header {
+    padding: 12px 16px; border-bottom: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .chat-header h3 { margin: 0; font-size: 15px; }
+  .chat-feed {
+    flex: 1; overflow-y: auto; padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .chat-msg {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 4px 6px; border-radius: 6px;
+  }
+  .chat-msg:hover { background: var(--bg); }
+  .chat-msg-body { flex: 1; min-width: 0; }
+  .chat-msg-meta {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px;
+  }
+  .chat-msg-user { font-weight: 600; color: var(--text); }
+  .chat-msg-time { color: var(--text-muted); font-size: 11px; }
+  .chat-msg-text { font-size: 13.5px; margin-top: 2px; word-break: break-word; }
+  .chat-msg-img {
+    display: block; margin-top: 6px; max-width: 300px; max-height: 210px;
+    border-radius: 6px; border: 1px solid var(--border-light);
+  }
+  .chat-composer {
+    padding: 12px 16px; border-top: 1px solid var(--border-light);
+    display: flex; gap: 8px; align-items: center; background: var(--bg);
+  }
+  .chat-composer input {
+    flex: 1; padding: 9px 12px; border: 1px solid var(--border);
+    border-radius: 6px; font-size: 13.5px; outline: none;
+  }
+  .chat-composer input:focus { border-color: var(--primary); }
+  .member-group-title {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    color: var(--text-muted); margin: 12px 0 6px;
+  }
+  .member-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 4px 2px; font-size: 13px;
+  }
+
+  /* Footer */
+  .footer {
+    height: 52px; border-top: 1px solid var(--border-light);
+    background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--text-muted);
+    user-select: none; padding: 0 16px;
+  }
+  #footer-copy { cursor: default; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
+    display: none; align-items: center; justify-content: center;
+    z-index: 2000; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface); border-radius: 10px;
+    width: 100%; max-width: 460px; max-height: 92vh;
+    overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    border: 1px solid var(--border);
+  }
+  .modal.modal-xl { max-width: 1020px; }
+  .modal-header {
+    padding: 14px 18px; border-bottom: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-header h3 { margin: 0; font-size: 16px; }
+  .modal-close {
+    background: none; border: none; font-size: 20px;
+    cursor: pointer; color: var(--text-muted); line-height: 1;
+  }
+  .modal-body { padding: 16px 18px; }
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--text-muted); }
+  .form-control {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+    border-radius: 6px; font-size: 13.5px; background: var(--surface);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Admin Tabs */
+  .admin-tabs {
+    display: flex; gap: 4px; flex-wrap: wrap;
+    padding: 10px 18px; background: var(--bg);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .admin-tab {
+    border: 1px solid transparent; background: none;
+    padding: 6px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 500;
+    cursor: pointer; color: var(--text-muted);
+  }
+  .admin-tab.active {
+    background: var(--surface); border-color: var(--border);
+    color: var(--primary); font-weight: 600;
+  }
+  .admin-pane { display: none; }
+  .admin-pane.active { display: block; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 4px;
+    margin-bottom: 6px; padding: 6px;
+    background: var(--bg); border: 1px solid var(--border-light); border-radius: 6px;
+  }
+  .kv-row {
+    display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; margin-bottom: 6px;
+  }
+  .admin-table {
+    width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px;
+  }
+  .admin-table th, .admin-table td {
+    padding: 8px 10px; border-bottom: 1px solid var(--border-light); text-align: left;
+  }
+  .admin-table th { background: var(--bg); font-size: 11.5px; color: var(--text-muted); }
+  #picker-map { height: 220px; width: 100%; border-radius: 6px; border: 1px solid var(--border); margin: 8px 0; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; z-index: 3000;
+    background: #1f2328; color: #fff; padding: 10px 16px;
+    border-radius: 8px; font-size: 13px; box-shadow: var(--shadow);
+    opacity: 0; transform: translateY(10px); transition: all .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Responsive Mobile (< 768px) */
+  @media (max-width: 1024px) {
+    .wiki-layout { grid-template-columns: 200px minmax(0, 1fr); }
+    .wiki-infobox { grid-column: 1 / -1; position: static; }
+  }
+  @media (max-width: 768px) {
+    .hamburger { display: inline-flex; }
+    .status-pills { display: none; }
+    .nav-tabs { display: none; position: fixed; top: var(--nav-h); left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px; z-index: 999; flex-wrap: wrap; }
+    .nav-tabs.mobile-open { display: flex; }
+    .search-wrap { max-width: none; }
+    .wiki-layout { grid-template-columns: 1fr; padding: 12px; gap: 12px; }
+    .wiki-sidebar {
+      display: none; position: fixed; top: var(--nav-h); left: 0; bottom: 0;
+      width: 260px; z-index: 950; border-radius: 0; box-shadow: var(--shadow);
+    }
+    .wiki-sidebar.drawer-open { display: block; }
+    .wiki-content { padding: 18px 16px; }
+    .chat-layout { grid-template-columns: 1fr; height: auto; min-height: calc(100vh - var(--nav-h) - 52px); }
+    .chat-sidebar {
+      display: none; position: fixed; top: var(--nav-h); left: 0; bottom: 0;
+      width: 250px; z-index: 950; box-shadow: var(--shadow);
+    }
+    .chat-sidebar.drawer-open { display: block; }
+    .chat-members { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .auth-area .btn-label { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION BAR -->
+<header class="topbar">
+  <button class="hamburger" id="btn-hamburger" aria-label="Цэс">☰</button>
+  <div class="brand" id="brand-home">
+    <div class="brand-mark">М</div>
+    <span>MongolArchive</span>
+  </div>
+  <div class="status-pills">
+    <span class="pill" id="pill-engine">JS Engine</span>
+    <span class="pill" id="pill-storage">Local</span>
+  </div>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="global-search" class="search-input" placeholder="Түүхээс хайх..." autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+  </div>
+
+  <nav class="nav-tabs" id="nav-tabs">
+    <button class="nav-tab active" data-view="encyclopedia">Нэвтэрхий толь</button>
+    <button class="nav-tab" data-view="timeline">Он цагийн хэлхээс</button>
+    <button class="nav-tab" data-view="map">Түүхэн газрын зураг</button>
+    <button class="nav-tab" data-view="chat">Хэлэлцүүлэг</button>
+  </nav>
+
+  <div class="auth-area" id="auth-area"></div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="app-main">
+
+  <!-- 1. ENCYCLOPEDIA VIEW -->
+  <section class="view-section active" id="view-encyclopedia">
+    <div class="wiki-layout">
+      <aside class="wiki-sidebar" id="wiki-sidebar">
+        <div class="sidebar-title">Түүхэн үеүүд</div>
+        <ul class="sidebar-list" id="era-list"></ul>
+        <div class="sidebar-title">Агуулга</div>
+        <ul class="sidebar-list" id="toc-list"></ul>
+      </aside>
+      <article class="wiki-content" id="article-main"></article>
+      <aside class="wiki-infobox" id="article-infobox" style="display:none;"></aside>
+    </div>
+  </section>
+
+  <!-- 2. TIMELINE VIEW -->
+  <section class="view-section" id="view-timeline">
+    <div class="timeline-container">
+      <h2 style="font-family:var(--font-serif);margin:0 0 4px;">Он цагийн хэлхээс</h2>
+      <p style="margin:0;color:var(--text-muted);font-size:13.5px;">Монголын түүхэн үйл явдлуудын он дараалал (МЭӨ–МЭ).</p>
+      <div id="timeline-content"></div>
+    </div>
+  </section>
+
+  <!-- 3. HISTORICAL MAP VIEW -->
+  <section class="view-section" id="view-map">
+    <div class="map-container">
+      <div style="margin-bottom:10px;">
+        <h2 style="font-family:var(--font-serif);margin:0 0 2px;">Түүхэн газрын зураг</h2>
+        <p style="margin:0;color:var(--text-muted);font-size:13px;">Монгол орны түүхэн дурсгалт газрууд ба эртний хот сууринууд.</p>
+      </div>
+      <div id="history-map"></div>
+    </div>
+  </section>
+
+  <!-- 4. COMMUNITY CHAT VIEW (DISCORD-STYLE) -->
+  <section class="view-section" id="view-chat">
+    <div class="chat-layout">
+      <aside class="chat-sidebar" id="chat-sidebar">
+        <div class="sidebar-title">Сувгууд</div>
+        <div id="channel-list"></div>
+      </aside>
+      <div class="chat-main">
+        <div class="chat-header">
+          <h3 id="active-channel-title"># Хэлэлцүүлэг</h3>
+          <span id="active-channel-desc" style="font-size:12px;color:var(--text-muted);"></span>
+        </div>
+        <div class="chat-feed" id="chat-feed"></div>
+        <form class="chat-composer" id="chat-form">
+          <input type="text" id="chat-input" placeholder="Зурвас бичих...">
+          <button type="submit" class="btn btn-primary">Илгээх</button>
+        </form>
+      </div>
+      <aside class="chat-members" id="chat-members">
+        <div class="sidebar-title">Гишүүд</div>
+        <div id="member-list"></div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER (Triple-click triggers hidden Admin Login Modal) -->
+<footer class="footer">
+  <span id="footer-copy">© 2026 MongolArchive — Монголын Түүхийн Нэвтэрхий Толь</span>
+</footer>
+
+<!-- USER AUTH MODAL (Login / Register) -->
+<div class="modal-backdrop" id="modal-auth">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="auth-modal-title">Нэвтрэх</h3>
+      <button class="modal-close" data-close="modal-auth">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="auth-mode-switch" style="display:flex;gap:6px;margin-bottom:14px;">
+        <button type="button" class="btn btn-sm btn-primary" id="btn-mode-login">Нэвтрэх</button>
+        <button type="button" class="btn btn-sm" id="btn-mode-register">Бүртгүүлэх</button>
+      </div>
+      <form id="auth-form">
+        <div class="form-group" id="fg-username" style="display:none;">
+          <label>Хэрэглэгчийн нэр</label>
+          <input type="text" class="form-control" id="auth-username" placeholder="Нэр эсвэл хоч">
+        </div>
+        <div class="form-group">
+          <label>Имэйл</label>
+          <input type="email" class="form-control" id="auth-email" required placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label>Нууц үг</label>
+          <input type="password" class="form-control" id="auth-password" required placeholder="••••••">
+        </div>
+        <div id="auth-error" style="color:var(--danger);font-size:12.5px;margin-bottom:8px;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="auth-submit-btn">Нэвтрэх</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal-backdrop" id="modal-profile">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Миний профайл</h3>
+      <button class="modal-close" data-close="modal-profile">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="profile-form">
+        <div class="form-group">
+          <label>Аватар өнгө</label>
+          <input type="color" id="prof-color" style="width:60px;height:36px;border:none;cursor:pointer;">
+        </div>
+        <div class="form-group">
+          <label>Товч танилцуулга</label>
+          <textarea class="form-control" id="prof-bio" rows="3"></textarea>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:space-between;">
+          <button type="button" class="btn btn-danger" id="btn-logout">Гарах</button>
+          <button type="submit" class="btn btn-primary">Хадгалах</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- HIDDEN ADMIN LOGIN MODAL -->
+<div class="modal-backdrop" id="modal-admin-login">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Удирдлагын нэвтрэлт</h3>
+      <button class="modal-close" data-close="modal-admin-login">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label>Админ имэйл</label>
+          <input type="email" class="form-control" id="admin-email" required autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>Нууц үг</label>
+          <input type="password" class="form-control" id="admin-password" required autocomplete="off">
+        </div>
+        <div id="admin-login-err" style="color:var(--danger);font-size:12.5px;margin-bottom:8px;"></div>
+        <button type="submit" class="btn btn-gold" style="width:100%;">Баталгаажуулах</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD MODAL (6 COMPLETE TABS) -->
+<div class="modal-backdrop" id="modal-admin">
+  <div class="modal modal-xl">
+    <div class="modal-header">
+      <h3>MongolArchive — Удирдлагын самбар</h3>
+      <button class="modal-close" data-close="modal-admin">&times;</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-atab="articles">1. Нийтлэлүүд</button>
+      <button class="admin-tab" data-atab="eras">2. Түүхэн үе</button>
+      <button class="admin-tab" data-atab="pins">3. Газрын зураг</button>
+      <button class="admin-tab" data-atab="chat">4. Чат ба Суваг</button>
+      <button class="admin-tab" data-atab="users">5. Хэрэглэгчид</button>
+      <button class="admin-tab" data-atab="backup">6. Нөөцлөлт</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- TAB 1: ARTICLES -->
+      <div class="admin-pane active" id="apane-articles">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong>Нийтлэл үүсгэх / засах</strong>
+          <button type="button" class="btn btn-sm" id="btn-art-new">+ Шинэ нийтлэл</button>
+        </div>
+        <form id="admin-article-form">
+          <input type="hidden" id="af-id">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Гарчиг *</label>
+              <input type="text" class="form-control" id="af-title" required>
+            </div>
+            <div class="form-group">
+              <label>Түүхэн үе</label>
+              <select class="form-control" id="af-era"></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Он цаг (МЭӨ бол хасах тоо, ж: -209)</label>
+              <input type="number" class="form-control" id="af-year" placeholder="ж: 1206 эсвэл -209">
+            </div>
+            <div class="form-group">
+              <label>Монгол бичиг (Босоо)</label>
+              <input type="text" class="form-control" id="af-vertical" placeholder="ᠴᠢᠩᠭᠢᠰ ᠬᠠᠭᠠᠨ">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Infobox зургийн URL</label>
+              <input type="url" class="form-control" id="af-img" placeholder="https://...">
+            </div>
+            <div class="form-group">
+              <label>Зургийн тайлбар</label>
+              <input type="text" class="form-control" id="af-img-cap">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Өмнөх нийтлэл</label>
+              <select class="form-control" id="af-prev"></select>
+            </div>
+            <div class="form-group">
+              <label>Дараагийн нийтлэл</label>
+              <select class="form-control" id="af-next"></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Infobox нэмэлт мөрүүд (Түлхүүр : Утга)</label>
+            <div id="kv-builder"></div>
+            <button type="button" class="btn btn-sm" id="btn-add-kv">+ Мөр нэмэх</button>
+          </div>
+          <div class="form-group">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <label style="margin:0;">Агуулга (HTML болон [[Нийтлэлийн нэр]] дэмжинэ)</label>
+              <button type="button" class="btn btn-sm" id="btn-toggle-preview">Урьдчилан харах</button>
+            </div>
+            <div class="toolbar">
+              <button type="button" class="btn btn-sm" data-fmt="h2">H2</button>
+              <button type="button" class="btn btn-sm" data-fmt="h3">H3</button>
+              <button type="button" class="btn btn-sm" data-fmt="b"><b>B</b></button>
+              <button type="button" class="btn btn-sm" data-fmt="i"><i>I</i></button>
+              <button type="button" class="btn btn-sm" data-fmt="ul">List</button>
+              <button type="button" class="btn btn-sm" data-fmt="quote">Quote</button>
+              <button type="button" class="btn btn-sm" data-fmt="img">Image</button>
+              <button type="button" class="btn btn-sm" data-fmt="wiki">[[WikiLink]]</button>
+              <button type="button" class="btn btn-sm" data-fmt="ref">[Ref]</button>
+            </div>
+            <textarea class="form-control" id="af-body" rows="8" placeholder="<h2>Танилцуулга</h2>&#10;<p>...</p>"></textarea>
+            <div id="af-preview" class="article-body" style="display:none;border:1px solid var(--border);border-radius:6px;padding:14px;background:var(--bg);margin-top:6px;"></div>
+          </div>
+          <div class="form-group">
+            <label>Эх сурвалж (Мөр бүрт нэг эх сурвалж)</label>
+            <textarea class="form-control" id="af-refs" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Нийтлэл хадгалах</button>
+        </form>
+        <table class="admin-table" id="admin-articles-table"></table>
+      </div>
+
+      <!-- TAB 2: ERAS -->
+      <div class="admin-pane" id="apane-eras">
+        <form id="admin-era-form" style="display:flex;gap:8px;margin-bottom:12px;">
+          <input type="hidden" id="ef-id">
+          <input type="text" class="form-control" id="ef-name" placeholder="Түүхэн үеийн нэр (ж: Их Монгол Улс)" required>
+          <input type="number" class="form-control" id="ef-order" placeholder="Дараалал" style="width:110px;" value="0">
+          <button type="submit" class="btn btn-primary">Хадгалах</button>
+        </form>
+        <table class="admin-table" id="admin-eras-table"></table>
+      </div>
+
+      <!-- TAB 3: MAP PINS -->
+      <div class="admin-pane" id="apane-pins">
+        <form id="admin-pin-form">
+          <input type="hidden" id="pf-id">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Газрын нэр *</label>
+              <input type="text" class="form-control" id="pf-title" required>
+            </div>
+            <div class="form-group">
+              <label>Холбох нийтлэл</label>
+              <select class="form-control" id="pf-article"></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Өргөрөг (Lat) *</label>
+              <input type="number" step="any" class="form-control" id="pf-lat" required placeholder="47.2022">
+            </div>
+            <div class="form-group">
+              <label>Уртраг (Lng) *</label>
+              <input type="number" step="any" class="form-control" id="pf-lng" required placeholder="102.8388">
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-muted);">Газрын зураг дээр дарж координат сонгоно уу:</div>
+          <div id="picker-map"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Зургийн URL</label>
+              <input type="url" class="form-control" id="pf-img">
+            </div>
+            <div class="form-group">
+              <label>Товч тайлбар</label>
+              <input type="text" class="form-control" id="pf-summary">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Цэг хадгалах</button>
+        </form>
+        <table class="admin-table" id="admin-pins-table"></table>
+      </div>
+
+      <!-- TAB 4: CHAT & CHANNELS -->
+      <div class="admin-pane" id="apane-chat">
+        <form id="admin-channel-form" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+          <input type="text" class="form-control" id="cf-name" placeholder="Сувгийн нэр (ж: ерөнхий-чат)" required style="flex:1;min-width:160px;">
+          <input type="text" class="form-control" id="cf-desc" placeholder="Тайлбар" style="flex:1;min-width:160px;">
+          <button type="submit" class="btn btn-primary">Суваг үүсгэх</button>
+        </form>
+        <table class="admin-table" id="admin-channels-table"></table>
+        <h4 style="margin:18px 0 6px;font-size:13.5px;">Сүүлийн зурвасууд</h4>
+        <table class="admin-table" id="admin-messages-table"></table>
+      </div>
+
+      <!-- TAB 5: USERS & ROLES -->
+      <div class="admin-pane" id="apane-users">
+        <p style="font-size:12.5px;color:var(--text-muted);margin-top:0;">Хэрэглэгчийн түүхэн цол олгох, дуугүй болгох (mute) болон хориглох (ban).</p>
+        <table class="admin-table" id="admin-users-table"></table>
+      </div>
+
+      <!-- TAB 6: BACKUP -->
+      <div class="admin-pane" id="apane-backup">
+        <p style="font-size:13px;color:var(--text-muted);margin-top:0;">Бүх нийтлэл, түүхэн үе, газрын зураг, суваг, зурвас, хэрэглэгчийн өгөгдлийг JSON файлаар нөөцөлж, сэргээх боломжтой.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="btn-export-json">JSON татах (Export)</button>
+          <label class="btn" style="display:inline-flex;align-items:center;">
+            JSON оруулах (Import)
+            <input type="file" id="input-import-json" accept="application/json" style="display:none;">
+          </label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // 1. CONFIGURATION (Triple-Mode Storage Layer)
+  // =========================================================================
+  const APP_CONFIG = {
+    useCppApi: false,
+    cppApiUrl: 'http://localhost:8080/api',
+    // Populate firebaseConfig to activate Mode 2 (Firebase v10+ Modular SDK)
+    firebaseConfig: {
+      // apiKey: "...",
+      // authDomain: "...",
+      // projectId: "...",
+      // storageBucket: "...",
+      // messagingSenderId: "...",
+      // appId: "..."
+    }
+  };
+
+  // Hidden Admin Credentials (verified via Web Crypto SHA-256 — no plaintext password!)
+  const ADMIN_EMAIL = 'zelmetuvshin@gmail.com';
+  const ADMIN_PASSWORD_HASH = '8d4c35981fd5b3e257fa66001491417c48aa55463194db73aed7f3b9667d6a41';
+  const ROLES = ['Админ', 'Түүхч', 'Судлаач', 'Баатар', 'Гишүүн'];
+  const STORAGE_KEY = 'mongolarchive_db_v1';
+  const SESSION_KEY = 'mongolarchive_session_v1';
+
+  // Clean Slate Empty DB
+  const emptyDB = () => ({
+    articles: [],
+    eras: [],
+    pins: [],
+    channels: [],
+    messages: [],
+    users: []
+  });
+
+  let db = emptyDB();
+  let currentUser = null;
+  let activeMode = 'local'; // 'cpp' | 'firebase' | 'local'
+  let fb = null;            // Firebase references when active
+  let activeArticleSlug = null;
+  let activeEraFilter = null;
+  let activeChannelId = null;
+  let mainMap = null;
+  let mainMarkersLayer = null;
+  let pickerMap = null;
+  let pickerMarker = null;
+
+  // =========================================================================
+  // 2. ENGINE LAYER (C++ Wasm Auto-Detection + Identical JS Fallback)
+  // =========================================================================
+  const CYR_MAP = {
+    'а':'a','б':'b','в':'v','г':'g','д':'d','е':'ye','ё':'yo','ж':'j','з':'z',
+    'и':'i','й':'i','к':'k','л':'l','м':'m','н':'n','о':'o','ө':'o','п':'p',
+    'р':'r','с':'s','т':'t','у':'u','ү':'u','ф':'f','х':'kh','ц':'ts','ч':'ch',
+    'ш':'sh','щ':'shch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'
+  };
+
+  function jsSlugify(title) {
+    const low = String(title || '').toLowerCase();
+    let raw = '';
+    for (const ch of low) {
+      if ((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9')) raw += ch;
+      else if (CYR_MAP[ch] !== undefined) raw += CYR_MAP[ch];
+      else raw += '-';
+    }
+    const slug = raw.replace(/-+/g, '-').replace(/^-|-$/g, '');
+    return slug || 'niitlel';
+  }
+
+  function jsLevenshtein(a, b) {
+    const n = a.length, m = b.length;
+    if (!n) return m;
+    if (!m) return n;
+    if (n > 64 || m > 64) return 999;
+    let prev = Array.from({ length: m + 1 }, (_, i) => i);
+    for (let i = 1; i <= n; i++) {
+      const cur = [i];
+      for (let j = 1; j <= m; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      }
+      prev = cur;
+    }
+    return prev[m];
+  }
+
+  function stripHtml(html) {
+    return String(html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function jsSearch(articles, query) {
+    const q = String(query || '').toLowerCase().trim();
+    const qTokens = q.split(/[^a-z0-9а-яёөү]+/i).filter(Boolean);
+    if (!qTokens.length) return [];
+    const hits = [];
+    for (const a of articles) {
+      const t = (a.title || '').toLowerCase();
+      const e = (a.era || '').toLowerCase();
+      const b = stripHtml(a.body || '').toLowerCase();
+      const tToks = t.split(/[^a-z0-9а-яёөү]+/i).filter(Boolean);
+      const bToks = b.split(/[^a-z0-9а-яёөү]+/i).filter(Boolean);
+      let score = 0;
+      if (t.includes(q)) score += 60;
+      if (e.includes(q)) score += 25;
+      if (b.includes(q)) score += 15;
+      for (const qt of qTokens) {
+        const maxD = qt.length <= 3 ? 1 : qt.length <= 6 ? 2 : 3;
+        if (t.includes(qt)) score += 24;
+        else {
+          let best = 999;
+          for (const wt of tToks) best = Math.min(best, jsLevenshtein(qt, wt));
+          if (best <= maxD) score += 16 / (1 + best);
+        }
+        if (e.includes(qt)) score += 10;
+        if (b.includes(qt)) score += 6;
+        else {
+          let best = 999;
+          for (const wt of bToks) {
+            if (Math.abs(wt.length - qt.length) > maxD) continue;
+            best = Math.min(best, jsLevenshtein(qt, wt));
+            if (best === 1) break;
+          }
+          if (best <= maxD) score += 4 / (1 + best);
+        }
+      }
+      if (score > 0) hits.push({ id: a.id, score: Math.round(score * 100) / 100 });
+    }
+    return hits.sort((x, y) => y.score - x.score);
+  }
+
+  function jsSortTimeline(articles) {
+    return articles
+      .filter(a => a.year !== null && a.year !== undefined && a.year !== '' && !Number.isNaN(Number(a.year)))
+      .map(a => ({ id: a.id, year: Number(a.year), title: a.title || '' }))
+      .sort((a, b) => a.year !== b.year ? a.year - b.year : a.title.localeCompare(b.title));
+  }
+
+  const Engine = {
+    isWasm: false,
+    _slugify: jsSlugify,
+    _search: (arts, q) => jsSearch(arts, q),
+    _sortTimeline: (arts) => jsSortTimeline(arts),
+    slugify(title) { return this._slugify(title); },
+    search(arts, q) { return this._search(arts, q); },
+    sortTimeline(arts) { return this._sortTimeline(arts); },
+    async init() {
+      const pill = document.getElementById('pill-engine');
+      try {
+        await new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = './engine.js';
+          s.async = true;
+          const t = setTimeout(() => reject(new Error('timeout')), 1800);
+          s.onload = () => { clearTimeout(t); resolve(); };
+          s.onerror = () => { clearTimeout(t); reject(new Error('missing')); };
+          document.head.appendChild(s);
+        });
+        if (window.Module && typeof window.Module.cwrap === 'function') {
+          const bind = () => {
+            const wSlug = window.Module.cwrap('wasm_slugify', 'string', ['string']);
+            const wSearch = window.Module.cwrap('wasm_search', 'string', ['string', 'string']);
+            const wSort = window.Module.cwrap('wasm_sort_timeline', 'string', ['string']);
+            this._slugify = (t) => wSlug(String(t || ''));
+            this._search = (arts, q) => JSON.parse(wSearch(JSON.stringify(arts), String(q || '')));
+            this._sortTimeline = (arts) => JSON.parse(wSort(JSON.stringify(arts)));
+            this.isWasm = true;
+            pill.textContent = 'C++ Wasm';
+            pill.classList.add('wasm');
+          };
+          if (window.Module.calledRun) bind();
+          else window.Module.onRuntimeInitialized = bind;
+        }
+      } catch (_) {
+        pill.textContent = 'JS Engine';
+      }
+    }
+  };
+
+  // =========================================================================
+  // 3. UTILITIES (Security, Hashing, Formatting)
+  // =========================================================================
+  function escHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatYear(y) {
+    if (y === null || y === undefined || y === '') return '';
+    const num = Number(y);
+    if (Number.isNaN(num)) return '';
+    return num < 0 ? `МЭӨ ${Math.abs(num)} он` : `${num} он`;
+  }
+
+  function initials(name) {
+    const parts = String(name || '?').trim().split(/\s+/);
+    return (parts[0]?.[0] || '?').toUpperCase() + (parts[1]?.[0] || '').toUpperCase();
+  }
+
+  function uid(prefix = 'id') {
+    return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+  }
+
+  async function sha256Hex(text) {
+    const data = new TextEncoder().encode(text);
+    const hash = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function isAdmin() {
+    return !!(currentUser && currentUser.role === 'Админ' && currentUser.email === ADMIN_EMAIL);
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  // =========================================================================
+  // 4. STORAGE LAYER (C++ SQLite API | Firebase v10+ | localStorage)
+  // =========================================================================
+  function saveLocal() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  }
+
+  function saveSession() {
+    if (currentUser) localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+    else localStorage.removeItem(SESSION_KEY);
+  }
+
+  async function apiFetch(path, opts = {}) {
+    const res = await fetch(APP_CONFIG.cppApiUrl + path, {
+      ...opts,
+      headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) }
+    });
+    if (!res.ok) throw new Error(`API ${res.status}`);
+    return res.json();
+  }
+
+  async function initStorage() {
+    const pill = document.getElementById('pill-storage');
+    try {
+      const savedSess = localStorage.getItem(SESSION_KEY);
+      if (savedSess) currentUser = JSON.parse(savedSess);
+    } catch (_) {}
+
+    // Mode 1: C++ SQLite API
+    if (APP_CONFIG.useCppApi) {
+      try {
+        const data = await apiFetch('/bootstrap');
+        db = { ...emptyDB(), ...data };
+        activeMode = 'cpp';
+        pill.textContent = 'C++ DB';
+        pill.classList.add('cppdb');
+        return;
+      } catch (_) {
+        toast('C++ API холбогдож чадсангүй — Local горим руу шилжлээ.');
+      }
+    }
+
+    // Mode 2: Firebase v10+ Modular SDK via CDN
+    if (APP_CONFIG.firebaseConfig && APP_CONFIG.firebaseConfig.apiKey) {
+      try {
+        const [{ initializeApp }, authMod, fsMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+        ]);
+        const app = initializeApp(APP_CONFIG.firebaseConfig);
+        fb = { auth: authMod.getAuth(app), store: fsMod.getFirestore(app), authMod, fsMod };
+        activeMode = 'firebase';
+        pill.textContent = 'Cloud';
+        pill.classList.add('cloud');
+
+        for (const col of ['articles', 'eras', 'pins', 'channels', 'messages', 'users']) {
+          fsMod.onSnapshot(fsMod.collection(fb.store, col), (snap) => {
+            db[col] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderAll();
+          });
+        }
+        authMod.onAuthStateChanged(fb.auth, (user) => {
+          if (user) {
+            const found = db.users.find(u => u.id === user.uid);
+            currentUser = found || {
+              id: user.uid,
+              email: user.email,
+              username: user.email.split('@')[0],
+              role: user.email === ADMIN_EMAIL ? 'Админ' : 'Гишүүн',
+              color: user.email === ADMIN_EMAIL ? '#9b1c1c' : '#3366cc',
+              bio: ''
+            };
+          } else {
+            currentUser = null;
+          }
+          renderAuthArea();
+          renderChat();
+        });
+        return;
+      } catch (e) {
+        toast('Firebase алдаа — Local горим руу шилжлээ.');
+      }
+    }
+
+    // Mode 3: Instant localStorage Fallback
+    activeMode = 'local';
+    pill.textContent = 'Local';
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) db = { ...emptyDB(), ...JSON.parse(raw) };
+    } catch (_) {
+      db = emptyDB();
+    }
+  }
+
+  async function persistDoc(col, item) {
+    const idx = db[col].findIndex(x => x.id === item.id);
+    if (idx >= 0) db[col][idx] = item;
+    else db[col].push(item);
+
+    if (activeMode === 'local') {
+      saveLocal();
+    } else if (activeMode === 'cpp') {
+      const endpoint = col === 'users' ? '/users/register' : `/${col}`;
+      await apiFetch(endpoint, { method: 'POST', body: JSON.stringify(item) });
+    } else if (activeMode === 'firebase' && fb) {
+      await fb.fsMod.setDoc(fb.fsMod.doc(fb.store, col, item.id), item);
+    }
+  }
+
+  async function deleteDocById(col, id) {
+    db[col] = db[col].filter(x => x.id !== id);
+    if (col === 'channels') db.messages = db.messages.filter(m => m.channelId !== id);
+
+    if (activeMode === 'local') {
+      saveLocal();
+    } else if (activeMode === 'cpp') {
+      await apiFetch(`/${col}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    } else if (activeMode === 'firebase' && fb) {
+      await fb.fsMod.deleteDoc(fb.fsMod.doc(fb.store, col, id));
+    }
+  }
+
+  // =========================================================================
+  // 5. HASH ROUTING (#article/slug, #timeline, #map, #chat)
+  // =========================================================================
+  function switchView(viewName, updateHash = true) {
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+    document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `view-${viewName}`));
+    document.getElementById('nav-tabs').classList.remove('mobile-open');
+    document.getElementById('wiki-sidebar').classList.remove('drawer-open');
+    document.getElementById('chat-sidebar').classList.remove('drawer-open');
+
+    if (updateHash) {
+      if (viewName === 'encyclopedia' && activeArticleSlug) location.hash = `#article/${activeArticleSlug}`;
+      else if (viewName === 'encyclopedia') location.hash = '#article/';
+      else location.hash = `#${viewName}`;
+    }
+
+    if (viewName === 'map') setTimeout(() => { initMainMap(); mainMap.invalidateSize(); }, 80);
+    if (viewName === 'timeline') renderTimeline();
+    if (viewName === 'chat') renderChat();
+    if (viewName === 'encyclopedia') renderEncyclopedia();
+  }
+
+  function handleHash() {
+    const h = (location.hash || '').replace(/^#/, '');
+    if (h === 'timeline') switchView('timeline', false);
+    else if (h === 'map') switchView('map', false);
+    else if (h === 'chat') switchView('chat', false);
+    else if (h.startsWith('article/')) {
+      const slug = decodeURIComponent(h.slice(8));
+      activeArticleSlug = slug || null;
+      switchView('encyclopedia', false);
+    } else {
+      switchView('encyclopedia', false);
+    }
+  }
+
+  // =========================================================================
+  // 6. AUTH AREA RENDERING
+  // =========================================================================
+  function renderAuthArea() {
+    const box = document.getElementById('auth-area');
+    if (currentUser) {
+      box.innerHTML = `
+        <div class="user-chip" id="btn-open-profile" title="Профайл">
+          <span class="avatar" style="background:${escHtml(currentUser.color || '#3366cc')}">${escHtml(initials(currentUser.username))}</span>
+          <span class="btn-label" style="font-weight:600;">${escHtml(currentUser.username)}</span>
+          <span class="role-badge role-${escHtml(currentUser.role)}">${escHtml(currentUser.role)}</span>
+        </div>
+      `;
+      document.getElementById('btn-open-profile').onclick = () => {
+        document.getElementById('prof-color').value = currentUser.color || '#3366cc';
+        document.getElementById('prof-bio').value = currentUser.bio || '';
+        openModal('modal-profile');
+      };
+    } else {
+      box.innerHTML = `
+        <button class="btn btn-sm" id="btn-login-open">Нэвтрэх</button>
+        <button class="btn btn-sm btn-primary btn-label" id="btn-reg-open">Бүртгүүлэх</button>
+      `;
+      document.getElementById('btn-login-open').onclick = () => showAuthModal('login');
+      document.getElementById('btn-reg-open').onclick = () => showAuthModal('register');
+    }
+  }
+
+  let authMode = 'login';
+  function showAuthModal(mode) {
+    authMode = mode;
+    document.getElementById('auth-modal-title').textContent = mode === 'login' ? 'Нэвтрэх' : 'Бүртгүүлэх';
+    document.getElementById('fg-username').style.display = mode === 'register' ? 'block' : 'none';
+    document.getElementById('auth-submit-btn').textContent = mode === 'login' ? 'Нэвтрэх' : 'Бүртгүүлэх';
+    document.getElementById('btn-mode-login').classList.toggle('btn-primary', mode === 'login');
+    document.getElementById('btn-mode-register').classList.toggle('btn-primary', mode === 'register');
+    document.getElementById('auth-error').textContent = '';
+    openModal('modal-auth');
+  }
+
+  // =========================================================================
+  // 7. ENCYCLOPEDIA VIEW (Wikipedia Vector Style)
+  // =========================================================================
+  function processWikiLinks(html) {
+    return String(html || '').replace(/\[\[([^\]]+)\]\]/g, (_, raw) => {
+      const target = raw.trim();
+      const targetSlug = Engine.slugify(target);
+      const found = db.articles.find(a =>
+        a.slug === targetSlug || (a.title || '').toLowerCase() === target.toLowerCase()
+      );
+      if (found) {
+        return `<a href="#article/${encodeURIComponent(found.slug)}">${escHtml(target)}</a>`;
+      }
+      return `<a href="#article/${encodeURIComponent(targetSlug)}" class="wikilink-missing" title="Энэ нийтлэл хараахан үүсээгүй байна">${escHtml(target)}</a>`;
+    });
+  }
+
+  function renderEncyclopedia() {
+    const eraList = document.getElementById('era-list');
+    const tocList = document.getElementById('toc-list');
+    const mainEl = document.getElementById('article-main');
+    const infoEl = document.getElementById('article-infobox');
+
+    // Dynamic Historical Eras
+    const sortedEras = [...db.eras].sort((a, b) => (a.order || 0) - (b.order || 0));
+    if (!sortedEras.length) {
+      eraList.innerHTML = `<li style="font-size:12px;color:var(--text-muted);padding:4px 8px;">Түүхэн үе нэмэгдээгүй байна.</li>`;
+    } else {
+      eraList.innerHTML = `<li><a class="sidebar-link ${!activeEraFilter ? 'active' : ''}" data-era="">Бүх нийтлэл (${db.articles.length})</a></li>` +
+        sortedEras.map(e => {
+          const cnt = db.articles.filter(a => a.era === e.name).length;
+          return `<li><a class="sidebar-link ${activeEraFilter === e.name ? 'active' : ''}" data-era="${escHtml(e.name)}">${escHtml(e.name)} (${cnt})</a></li>`;
+        }).join('');
+      eraList.querySelectorAll('.sidebar-link').forEach(a => {
+        a.onclick = () => { activeEraFilter = a.dataset.era || null; activeArticleSlug = null; renderEncyclopedia(); };
+      });
+    }
+
+    // Determine active article
+    const filtered = activeEraFilter ? db.articles.filter(a => a.era === activeEraFilter) : db.articles;
+    let article = activeArticleSlug ? db.articles.find(a => a.slug === activeArticleSlug) : null;
+
+    if (!article) {
+      tocList.innerHTML = `<li style="font-size:12px;color:var(--text-muted);padding:4px 8px;">—</li>`;
+      infoEl.style.display = 'none';
+
+      if (!filtered.length) {
+        mainEl.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📜</div>
+            <h3>Нэвтэрхий толь хоосон байна</h3>
+            <p>Одоогоор нийтлэл нэмэгдээгүй байна. Удирдлага контентоо оруулахад энд автоматаар харагдана.</p>
+          </div>
+        `;
+        return;
+      }
+
+      mainEl.innerHTML = `
+        <h2 style="font-family:var(--font-serif);margin-top:0;">${activeEraFilter ? escHtml(activeEraFilter) : 'Нийтлэлийн жагсаалт'}</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;">
+          ${filtered.map(a => `
+            <a href="#article/${encodeURIComponent(a.slug)}" style="display:block;padding:14px;border:1px solid var(--border-light);border-radius:8px;background:var(--bg);color:inherit;text-decoration:none;">
+              <div style="font-weight:700;color:var(--primary);margin-bottom:4px;">${escHtml(a.title)}</div>
+              <div style="font-size:12px;color:var(--text-muted);display:flex;gap:6px;flex-wrap:wrap;">
+                ${a.era ? `<span class="era-badge">${escHtml(a.era)}</span>` : ''}
+                ${a.year !== null && a.year !== undefined && a.year !== '' ? `<span class="year-badge">${formatYear(a.year)}</span>` : ''}
+              </div>
+            </a>
+          `).join('')}
+        </div>
+      `;
+      return;
+    }
+
+    // Render full article
+    const processedBody = processWikiLinks(article.body || '');
+    const refsLines = (article.references || '').split('\n').map(s => s.trim()).filter(Boolean);
+
+    mainEl.innerHTML = `
+      <header class="article-header">
+        <h1 class="article-title">${escHtml(article.title)}</h1>
+        <div class="article-meta">
+          ${article.era ? `<span class="era-badge">${escHtml(article.era)}</span>` : ''}
+          ${article.year !== null && article.year !== undefined && article.year !== '' ? `<span class="year-badge">${formatYear(article.year)}</span>` : ''}
+          <span>Зохиогч: ${escHtml(article.author || 'Админ')}</span>
+          <span>Шинэчилсэн: ${escHtml(article.updatedAt || '—')}</span>
+        </div>
+      </header>
+      <div class="article-body" id="rendered-article-body">${processedBody}</div>
+      ${refsLines.length ? `
+        <section class="references-box" id="sec-references">
+          <h2>Эх сурвалж</h2>
+          <ol>${refsLines.map(r => `<li>${escHtml(r)}</li>`).join('')}</ol>
+        </section>
+      ` : ''}
+    `;
+
+    // Image fallback placeholder on broken inline images
+    mainEl.querySelectorAll('img').forEach(img => {
+      img.onerror = () => {
+        img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="100%" height="100%" fill="#f2f3f5"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="13">Зураг ачаалагдсангүй</text></svg>'
+        );
+      };
+    });
+
+    // Auto-generate Table of Contents from h2/h3
+    const headings = mainEl.querySelectorAll('#rendered-article-body h2, #rendered-article-body h3');
+    if (!headings.length && !refsLines.length) {
+      tocList.innerHTML = `<li style="font-size:12px;color:var(--text-muted);padding:4px 8px;">Гарчиг алга</li>`;
+    } else {
+      const tocItems = [];
+      headings.forEach((h, i) => {
+        const hid = `toc-sec-${i}`;
+        h.id = hid;
+        tocItems.push(`<li><a class="sidebar-link ${h.tagName === 'H3' ? 'toc-h3' : ''}" data-scroll="${hid}">${escHtml(h.textContent)}</a></li>`);
+      });
+      if (refsLines.length) tocItems.push(`<li><a class="sidebar-link" data-scroll="sec-references">Эх сурвалж</a></li>`);
+      tocList.innerHTML = tocItems.join('');
+      tocList.querySelectorAll('[data-scroll]').forEach(link => {
+        link.onclick = () => {
+          const target = document.getElementById(link.dataset.scroll);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+      });
+    }
+
+    // Right Infobox
+    const prevArt = db.articles.find(a => a.id === article.prevId);
+    const nextArt = db.articles.find(a => a.id === article.nextId);
+    const kvRows = Array.isArray(article.kvRows) ? article.kvRows.filter(r => r.k || r.v) : [];
+
+    infoEl.style.display = 'block';
+    infoEl.innerHTML = `
+      <div class="infobox-header">${escHtml(article.title)}</div>
+      ${article.verticalScript ? `
+        <div class="infobox-vertical-wrap">
+          <div class="vertical-mongol">${escHtml(article.verticalScript)}</div>
+        </div>
+      ` : ''}
+      ${article.infoboxImage ? `
+        <div class="infobox-img-wrap">
+          <img src="${escHtml(article.infoboxImage)}" alt="${escHtml(article.title)}">
+          ${article.infoboxCaption ? `<div class="infobox-caption">${escHtml(article.infoboxCaption)}</div>` : ''}
+        </div>
+      ` : ''}
+      <table class="infobox-table">
+        ${article.era ? `<tr><th>Түүхэн үе</th><td>${escHtml(article.era)}</td></tr>` : ''}
+        ${article.year !== null && article.year !== undefined && article.year !== '' ? `<tr><th>Он цаг</th><td>${formatYear(article.year)}</td></tr>` : ''}
+        ${kvRows.map(r => `<tr><th>${escHtml(r.k)}</th><td>${escHtml(r.v)}</td></tr>`).join('')}
+      </table>
+      ${(prevArt || nextArt) ? `
+        <div class="infobox-nav">
+          <button class="btn" ${prevArt ? `onclick="location.hash='#article/${encodeURIComponent(prevArt.slug)}'"` : 'disabled'}>
+            ← ${prevArt ? escHtml(prevArt.title.slice(0, 14)) : 'Өмнөх'}
+          </button>
+          <button class="btn" ${nextArt ? `onclick="location.hash='#article/${encodeURIComponent(nextArt.slug)}'"` : 'disabled'}>
+            ${nextArt ? escHtml(nextArt.title.slice(0, 14)) : 'Дараагийн'} →
+          </button>
+        </div>
+      ` : ''}
+    `;
+  }
+
+  // =========================================================================
+  // 8. TIMELINE VIEW (Chronological BCE/CE via C++ Wasm)
+  // =========================================================================
+  function renderTimeline() {
+    const wrap = document.getElementById('timeline-content');
+    const sorted = Engine.sortTimeline(db.articles);
+    if (!sorted.length) {
+      wrap.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">⏳</div>
+          <h3>Он цагийн хэлхээс хоосон байна</h3>
+          <p>Он цаг оноосон нийтлэлүүд энд МЭӨ → МЭ дарааллаар харагдана.</p>
+        </div>
+      `;
+      return;
+    }
+    wrap.innerHTML = `<div class="timeline-spine">` + sorted.map(item => {
+      const a = db.articles.find(x => x.id === item.id);
+      if (!a) return '';
+      const excerpt = stripHtml(a.body || '').slice(0, 160);
+      return `
+        <div class="timeline-card" onclick="location.hash='#article/${encodeURIComponent(a.slug)}'">
+          <div class="timeline-card-head">
+            <span class="timeline-year">${formatYear(a.year)}</span>
+            ${a.era ? `<span class="era-badge">${escHtml(a.era)}</span>` : ''}
+          </div>
+          <h3>${escHtml(a.title)}</h3>
+          ${excerpt ? `<p class="timeline-excerpt">${escHtml(excerpt)}...</p>` : ''}
+        </div>
+      `;
+    }).join('') + `</div>`;
+  }
+
+  // =========================================================================
+  // 9. HISTORICAL MAP VIEW (Leaflet + CartoDB Positron)
+  // =========================================================================
+  function initMainMap() {
+    if (!mainMap) {
+      mainMap = L.map('history-map').setView([46.8625, 103.8467], 5);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        maxZoom: 19
+      }).addTo(mainMap);
+      mainMarkersLayer = L.layerGroup().addTo(mainMap);
+    }
+    mainMarkersLayer.clearLayers();
+    for (const p of db.pins) {
+      if (Number.isNaN(Number(p.lat)) || Number.isNaN(Number(p.lng))) continue;
+      const html = `
+        <div class="popup-card">
+          ${p.image ? `<img src="${escHtml(p.image)}" alt="${escHtml(p.title)}">` : ''}
+          <h4>${escHtml(p.title)}</h4>
+          ${p.summary ? `<p>${escHtml(p.summary)}</p>` : ''}
+          ${p.articleSlug ? `<a class="btn btn-sm btn-primary" style="color:#fff;display:inline-block;text-decoration:none;" href="#article/${encodeURIComponent(p.articleSlug)}">Дэлгэрэнгүй унших</a>` : ''}
+        </div>
+      `;
+      L.marker([Number(p.lat), Number(p.lng)]).bindPopup(html).addTo(mainMarkersLayer);
+    }
+  }
+
+  // =========================================================================
+  // 10. COMMUNITY CHAT VIEW (Discord-Style + XSS Safe + Image Previews)
+  // =========================================================================
+  function formatMessageText(raw) {
+    const safe = escHtml(raw);
+    const imgUrls = [];
+    const linked = safe.replace(/(https?:\/\/[^\s<]+)/g, (url) => {
+      if (/\.(jpg|jpeg|png|webp|gif)(\?[^\s<]*)?$/i.test(url)) {
+        imgUrls.push(url);
+      }
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
+    });
+    const imgs = imgUrls.map(u => `<img class="chat-msg-img" src="${u}" alt="Зурвасын зураг" loading="lazy">`).join('');
+    return linked + imgs;
+  }
+
+  function renderChat() {
+    const chList = document.getElementById('channel-list');
+    const feed = document.getElementById('chat-feed');
+    const memList = document.getElementById('member-list');
+    const titleEl = document.getElementById('active-channel-title');
+    const descEl = document.getElementById('active-channel-desc');
+    const input = document.getElementById('chat-input');
+
+    if (!db.channels.length) {
+      chList.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:4px;">Суваг үүсээгүй байна.</div>`;
+      titleEl.textContent = '# Хэлэлцүүлэг';
+      descEl.textContent = '';
+      feed.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">💬</div>
+          <h3>Хэлэлцүүлгийн суваг хоосон байна</h3>
+          <p>Удирдлага суваг нээсний дараа хэрэглэгчид энд харилцах боломжтой.</p>
+        </div>
+      `;
+      input.disabled = true;
+      input.placeholder = 'Суваг байхгүй байна...';
+    } else {
+      if (!activeChannelId || !db.channels.find(c => c.id === activeChannelId)) {
+        activeChannelId = db.channels[0].id;
+      }
+      const ch = db.channels.find(c => c.id === activeChannelId);
+      chList.innerHTML = db.channels.map(c => `
+        <div class="channel-item ${c.id === activeChannelId ? 'active' : ''}" data-chid="${escHtml(c.id)}">
+          <span>#</span><span>${escHtml(c.name)}</span>
+        </div>
+      `).join('');
+      chList.querySelectorAll('.channel-item').forEach(el => {
+        el.onclick = () => { activeChannelId = el.dataset.chid; renderChat(); };
+      });
+
+      titleEl.textContent = `# ${ch.name}`;
+      descEl.textContent = ch.description || '';
+
+      const msgs = db.messages.filter(m => m.channelId === activeChannelId);
+      if (!msgs.length) {
+        feed.innerHTML = `<div class="empty-state" style="margin-top:24px;"><p>Энэ сувагт зурвас хараахан алга.</p></div>`;
+      } else {
+        feed.innerHTML = msgs.map(m => `
+          <div class="chat-msg">
+            <span class="avatar avatar-lg" style="background:${escHtml(m.color || '#3366cc')}">${escHtml(initials(m.username))}</span>
+            <div class="chat-msg-body">
+              <div class="chat-msg-meta">
+                <span class="chat-msg-user">${escHtml(m.username)}</span>
+                <span class="role-badge role-${escHtml(m.role)}">${escHtml(m.role)}</span>
+                <span class="chat-msg-time">${escHtml((m.createdAt || '').slice(0, 16).replace('T', ' '))}</span>
+                ${isAdmin() ? `<button type="button" class="btn btn-sm" data-delmsg="${escHtml(m.id)}" style="margin-left:auto;color:var(--danger);padding:1px 6px;">Устгах</button>` : ''}
+              </div>
+              <div class="chat-msg-text">${formatMessageText(m.text)}</div>
+            </div>
+          </div>
+        `).join('');
+        feed.querySelectorAll('[data-delmsg]').forEach(b => {
+          b.onclick = async () => { await deleteDocById('messages', b.dataset.delmsg); renderChat(); };
+        });
+        feed.scrollTop = feed.scrollHeight;
+      }
+
+      if (!currentUser) {
+        input.disabled = true;
+        input.placeholder = 'Зурвас илгээхийн тулд нэвтэрнэ үү...';
+      } else if (currentUser.banned || currentUser.muted) {
+        input.disabled = true;
+        input.placeholder = 'Таны бичих эрх хязгаарлагдсан байна.';
+      } else {
+        input.disabled = false;
+        input.placeholder = `#${ch.name} руу зурвас бичих...`;
+      }
+    }
+
+    // Right Member List grouped by Role
+    if (!db.users.length) {
+      memList.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">Бүртгэлтэй гишүүн алга.</div>`;
+    } else {
+      memList.innerHTML = ROLES.map(role => {
+        const group = db.users.filter(u => (u.role || 'Гишүүн') === role);
+        if (!group.length) return '';
+        return `
+          <div class="member-group-title">${escHtml(role)} — ${group.length}</div>
+          ${group.map(u => `
+            <div class="member-row">
+              <span class="avatar" style="background:${escHtml(u.color || '#3366cc')}">${escHtml(initials(u.username))}</span>
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(u.username)}</span>
+            </div>
+          `).join('')}
+        `;
+      }).join('');
+    }
+  }
+
+  function renderAll() {
+    renderAuthArea();
+    renderEncyclopedia();
+    renderTimeline();
+    if (mainMap) initMainMap();
+    renderChat();
+  }
+
+  // =========================================================================
+  // 11. GLOBAL LIVE SEARCH (Powered by C++ Wasm / JS Engine)
+  // =========================================================================
+  const searchInput = document.getElementById('global-search');
+  const searchBox = document.getElementById('search-results');
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim();
+    if (!q) { searchBox.classList.remove('open'); return; }
+    const hits = Engine.search(db.articles, q).slice(0, 8);
+    if (!hits.length) {
+      searchBox.innerHTML = `<div style="padding:10px 12px;font-size:12.5px;color:var(--text-muted);">Илэрц олдсонгүй.</div>`;
+    } else {
+      searchBox.innerHTML = hits.map(h => {
+        const a = db.articles.find(x => x.id === h.id);
+        if (!a) return '';
+        return `
+          <div class="search-item" data-slug="${escHtml(a.slug)}">
+            <div class="search-item-title">${escHtml(a.title)}</div>
+            <div class="search-item-meta">
+              ${a.era ? `<span>${escHtml(a.era)}</span>` : ''}
+              ${a.year !== null && a.year !== undefined && a.year !== '' ? `<span>${formatYear(a.year)}</span>` : ''}
+              <span>Оноо: ${h.score}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      searchBox.querySelectorAll('.search-item').forEach(el => {
+        el.onclick = () => {
+          searchBox.classList.remove('open');
+          searchInput.value = '';
+          location.hash = `#article/${encodeURIComponent(el.dataset.slug)}`;
+        };
+      });
+    }
+    searchBox.classList.add('open');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-wrap')) searchBox.classList.remove('open');
+  });
+
+  // =========================================================================
+  // 12. 100% HIDDEN ADMIN SYSTEM (Ctrl+Shift+A OR Triple-Click Footer)
+  // =========================================================================
+  function triggerHiddenAdmin() {
+    if (isAdmin()) {
+      openAdminDashboard();
+    } else {
+      document.getElementById('admin-email').value = '';
+      document.getElementById('admin-password').value = '';
+      document.getElementById('admin-login-err').textContent = '';
+      openModal('modal-admin-login');
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+      e.preventDefault();
+      triggerHiddenAdmin();
+    }
+  });
+
+  let footerClicks = 0, footerTimer = null;
+  document.getElementById('footer-copy').addEventListener('click', () => {
+    footerClicks++;
+    clearTimeout(footerTimer);
+    if (footerClicks >= 3) {
+      footerClicks = 0;
+      triggerHiddenAdmin();
+    } else {
+      footerTimer = setTimeout(() => { footerClicks = 0; }, 600);
+    }
+  });
+
+  document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('admin-email').value.trim().toLowerCase();
+    const pass = document.getElementById('admin-password').value;
+    const errEl = document.getElementById('admin-login-err');
+    errEl.textContent = '';
+
+    try {
+      if (activeMode === 'firebase' && fb) {
+        const cred = await fb.authMod.signInWithEmailAndPassword(fb.auth, email, pass);
+        if (cred.user.email !== ADMIN_EMAIL) throw new Error('unauthorized');
+        currentUser = {
+          id: cred.user.uid, email, username: 'Админ', role: 'Админ', color: '#9b1c1c', bio: ''
+        };
+      } else if (activeMode === 'cpp') {
+        const pwHash = await sha256Hex(pass);
+        const user = await apiFetch('/users/login', {
+          method: 'POST', body: JSON.stringify({ email, passwordHash: pwHash })
+        });
+        if (user.role !== 'Админ') throw new Error('unauthorized');
+        currentUser = user;
+      } else {
+        const pwHash = await sha256Hex(pass);
+        if (email !== ADMIN_EMAIL || pwHash !== ADMIN_PASSWORD_HASH) {
+          throw new Error('invalid');
+        }
+        currentUser = {
+          id: 'admin-root',
+          username: 'Админ',
+          email: ADMIN_EMAIL,
+          role: 'Админ',
+          color: '#9b1c1c',
+          bio: 'MongolArchive ерөнхий удирдагч'
+        };
+      }
+      saveSession();
+      renderAll();
+      closeModal('modal-admin-login');
+      openAdminDashboard();
+      toast('Админ эрх баталгаажлаа.');
+    } catch (_) {
+      errEl.textContent = 'Имэйл эсвэл нууц үг буруу байна.';
+    }
+  });
+
+  // =========================================================================
+  // 13. ADMIN DASHBOARD LOGIC (6 Complete Tabs)
+  // =========================================================================
+  function openAdminDashboard() {
+    if (!isAdmin()) return;
+    populateAdminSelects();
+    renderAdminTables();
+    openModal('modal-admin');
+  }
+
+  document.querySelectorAll('.admin-tab').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.admin-pane').forEach(p => p.classList.toggle('active', p.id === `apane-${btn.dataset.atab}`));
+      if (btn.dataset.atab === 'pins') setTimeout(initPickerMap, 100);
+    };
+  });
+
+  function populateAdminSelects() {
+    const eraSel = document.getElementById('af-era');
+    eraSel.innerHTML = `<option value="">— Сонгох —</option>` +
+      db.eras.map(e => `<option value="${escHtml(e.name)}">${escHtml(e.name)}</option>`).join('');
+
+    const artOpts = `<option value="">— Сонгохгүй —</option>` +
+      db.articles.map(a => `<option value="${escHtml(a.id)}">${escHtml(a.title)}</option>`).join('');
+    document.getElementById('af-prev').innerHTML = artOpts;
+    document.getElementById('af-next').innerHTML = artOpts;
+
+    const pinArtSel = document.getElementById('pf-article');
+    pinArtSel.innerHTML = `<option value="">— Сонгохгүй —</option>` +
+      db.articles.map(a => `<option value="${escHtml(a.slug)}">${escHtml(a.title)}</option>`).join('');
+  }
+
+  function addKvRow(k = '', v = '') {
+    const wrap = document.getElementById('kv-builder');
+    const row = document.createElement('div');
+    row.className = 'kv-row';
+    row.innerHTML = `
+      <input type="text" class="form-control kv-k" placeholder="Түлхүүр (ж: Нийслэл)" value="${escHtml(k)}">
+      <input type="text" class="form-control kv-v" placeholder="Утга (ж: Хархорум)" value="${escHtml(v)}">
+      <button type="button" class="btn btn-sm" style="color:var(--danger);">✕</button>
+    `;
+    row.querySelector('button').onclick = () => row.remove();
+    wrap.appendChild(row);
+  }
+
+  document.getElementById('btn-add-kv').onclick = () => addKvRow();
+
+  function resetArticleForm() {
+    document.getElementById('admin-article-form').reset();
+    document.getElementById('af-id').value = '';
+    document.getElementById('kv-builder').innerHTML = '';
+    document.getElementById('af-preview').style.display = 'none';
+    document.getElementById('af-body').style.display = 'block';
+  }
+  document.getElementById('btn-art-new').onclick = resetArticleForm;
+
+  // Formatting Toolbar
+  document.querySelectorAll('[data-fmt]').forEach(btn => {
+    btn.onclick = () => {
+      const ta = document.getElementById('af-body');
+      const f = btn.dataset.fmt;
+      const start = ta.selectionStart, end = ta.selectionEnd;
+      const sel = ta.value.slice(start, end) || 'Текст';
+      const snippets = {
+        h2: `<h2>${sel}</h2>\n`,
+        h3: `<h3>${sel}</h3>\n`,
+        b: `<strong>${sel}</strong>`,
+        i: `<em>${sel}</em>`,
+        ul: `<ul>\n  <li>${sel}</li>\n</ul>\n`,
+        quote: `<blockquote>${sel}</blockquote>\n`,
+        img: `<figure>\n  <img src="https://..." alt="${sel}">\n  <figcaption>${sel}</figcaption>\n</figure>\n`,
+        wiki: `[[${sel}]]`,
+        ref: `[1]`
+      };
+      ta.setRangeText(snippets[f] || '', start, end, 'end');
+      ta.focus();
+    };
+  });
+
+  // Live Preview Toggle
+  document.getElementById('btn-toggle-preview').onclick = () => {
+    const ta = document.getElementById('af-body');
+    const pv = document.getElementById('af-preview');
+    if (pv.style.display === 'none') {
+      pv.innerHTML = processWikiLinks(ta.value);
+      pv.style.display = 'block';
+      ta.style.display = 'none';
+    } else {
+      pv.style.display = 'none';
+      ta.style.display = 'block';
+    }
+  };
+
+  document.getElementById('admin-article-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('af-id').value || uid('art');
+    const title = document.getElementById('af-title').value.trim();
+    const yearRaw = document.getElementById('af-year').value.trim();
+    const kvRows = Array.from(document.querySelectorAll('#kv-builder .kv-row')).map(r => ({
+      k: r.querySelector('.kv-k').value.trim(),
+      v: r.querySelector('.kv-v').value.trim()
+    })).filter(r => r.k || r.v);
+
+    const art = {
+      id,
+      slug: Engine.slugify(title),
+      title,
+      era: document.getElementById('af-era').value,
+      year: yearRaw === '' ? null : Number(yearRaw),
+      verticalScript: document.getElementById('af-vertical').value.trim(),
+      infoboxImage: document.getElementById('af-img').value.trim(),
+      infoboxCaption: document.getElementById('af-img-cap').value.trim(),
+      prevId: document.getElementById('af-prev').value,
+      nextId: document.getElementById('af-next').value,
+      kvRows,
+      body: document.getElementById('af-body').value,
+      references: document.getElementById('af-refs').value,
+      author: currentUser.username || 'Админ',
+      updatedAt: new Date().toISOString().slice(0, 10)
+    };
+    await persistDoc('articles', art);
+    resetArticleForm();
+    populateAdminSelects();
+    renderAdminTables();
+    renderAll();
+    toast('Нийтлэл хадгалагдлаа.');
+  });
+
+  // Era Form
+  document.getElementById('admin-era-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const era = {
+      id: document.getElementById('ef-id').value || uid('era'),
+      name: document.getElementById('ef-name').value.trim(),
+      order: Number(document.getElementById('ef-order').value || 0)
+    };
+    await persistDoc('eras', era);
+    e.target.reset();
+    document.getElementById('ef-id').value = '';
+    populateAdminSelects();
+    renderAdminTables();
+    renderEncyclopedia();
+    toast('Түүхэн үе хадгалагдлаа.');
+  });
+
+  // Interactive Leaflet Coordinate Picker
+  function initPickerMap() {
+    if (!pickerMap) {
+      pickerMap = L.map('picker-map').setView([46.8625, 103.8467], 5);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 18 }).addTo(pickerMap);
+      pickerMap.on('click', (ev) => {
+        const lat = ev.latlng.lat.toFixed(5);
+        const lng = ev.latlng.lng.toFixed(5);
+        document.getElementById('pf-lat').value = lat;
+        document.getElementById('pf-lng').value = lng;
+        if (pickerMarker) pickerMarker.setLatLng(ev.latlng);
+        else pickerMarker = L.marker(ev.latlng).addTo(pickerMap);
+      });
+    }
+    pickerMap.invalidateSize();
+  }
+
+  document.getElementById('admin-pin-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pin = {
+      id: document.getElementById('pf-id').value || uid('pin'),
+      title: document.getElementById('pf-title').value.trim(),
+      articleSlug: document.getElementById('pf-article').value,
+      lat: Number(document.getElementById('pf-lat').value),
+      lng: Number(document.getElementById('pf-lng').value),
+      image: document.getElementById('pf-img').value.trim(),
+      summary: document.getElementById('pf-summary').value.trim()
+    };
+    await persistDoc('pins', pin);
+    e.target.reset();
+    document.getElementById('pf-id').value = '';
+    renderAdminTables();
+    if (mainMap) initMainMap();
+    toast('Газрын зургийн цэг хадгалагдлаа.');
+  });
+
+  // Channel Form
+  document.getElementById('admin-channel-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const ch = {
+      id: uid('ch'),
+      name: document.getElementById('cf-name').value.trim().toLowerCase().replace(/\s+/g, '-'),
+      description: document.getElementById('cf-desc').value.trim(),
+      locked: false
+    };
+    await persistDoc('channels', ch);
+    e.target.reset();
+    renderAdminTables();
+    renderChat();
+    toast('Суваг үүслээ.');
+  });
+
+  // Backup Export / Import
+  document.getElementById('btn-export-json').onclick = () => {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `mongolarchive-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  document.getElementById('input-import-json').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        db = { ...emptyDB(), ...parsed };
+        if (activeMode === 'local') saveLocal();
+        renderAll();
+        populateAdminSelects();
+        renderAdminTables();
+        toast('Нөөцлөлт амжилттай сэргээгдлээ.');
+      } catch (_) {
+        toast('JSON файл буруу байна.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  function renderAdminTables() {
+    // Articles table
+    document.getElementById('admin-articles-table').innerHTML = `
+      <tr><th>Гарчиг</th><th>Түүхэн үе</th><th>Он</th><th>Үйлдэл</th></tr>
+      ${db.articles.map(a => `
+        <tr>
+          <td>${escHtml(a.title)}</td>
+          <td>${escHtml(a.era || '—')}</td>
+          <td>${formatYear(a.year) || '—'}</td>
+          <td>
+            <button type="button" class="btn btn-sm" data-eart="${escHtml(a.id)}">Засах</button>
+            <button type="button" class="btn btn-sm" style="color:var(--danger);" data-dart="${escHtml(a.id)}">Устгах</button>
+          </td>
+        </tr>
+      `).join('')}
+    `;
+    document.querySelectorAll('[data-eart]').forEach(b => {
+      b.onclick = () => {
+        const a = db.articles.find(x => x.id === b.dataset.eart);
+        if (!a) return;
+        document.getElementById('af-id').value = a.id;
+        document.getElementById('af-title').value = a.title || '';
+        document.getElementById('af-era').value = a.era || '';
+        document.getElementById('af-year').value = a.year ?? '';
+        document.getElementById('af-vertical').value = a.verticalScript || '';
+        document.getElementById('af-img').value = a.infoboxImage || '';
+        document.getElementById('af-img-cap').value = a.infoboxCaption || '';
+        document.getElementById('af-prev').value = a.prevId || '';
+        document.getElementById('af-next').value = a.nextId || '';
+        document.getElementById('af-body').value = a.body || '';
+        document.getElementById('af-refs').value = a.references || '';
+        document.getElementById('kv-builder').innerHTML = '';
+        (a.kvRows || []).forEach(r => addKvRow(r.k, r.v));
+      };
+    });
+    document.querySelectorAll('[data-dart]').forEach(b => {
+      b.onclick = async () => { await deleteDocById('articles', b.dataset.dart); populateAdminSelects(); renderAdminTables(); renderAll(); };
+    });
+
+    // Eras table
+    document.getElementById('admin-eras-table').innerHTML = `
+      <tr><th>Нэр</th><th>Дараалал</th><th>Үйлдэл</th></tr>
+      ${db.eras.map(e => `
+        <tr>
+          <td>${escHtml(e.name)}</td>
+          <td>${e.order || 0}</td>
+          <td>
+            <button type="button" class="btn btn-sm" data-eera="${escHtml(e.id)}">Засах</button>
+            <button type="button" class="btn btn-sm" style="color:var(--danger);" data-dera="${escHtml(e.id)}">Устгах</button>
+          </td>
+        </tr>
+      `).join('')}
+    `;
+    document.querySelectorAll('[data-eera]').forEach(b => {
+      b.onclick = () => {
+        const er = db.eras.find(x => x.id === b.dataset.eera);
+        document.getElementById('ef-id').value = er.id;
+        document.getElementById('ef-name').value = er.name;
+        document.getElementById('ef-order').value = er.order || 0;
+      };
+    });
+    document.querySelectorAll('[data-dera]').forEach(b => {
+      b.onclick = async () => { await deleteDocById('eras', b.dataset.dera); populateAdminSelects(); renderAdminTables(); renderEncyclopedia(); };
+    });
+
+    // Pins table
+    document.getElementById('admin-pins-table').innerHTML = `
+      <tr><th>Газар</th><th>Координат</th><th>Үйлдэл</th></tr>
+      ${db.pins.map(p => `
+        <tr>
+          <td>${escHtml(p.title)}</td>
+          <td>${Number(p.lat).toFixed(4)}, ${Number(p.lng).toFixed(4)}</td>
+          <td>
+            <button type="button" class="btn btn-sm" data-epin="${escHtml(p.id)}">Засах</button>
+            <button type="button" class="btn btn-sm" style="color:var(--danger);" data-dpin="${escHtml(p.id)}">Устгах</button>
+          </td>
+        </tr>
+      `).join('')}
+    `;
+    document.querySelectorAll('[data-epin]').forEach(b => {
+      b.onclick = () => {
+        const p = db.pins.find(x => x.id === b.dataset.epin);
+        document.getElementById('pf-id').value = p.id;
+        document.getElementById('pf-title').value = p.title;
+        document.getElementById('pf-article').value = p.articleSlug || '';
+        document.getElementById('pf-lat').value = p.lat;
+        document.getElementById('pf-lng').value = p.lng;
+        document.getElementById('pf-img').value = p.image || '';
+        document.getElementById('pf-summary').value = p.summary || '';
+      };
+    });
+    document.querySelectorAll('[data-dpin]').forEach(b => {
+      b.onclick = async () => { await deleteDocById('pins', b.dataset.dpin); renderAdminTables(); if (mainMap) initMainMap(); };
+    });
+
+    // Channels & Messages tables
+    document.getElementById('admin-channels-table').innerHTML = `
+      <tr><th>Суваг</th><th>Тайлбар</th><th>Үйлдэл</th></tr>
+      ${db.channels.map(c => `
+        <tr>
+          <td>#${escHtml(c.name)}</td>
+          <td>${escHtml(c.description || '')}</td>
+          <td><button type="button" class="btn btn-sm" style="color:var(--danger);" data-dch="${escHtml(c.id)}">Устгах</button></td>
+        </tr>
+      `).join('')}
+    `;
+    document.querySelectorAll('[data-dch]').forEach(b => {
+      b.onclick = async () => { await deleteDocById('channels', b.dataset.dch); renderAdminTables(); renderChat(); };
+    });
+
+    document.getElementById('admin-messages-table').innerHTML = `
+      <tr><th>Хэрэглэгч</th><th>Зурвас</th><th>Үйлдэл</th></tr>
+      ${db.messages.slice(-20).reverse().map(m => `
+        <tr>
+          <td>${escHtml(m.username)}</td>
+          <td>${escHtml((m.text || '').slice(0, 60))}</td>
+          <td><button type="button" class="btn btn-sm" style="color:var(--danger);" data-dm="${escHtml(m.id)}">Устгах</button></td>
+        </tr>
+      `).join('')}
+    `;
+    document.querySelectorAll('[data-dm]').forEach(b => {
+      b.onclick = async () => { await deleteDocById('messages', b.dataset.dm); renderAdminTables(); renderChat(); };
+    });
+
+    // Users & Roles table
+    document.getElementById('admin-users-table').innerHTML = `
+      <tr><th>Хэрэглэгч</th><th>Цол</th><th>Төлөв</th><th>Үйлдэл</th></tr>
+      ${db.users.map(u => `
+        <tr>
+          <td>${escHtml(u.username)} <span style="font-size:11px;color:var(--text-muted);">(${escHtml(u.email)})</span></td>
+          <td>
+            <select class="form-control" style="padding:3px 6px;font-size:12px;" data-urole="${escHtml(u.id)}">
+              ${ROLES.map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${r}</option>`).join('')}
+            </select>
+          </td>
+          <td>${u.banned ? 'Ban' : u.muted ? 'Mute' : 'Идэвхтэй'}</td>
+          <td>
+            <button type="button" class="btn btn-sm" data-umute="${escHtml(u.id)}">${u.muted ? 'Unmute' : 'Mute'}</button>
+            <button type="button" class="btn btn-sm" style="color:var(--danger);" data-uban="${escHtml(u.id)}">${u.banned ? 'Unban' : 'Ban'}</button>
+          </td>
+        </tr>
+      `).join('')}
+    `;
+    document.querySelectorAll('[data-urole]').forEach(sel => {
+      sel.onchange = async () => {
+        const u = db.users.find(x => x.id === sel.dataset.urole);
+        if (!u) return;
+        u.role = sel.value;
+        await persistDoc('users', u);
+        renderChat();
+        toast('Цол шинэчлэгдлээ.');
+      };
+    });
+    document.querySelectorAll('[data-umute]').forEach(b => {
+      b.onclick = async () => {
+        const u = db.users.find(x => x.id === b.dataset.umute);
+        u.muted = !u.muted;
+        await persistDoc('users', u);
+        renderAdminTables();
+        renderChat();
+      };
+    });
+    document.querySelectorAll('[data-uban]').forEach(b => {
+      b.onclick = async () => {
+        const u = db.users.find(x => x.id === b.dataset.uban);
+        u.banned = !u.banned;
+        await persistDoc('users', u);
+        renderAdminTables();
+        renderChat();
+      };
+    });
+  }
+
+  // =========================================================================
+  // 14. EVENT LISTENERS (User Auth, Chat, Profile, Navigation)
+  // =========================================================================
+  document.getElementById('btn-mode-login').onclick = () => showAuthModal('login');
+  document.getElementById('btn-mode-register').onclick = () => showAuthModal('register');
+
+  document.getElementById('auth-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('auth-email').value.trim().toLowerCase();
+    const pass = document.getElementById('auth-password').value;
+    const username = document.getElementById('auth-username').value.trim();
+    const errEl = document.getElementById('auth-error');
+    errEl.textContent = '';
+
+    try {
+      const pwHash = await sha256Hex(pass);
+      if (authMode === 'register') {
+        if (!username) { errEl.textContent = 'Нэрээ оруулна уу.'; return; }
+        let userId = uid('usr');
+        if (activeMode === 'firebase' && fb) {
+          const cred = await fb.authMod.createUserWithEmailAndPassword(fb.auth, email, pass);
+          userId = cred.user.uid;
+        }
+        const newUser = {
+          id: userId, username, email, passwordHash: activeMode === 'firebase' ? '' : pwHash,
+          role: 'Гишүүн', color: '#3366cc', bio: '', muted: false, banned: false
+        };
+        await persistDoc('users', newUser);
+        currentUser = { ...newUser };
+        delete currentUser.passwordHash;
+      } else {
+        if (activeMode === 'firebase' && fb) {
+          const cred = await fb.authMod.signInWithEmailAndPassword(fb.auth, email, pass);
+          const existing = db.users.find(u => u.id === cred.user.uid);
+          currentUser = existing || { id: cred.user.uid, email, username: email.split('@')[0], role: email === ADMIN_EMAIL ? 'Админ' : 'Гишүүн', color: '#3366cc', bio: '' };
+        } else if (activeMode === 'cpp') {
+          currentUser = await apiFetch('/users/login', { method: 'POST', body: JSON.stringify({ email, passwordHash: pwHash }) });
+        } else {
+          const u = db.users.find(x => x.email === email && x.passwordHash === pwHash);
+          if (!u) { errEl.textContent = 'Имэйл эсвэл нууц үг буруу байна.'; return; }
+          currentUser = { ...u };
+          delete currentUser.passwordHash;
+        }
+      }
+      saveSession();
+      closeModal('modal-auth');
+      renderAll();
+      toast('Тавтай морил, ' + currentUser.username + '!');
+    } catch (err) {
+      errEl.textContent = 'Алдаа гарлаа. Мэдээллээ шалгана уу.';
+    }
+  });
+
+  document.getElementById('profile-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!currentUser) return;
+    currentUser.color = document.getElementById('prof-color').value;
+    currentUser.bio = document.getElementById('prof-bio').value.trim();
+    const u = db.users.find(x => x.id === currentUser.id);
+    if (u) {
+      u.color = currentUser.color;
+      u.bio = currentUser.bio;
+      await persistDoc('users', u);
+    }
+    saveSession();
+    closeModal('modal-profile');
+    renderAll();
+    toast('Профайл шинэчлэгдлээ.');
+  });
+
+  document.getElementById('btn-logout').onclick = async () => {
+    if (activeMode === 'firebase' && fb) await fb.authMod.signOut(fb.auth);
+    currentUser = null;
+    saveSession();
+    closeModal('modal-profile');
+    renderAll();
+  };
+
+  document.getElementById('chat-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!currentUser || currentUser.muted || currentUser.banned || !activeChannelId) return;
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    const msg = {
+      id: uid('msg'),
+      channelId: activeChannelId,
+      userId: currentUser.id,
+      username: currentUser.username,
+      role: currentUser.role || 'Гишүүн',
+      color: currentUser.color || '#3366cc',
+      text,
+      createdAt: new Date().toISOString()
+    };
+    input.value = '';
+    await persistDoc('messages', msg);
+    renderChat();
+  });
+
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.onclick = () => switchView(btn.dataset.view);
+  });
+
+  document.getElementById('brand-home').onclick = () => {
+    activeEraFilter = null;
+    activeArticleSlug = null;
+    switchView('encyclopedia');
+  };
+
+  document.getElementById('btn-hamburger').onclick = () => {
+    const active = document.querySelector('.view-section.active')?.id;
+    if (active === 'view-encyclopedia') document.getElementById('wiki-sidebar').classList.toggle('drawer-open');
+    else if (active === 'view-chat') document.getElementById('chat-sidebar').classList.toggle('drawer-open');
+    else document.getElementById('nav-tabs').classList.toggle('mobile-open');
+  };
+
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.onclick = () => closeModal(btn.dataset.close);
+  });
+
+  window.addEventListener('hashchange', handleHash);
+
+  // Boot Application
+  (async () => {
+    await Engine.init();
+    await initStorage();
+    renderAll();
+    handleHash();
+  })();
+})();
+</script>
+</body>
+</html>
