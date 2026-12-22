@@ -59,6 +59,7 @@ GITHUB PAGES DEPLOYMENT:
    the footer copyright text.
 ================================================================================
 -->
+<link rel="manifest" href="manifest.json">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#9a6e1f">
@@ -69,6 +70,76 @@ GITHUB PAGES DEPLOYMENT:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Mongolian&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+/* Instant taps & smoother mobile scrolling */
+  button, a, .nav-tab, .channel-item, .timeline-card {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wiki-sidebar, .chat-sidebar, .chat-members, .chat-feed, .modal {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .btn-members-toggle {
+    display: none;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  @media (max-width: 768px) {
+    /* Mobile Member List slide-in right drawer */
+    .btn-members-toggle { display: inline-flex; align-items: center; gap: 4px; }
+    .chat-members {
+      display: block !important;
+      position: fixed;
+      top: var(--nav-h);
+      right: 0;
+      bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+      width: 240px;
+      z-index: 955;
+      box-shadow: -6px 0 24px rgba(0, 0, 0, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+    }
+    .chat-members.drawer-open { transform: translateX(0); }
+
+    /* Smooth slide animation for left drawers */
+    .wiki-sidebar, .chat-sidebar {
+      display: block !important;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+      z-index: 955;
+      transform: translateX(-105%);
+      transition: transform 0.22s ease;
+      box-shadow: 6px 0 24px rgba(0, 0, 0, 0.16);
+    }
+    .wiki-sidebar.drawer-open, .chat-sidebar.drawer-open {
+      transform: translateX(0);
+    }
+
+    /* Extra safety for narrow phones (320px - 375px) */
+    .brand span { display: none; }
+    .topbar { padding: 0 8px; gap: 6px; }
+    .search-input { font-size: 15px !important; }
+    .auth-area .btn { padding: 5px 8px; font-size: 12px; }
+    .theme-toggle { padding: 5px 6px; font-size: 13px; }
+    .chat-header { gap: 8px; padding: 10px 12px; }
+    .chat-header h3 { font-size: 14px; white-space: nowrap; }
+    #active-channel-desc { display: none; }
+
+    /* Bigger tap targets inside infobox & timeline */
+    .infobox-nav button { padding: 10px 6px; font-size: 12px; }
+    .timeline-card { padding: 12px 14px; }
+    .timeline-spine { padding-left: 22px; }
+    .timeline-card::before { left: -30px; }
+  }
 <style>
   :root {
     --bg: #f8f9fa;
@@ -2728,6 +2799,68 @@ GITHUB PAGES DEPLOYMENT:
   };
   window.addEventListener('hashchange', () => setTimeout(updateTitle, 60));
 })();
+// 8. Mobile Chat Members Drawer Button (👥)
+  const chatHeader = document.querySelector('.chat-header');
+  const membersDrawer = document.getElementById('chat-members');
+  if (chatHeader && membersDrawer && !document.getElementById('btn-members-toggle')) {
+    const mBtn = document.createElement('button');
+    mBtn.type = 'button';
+    mBtn.id = 'btn-members-toggle';
+    mBtn.className = 'btn-members-toggle';
+    mBtn.textContent = '👥';
+    mBtn.title = 'Гишүүд';
+    mBtn.onclick = () => {
+      const opening = !membersDrawer.classList.contains('drawer-open');
+      closeDrawers();
+      membersDrawer.classList.toggle('drawer-open', opening);
+      backdrop?.classList.toggle('open', opening);
+    };
+    chatHeader.appendChild(mBtn);
+  }
+  const _origClose = closeDrawers;
+  backdrop?.addEventListener('click', () => membersDrawer?.classList.remove('drawer-open'));
+
+  // 9. Touch Swipe Gestures (Edge-swipe right opens drawer, swipe left closes)
+  let touchStartX = 0, touchStartY = 0;
+  document.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (window.innerWidth > 768) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+    if (dy > 55) return; // ignore vertical scrolling
+    const activeView = document.querySelector('.view-section.active')?.id;
+
+    // Swipe right from left edge -> open drawer
+    if (touchStartX < 36 && dx > 65) {
+      if (activeView === 'view-encyclopedia') {
+        document.getElementById('wiki-sidebar')?.classList.add('drawer-open');
+        backdrop?.classList.add('open');
+      } else if (activeView === 'view-chat') {
+        document.getElementById('chat-sidebar')?.classList.add('drawer-open');
+        backdrop?.classList.add('open');
+      }
+    }
+    // Swipe left -> close left drawer
+    if (dx < -65) {
+      _origClose();
+    }
+    // Swipe right -> close right members drawer
+    if (dx > 65 && membersDrawer?.classList.contains('drawer-open')) {
+      membersDrawer.classList.remove('drawer-open');
+      backdrop?.classList.remove('open');
+    }
+  }, { passive: true });
+
+  // 10. Subtle Haptic Feedback on Bottom Nav Taps (supported phones)
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      if (navigator.vibrate) navigator.vibrate(10);
+    });
+  });
 </script>
 </body>
 </html>
