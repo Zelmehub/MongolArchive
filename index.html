@@ -1917,8 +1917,8 @@ GITHUB PAGES DEPLOYMENT:
   function initMainMap() {
     if (!mainMap) {
       mainMap = L.map('history-map').setView([46.8625, 103.8467], 5);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
         maxZoom: 19
       }).addTo(mainMap);
       mainMarkersLayer = L.layerGroup().addTo(mainMap);
@@ -2326,7 +2326,7 @@ GITHUB PAGES DEPLOYMENT:
   function initPickerMap() {
     if (!pickerMap) {
       pickerMap = L.map('picker-map').setView([46.8625, 103.8467], 5);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 18 }).addTo(pickerMap);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(pickerMap);
       pickerMap.on('click', (ev) => {
         const lat = ev.latlng.lat.toFixed(5);
         const lng = ev.latlng.lng.toFixed(5);
