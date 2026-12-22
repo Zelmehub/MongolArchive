@@ -1334,17 +1334,23 @@ GITHUB PAGES DEPLOYMENT:
   }
 
   async function persistDoc(col, item) {
-    const idx = db[col].findIndex(x => x.id === item.id);
-    if (idx >= 0) db[col][idx] = item;
-    else db[col].push(item);
-
-    if (activeMode === 'local') {
-      saveLocal();
-    } else if (activeMode === 'cpp') {
-      const endpoint = col === 'users' ? '/users/register' : `/${col}`;
-      await apiFetch(endpoint, { method: 'POST', body: JSON.stringify(item) });
-    } else if (activeMode === 'firebase' && fb) {
-      await fb.fsMod.setDoc(fb.fsMod.doc(fb.store, col, item.id), item);
+    try {
+      if (activeMode === 'local') {
+        const idx = db[col].findIndex(x => x.id === item.id);
+        if (idx >= 0) db[col][idx] = item; else db[col].push(item);
+        saveLocal();
+      } else if (activeMode === 'cpp') {
+        const endpoint = col === 'users' ? '/users/register' : `/${col}`;
+        await apiFetch(endpoint, { method: 'POST', body: JSON.stringify(item) });
+      } else if (activeMode === 'firebase' && fb) {
+        await fb.fsMod.setDoc(fb.fsMod.doc(fb.store, col, item.id), item);
+      }
+      const idx = db[col].findIndex(x => x.id === item.id);
+      if (idx >= 0) db[col][idx] = item; else db[col].push(item);
+    } catch (err) {
+      console.error('Хадгалах алдаа:', err);
+      toast('Хадгалах алдаа: ' + (err?.code || err?.message || err));
+      throw err;
     }
   }
 
