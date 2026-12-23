@@ -1418,9 +1418,9 @@ GITHUB PAGES DEPLOYMENT:
     _slugify: jsSlugify,
     _search: (arts, q) => jsSearch(arts, q),
     _sortTimeline: (arts) => jsSortTimeline(arts),
-    slugify(title) { return this._slugify(title); },
-    search(arts, q) { return this._search(arts, q); },
-    sortTimeline(arts) { return this._sortTimeline(arts); },
+    slugify(title) { try { return this._slugify(title) || jsSlugify(title); } catch (_) { return jsSlugify(title); } },
+    search(arts, q) { try { return this._search(arts, q); } catch (_) { return jsSearch(arts, q); } },
+    sortTimeline(arts) { try { return this._sortTimeline(arts); } catch (_) { return jsSortTimeline(arts); } },
     async init() {
       const pill = document.getElementById('pill-engine');
       try {
