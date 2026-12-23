@@ -2700,6 +2700,19 @@ GITHUB PAGES DEPLOYMENT:
 
   window.addEventListener('hashchange', handleHash);
 
+  // Нийтлэлийн карт / WikiLink дээр дарахад hash ижил байсан ч шууд нээх
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#article/"]');
+    if (!link) return;
+    const raw = (link.getAttribute('href') || '').slice(9);
+    if (!raw) return;
+    e.preventDefault();
+    activeArticleSlug = decodeURIComponent(raw);
+    if (location.hash !== `#article/${raw}`) location.hash = `#article/${raw}`;
+    switchView('encyclopedia', false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
   // Boot Application
   (async () => {
     await Engine.init();
