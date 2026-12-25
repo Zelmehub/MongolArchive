@@ -460,6 +460,28 @@ GITHUB PAGES DEPLOYMENT:
     font-size: 20px; line-height: 1.5;
     color: var(--gold); max-height: 130px;
   }
+    .infobox-symbols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px;
+    border-bottom: 1px solid var(--border-light);
+    text-align: center;
+    align-items: end;
+  }
+  .infobox-symbols img {
+    max-height: 64px;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 0 auto 4px;
+    display: block;
+    border-radius: 2px;
+  }
+  .infobox-symbols span {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+  }
   .infobox-img-wrap { padding: 10px; text-align: center; border-bottom: 1px solid var(--border-light); }
   .infobox-img-wrap img { max-width: 100%; border-radius: 4px; max-height: 260px; object-fit: cover; }
   .infobox-caption { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
@@ -1139,6 +1161,16 @@ GITHUB PAGES DEPLOYMENT:
             <div class="form-group">
               <label>Зургийн тайлбар</label>
               <input type="text" class="form-control" id="af-img-cap">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">
+            <div>
+              <label>Төрийн далбаа (зургийн URL)</label>
+              <input type="url" id="af-flag" placeholder="https://.../flag.svg">
+            </div>
+            <div>
+              <label>Төрийн сүлд (зургийн URL)</label>
+              <input type="url" id="af-emblem" placeholder="https://.../emblem.svg">
             </div>
           </div>
           <div class="form-row">
@@ -1854,6 +1886,11 @@ GITHUB PAGES DEPLOYMENT:
           <div class="vertical-mongol">${escHtml(article.verticalScript)}</div>
         </div>
       ` : ''}
+      ${(article.flagUrl || article.emblemUrl) ? `
+        <div class="infobox-symbols">
+          ${article.flagUrl ? `<div><img src="${escHtml(article.flagUrl)}" alt="Төрийн далбаа"><span>Төрийн далбаа</span></div>` : ''}
+          ${article.emblemUrl ? `<div><img src="${escHtml(article.emblemUrl)}" alt="Төрийн сүлд"><span>Төрийн сүлд</span></div>` : ''}
+        </div>` : ''}
       ${article.infoboxImage ? `
         <div class="infobox-img-wrap">
           <img src="${escHtml(article.infoboxImage)}" alt="${escHtml(article.title)}">
@@ -2289,6 +2326,8 @@ GITHUB PAGES DEPLOYMENT:
       verticalScript: document.getElementById('af-vertical').value.trim(),
       infoboxImage: document.getElementById('af-img').value.trim(),
       infoboxCaption: document.getElementById('af-img-cap').value.trim(),
+      flagUrl: (document.getElementById('af-flag')?.value || '').trim(),
+      emblemUrl: (document.getElementById('af-emblem')?.value || '').trim(),
       prevId: document.getElementById('af-prev').value,
       nextId: document.getElementById('af-next').value,
       kvRows,
@@ -2432,6 +2471,8 @@ GITHUB PAGES DEPLOYMENT:
         document.getElementById('af-vertical').value = a.verticalScript || '';
         document.getElementById('af-img').value = a.infoboxImage || '';
         document.getElementById('af-img-cap').value = a.infoboxCaption || '';
+        if (document.getElementById('af-flag')) document.getElementById('af-flag').value = a.flagUrl || '';
+        if (document.getElementById('af-emblem')) document.getElementById('af-emblem').value = a.emblemUrl || '';
         document.getElementById('af-prev').value = a.prevId || '';
         document.getElementById('af-next').value = a.nextId || '';
         document.getElementById('af-body').value = a.body || '';
