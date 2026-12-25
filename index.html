@@ -3117,6 +3117,19 @@ GITHUB PAGES DEPLOYMENT:
   function escAttr(v) {
     return String(v || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
+  function setGalleryStatus(msg, isErr) {
+    let el = document.getElementById('af-gallery-status');
+    if (!el) {
+      const box = document.getElementById('af-gallery-builder');
+      if (!box) return;
+      el = document.createElement('div');
+      el.id = 'af-gallery-status';
+      el.style.cssText = 'font-size:12px;margin-top:6px;font-weight:600;';
+      box.appendChild(el);
+    }
+    el.style.color = isErr ? '#dc2626' : '#16a34a';
+    el.textContent = msg;
+  }
   function addGalleryRow(url, cap) {
     const rows = document.getElementById('af-gallery-rows');
     if (!rows) return;
@@ -3132,8 +3145,8 @@ GITHUB PAGES DEPLOYMENT:
   function findBodyTextarea() {
     return document.getElementById('af-content')
       || document.getElementById('af-body')
-      || document.querySelector('#af-gallery-builder')?.closest('form, .admin-panel, .modal, div')?.querySelector('textarea:not(#af-infobox)')
-      || null;
+      || document.querySelector('#af-gallery-builder')?.closest('form, .admin-panel, .modal, section, div')?.querySelector('textarea:not(#af-infobox)')
+      || Array.from(document.querySelectorAll('textarea')).find(t => t.id !== 'af-infobox');
   }
   function insertGalleryHtml() {
     const rows = Array.from(document.querySelectorAll('#af-gallery-rows .gallery-builder-row'));
@@ -3141,26 +3154,58 @@ GITHUB PAGES DEPLOYMENT:
       url: r.querySelector('.gb-url').value.trim(),
       cap: r.querySelector('.gb-cap').value.trim()
     })).filter(it => it.url);
+
     if (!items.length) {
-      alert('Эхлээд дор хаяж нэг зургийн URL оруулна уу.');
+      setGalleryStatus('Эхлээд дор хаяж нэг зургийн URL оруулна уу.', true);
       return;
     }
+
     const figures = items.map(it =>
-      '  <figure>\n    <img src="' + escAttr(it.url) + '" alt="' + escAttr(it.cap) + '">\n' +
-      (it.cap ? '    <figcaption>' + escAttr(it.cap) + '</figcaption>\n' : '') +
+      '  <figure>
+    <img src="' + escAttr(it.url) + '" alt="' + escAttr(it.cap) + '">
+' +
+      (it.cap ? '    <figcaption>' + escAttr(it.cap) + '</figcaption>
+' : '') +
       '  </figure>'
-    ).join('\n');
-    const html = '\n<h2>Зургийн цомог</h2>\n<div class="article-gallery">\n' + figures + '\n</div>\n';
+    ).join('
+');
+
     const ta = findBodyTextarea();
     if (!ta) {
-      navigator.clipboard?.writeText(html);
-      alert('Цомгийн HTML clipboard руу хуулагдлаа - нийтлэлийн агуулга дотор Ctrl+V хийнэ үү.');
+      setGalleryStatus('Нийтлэлийн агуулгын талбар олдсонгүй.', true);
       return;
     }
-    const pos = ta.selectionStart ?? ta.value.length;
-    ta.value = ta.value.slice(0, pos) + html + ta.value.slice(pos);
+
+    const marker = '<div class="article-gallery">';
+    const startIdx = ta.value.indexOf(marker);
+    if (startIdx !== -1) {
+      const closeIdx = ta.value.indexOf('</div>', startIdx + marker.length);
+      if (closeIdx !== -1) {
+        ta.value = ta.value.slice(0, closeIdx) + figures + '
+' + ta.value.slice(closeIdx);
+      } else {
+        ta.value = ta.value + '
+' + figures + '
+</div>
+';
+      }
+    } else {
+      const html = '
+<h2>Зургийн цомог</h2>
+<div class="article-gallery">
+' + figures + '
+</div>
+';
+      ta.value = ta.value + html;
+    }
+
     ta.dispatchEvent(new Event('input', { bubbles: true }));
-    if (typeof toast === 'function') toast(items.length + ' зурагтай цомог нийтлэлд нэмэгдлээ.');
+    ta.dispatchEvent(new Event('change', { bubbles: true }));
+
+    const total = (ta.value.match(/<figure>/g) || []).length;
+    setGalleryStatus('Амжилттай! Нийт ' + total + ' зураг цомогт орлоо (хадгалах товчоо дараарай).', false);
+    if (typeof toast === 'function') toast('Нийт ' + total + ' зураг цомогт орлоо.');
+
     document.getElementById('af-gallery-rows').innerHTML = '';
     addGalleryRow('', '');
   }
@@ -3169,7 +3214,7 @@ GITHUB PAGES DEPLOYMENT:
     const insBtn = document.getElementById('af-gallery-insert-btn');
     if (addBtn) addBtn.addEventListener('click', () => addGalleryRow('', ''));
     if (insBtn) insBtn.addEventListener('click', insertGalleryHtml);
-    addGalleryRow('', '');
+    if (!document.querySelector('#af-gallery-rows .gallery-builder-row')) addGalleryRow('', '');
   });
 })();
 </script>
