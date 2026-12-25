@@ -3143,10 +3143,7 @@ GITHUB PAGES DEPLOYMENT:
     rows.appendChild(row);
   }
   function findBodyTextarea() {
-    return document.getElementById('af-content')
-      || document.getElementById('af-body')
-      || (document.getElementById('af-gallery-builder')?.closest('form, .admin-panel, .modal, section, div')?.querySelector('textarea:not(#af-infobox)'))
-      || Array.from(document.querySelectorAll('textarea')).find(function(t) { return t.id !== 'af-infobox'; });
+    return document.getElementById('af-body');
   }
   function insertGalleryHtml() {
     const rows = Array.from(document.querySelectorAll('#af-gallery-rows .gallery-builder-row'));
