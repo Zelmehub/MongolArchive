@@ -265,9 +265,28 @@ GITHUB PAGES DEPLOYMENT:
   }
   .gallery-builder-row {
     display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    gap: 6px;
-    margin-bottom: 6px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: end;
+  }
+  .gallery-builder-row label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .gallery-builder-row input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+  @media (max-width: 640px) {
+    .gallery-builder-row {
+      grid-template-columns: 1fr;
+    }
   }
   .gallery-builder-actions {
     display: flex;
@@ -3137,9 +3156,9 @@ GITHUB PAGES DEPLOYMENT:
     const row = document.createElement('div');
     row.className = 'gallery-builder-row';
     row.innerHTML =
-      '<input type="url" class="gb-url" placeholder="Зургийн URL (https://...)" value="' + escAttr(url) + '">' +
-      '<input type="text" class="gb-cap" placeholder="Зургийн тайлбар" value="' + escAttr(cap) + '">' +
-      '<button type="button" class="gb-del" title="Устгах" style="padding:4px 9px;cursor:pointer;">x</button>';
+      '<div><label>Зургийн URL (https://...)</label><input type="url" class="gb-url" placeholder="https://upload.wikimedia.org/..." value="' + escAttr(url) + '"></div>' +
+      '<div><label>Зургийн тайлбар</label><input type="text" class="gb-cap" placeholder="Тайлбар бичих..." value="' + escAttr(cap) + '"></div>' +
+      '<button type="button" class="gb-del" title="Устгах" style="padding:7px 10px;cursor:pointer;">x</button>';
     row.querySelector('.gb-del').addEventListener('click', function() { row.remove(); });
     rows.appendChild(row);
   }
@@ -3157,6 +3176,11 @@ GITHUB PAGES DEPLOYMENT:
 
     if (!items.length) {
       setGalleryStatus('Эхлээд дор хаяж нэг зургийн URL оруулна уу.', true);
+      return;
+    }
+    var bad = items.find(function(it) { return !/^https?:\/\//i.test(it.url); });
+    if (bad) {
+      setGalleryStatus('Алдаа: Зургийн URL нь заавал https://...-ээр эхлэх ёстой! (Тайлбар талбартай андуурагдсан байна)', true);
       return;
     }
 
