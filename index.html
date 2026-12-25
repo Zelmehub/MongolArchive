@@ -347,6 +347,30 @@ GITHUB PAGES DEPLOYMENT:
     border-color: #2563eb;
   }
 
+
+  /* wiki-infobox-scroll */
+  @media (min-width: 901px) {
+    .wiki-infobox {
+      max-height: calc(100vh - 88px) !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain !important;
+      scrollbar-width: thin;
+    }
+    .wiki-infobox::-webkit-scrollbar {
+      width: 6px;
+    }
+    .wiki-infobox::-webkit-scrollbar-thumb {
+      background: var(--border-light);
+      border-radius: 999px;
+    }
+  }
+  @media print {
+    .wiki-infobox {
+      max-height: none !important;
+      overflow: visible !important;
+    }
+  }
+
 </style>
 <style>
   :root {
