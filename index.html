@@ -307,6 +307,46 @@ GITHUB PAGES DEPLOYMENT:
 
 
   .infobox-nav { display: none !important; }
+
+  #kv-builder > * {
+    position: relative;
+    transition: opacity 0.15s ease;
+  }
+  #kv-builder > *.kv-dragging {
+    opacity: 0.45;
+  }
+  #kv-builder > *.kv-drop-above {
+    box-shadow: 0 -2px 0 0 #2563eb;
+  }
+  #kv-builder > *.kv-drop-below {
+    box-shadow: 0 2px 0 0 #2563eb;
+  }
+  .kv-drag-handle {
+    cursor: grab;
+    user-select: none;
+    padding: 0 6px;
+    font-size: 15px;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+  }
+  .kv-drag-handle:active { cursor: grabbing; }
+  .kv-move-btn {
+    padding: 2px 6px;
+    font-size: 11px;
+    cursor: pointer;
+    border: 1px solid var(--border-light);
+    background: var(--bg);
+    color: var(--text-muted);
+    border-radius: 4px;
+    line-height: 1.2;
+  }
+  .kv-move-btn:hover {
+    color: var(--text, #111827);
+    border-color: #2563eb;
+  }
+
 </style>
 <style>
   :root {
@@ -3240,6 +3280,105 @@ GITHUB PAGES DEPLOYMENT:
     document.addEventListener('DOMContentLoaded', initGallery);
   } else {
     initGallery();
+  }
+})();
+</script>
+
+
+<script>
+(function() {
+  var dragRow = null;
+  function clearIndicators(container) {
+    Array.from(container.children).forEach(function(el) {
+      el.classList.remove('kv-drop-above', 'kv-drop-below');
+    });
+  }
+  function decorateRow(row, container) {
+    if (row.dataset.dndReady) return;
+    row.dataset.dndReady = '1';
+    row.setAttribute('draggable', 'true');
+
+    var handle = document.createElement('span');
+    handle.className = 'kv-drag-handle';
+    handle.title = 'Дээш доош чирж зөөх';
+    handle.textContent = '⋮⋮';
+
+    var upBtn = document.createElement('button');
+    upBtn.type = 'button';
+    upBtn.className = 'kv-move-btn';
+    upBtn.title = 'Дээш';
+    upBtn.textContent = '↑';
+    upBtn.addEventListener('click', function() {
+      var prev = row.previousElementSibling;
+      if (prev) container.insertBefore(row, prev);
+    });
+
+    var downBtn = document.createElement('button');
+    downBtn.type = 'button';
+    downBtn.className = 'kv-move-btn';
+    downBtn.title = 'Доош';
+    downBtn.textContent = '↓';
+    downBtn.addEventListener('click', function() {
+      var next = row.nextElementSibling;
+      if (next) container.insertBefore(next, row);
+    });
+
+    row.insertBefore(handle, row.firstChild);
+    row.appendChild(upBtn);
+    row.appendChild(downBtn);
+
+    row.addEventListener('dragstart', function(e) {
+      dragRow = row;
+      row.classList.add('kv-dragging');
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', '');
+      }
+    });
+    row.addEventListener('dragend', function() {
+      row.classList.remove('kv-dragging');
+      clearIndicators(container);
+      dragRow = null;
+    });
+    row.addEventListener('dragover', function(e) {
+      if (!dragRow || dragRow === row) return;
+      e.preventDefault();
+      var rect = row.getBoundingClientRect();
+      var isBelow = (e.clientY - rect.top) > rect.height / 2;
+      clearIndicators(container);
+      row.classList.add(isBelow ? 'kv-drop-below' : 'kv-drop-above');
+    });
+    row.addEventListener('drop', function(e) {
+      if (!dragRow || dragRow === row) return;
+      e.preventDefault();
+      var rect = row.getBoundingClientRect();
+      var isBelow = (e.clientY - rect.top) > rect.height / 2;
+      clearIndicators(container);
+      if (isBelow) {
+        container.insertBefore(dragRow, row.nextElementSibling);
+      } else {
+        container.insertBefore(dragRow, row);
+      }
+    });
+  }
+  function scanKv() {
+    var container = document.getElementById('kv-builder');
+    if (!container) return;
+    Array.from(container.children).forEach(function(row) {
+      decorateRow(row, container);
+    });
+  }
+  function initKvDnd() {
+    var container = document.getElementById('kv-builder');
+    if (!container) return;
+    scanKv();
+    var obs = new MutationObserver(scanKv);
+    obs.observe(container, { childList: true });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initKvDnd);
+  } else {
+    initKvDnd();
   }
 })();
 </script>
