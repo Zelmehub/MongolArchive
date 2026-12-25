@@ -225,6 +225,66 @@ GITHUB PAGES DEPLOYMENT:
     }
   }
 
+
+  .article-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .article-gallery figure {
+    margin: 0;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--bg);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .article-gallery img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+    cursor: zoom-in;
+  }
+  .article-gallery figcaption {
+    padding: 8px 10px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-light);
+  }
+  .gallery-builder {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px dashed var(--border-light);
+    border-radius: 6px;
+    background: var(--bg);
+  }
+  .gallery-builder-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .gallery-builder-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  @media print {
+    .article-gallery {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 10px !important;
+    }
+    .article-gallery figure {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+  }
+
 </style>
 <style>
   :root {
@@ -1255,6 +1315,14 @@ GITHUB PAGES DEPLOYMENT:
             <div>
               <label>Төрийн сүлд (зургийн URL)</label>
               <input type="url" id="af-emblem" placeholder="https://.../emblem.svg">
+            </div>
+          </div>
+          <div class="gallery-builder" id="af-gallery-builder">
+            <label style="display:block;font-weight:600;margin-bottom:6px;">Олон зураг + тайлбар (Цомог нэмэх)</label>
+            <div id="af-gallery-rows"></div>
+            <div class="gallery-builder-actions">
+              <button type="button" id="af-gallery-add-btn" class="btn-secondary">+ Зураг нэмэх</button>
+              <button type="button" id="af-gallery-insert-btn" class="btn-primary">Нийтлэлд цомог болгож оруулах</button>
             </div>
           </div>
           <div class="form-row">
@@ -3037,6 +3105,69 @@ GITHUB PAGES DEPLOYMENT:
     const box = document.getElementById('article-infobox');
     if (box) observer.observe(box, { childList: true, attributes: true, attributeFilter: ['style'] });
     attachPdfButton();
+  });
+})();
+</script>
+
+
+<script>
+(function() {
+  function escAttr(v) {
+    return String(v || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function addGalleryRow(url, cap) {
+    const rows = document.getElementById('af-gallery-rows');
+    if (!rows) return;
+    const row = document.createElement('div');
+    row.className = 'gallery-builder-row';
+    row.innerHTML =
+      '<input type="url" class="gb-url" placeholder="Зургийн URL (https://...)" value="' + escAttr(url) + '">' +
+      '<input type="text" class="gb-cap" placeholder="Зургийн тайлбар" value="' + escAttr(cap) + '">' +
+      '<button type="button" class="gb-del" title="Устгах" style="padding:4px 9px;cursor:pointer;">x</button>';
+    row.querySelector('.gb-del').addEventListener('click', () => row.remove());
+    rows.appendChild(row);
+  }
+  function findBodyTextarea() {
+    return document.getElementById('af-content')
+      || document.getElementById('af-body')
+      || document.querySelector('#af-gallery-builder')?.closest('form, .admin-panel, .modal, div')?.querySelector('textarea:not(#af-infobox)')
+      || null;
+  }
+  function insertGalleryHtml() {
+    const rows = Array.from(document.querySelectorAll('#af-gallery-rows .gallery-builder-row'));
+    const items = rows.map(r => ({
+      url: r.querySelector('.gb-url').value.trim(),
+      cap: r.querySelector('.gb-cap').value.trim()
+    })).filter(it => it.url);
+    if (!items.length) {
+      alert('Эхлээд дор хаяж нэг зургийн URL оруулна уу.');
+      return;
+    }
+    const figures = items.map(it =>
+      '  <figure>\n    <img src="' + escAttr(it.url) + '" alt="' + escAttr(it.cap) + '">\n' +
+      (it.cap ? '    <figcaption>' + escAttr(it.cap) + '</figcaption>\n' : '') +
+      '  </figure>'
+    ).join('\n');
+    const html = '\n<h2>Зургийн цомог</h2>\n<div class="article-gallery">\n' + figures + '\n</div>\n';
+    const ta = findBodyTextarea();
+    if (!ta) {
+      navigator.clipboard?.writeText(html);
+      alert('Цомгийн HTML clipboard руу хуулагдлаа - нийтлэлийн агуулга дотор Ctrl+V хийнэ үү.');
+      return;
+    }
+    const pos = ta.selectionStart ?? ta.value.length;
+    ta.value = ta.value.slice(0, pos) + html + ta.value.slice(pos);
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+    if (typeof toast === 'function') toast(items.length + ' зурагтай цомог нийтлэлд нэмэгдлээ.');
+    document.getElementById('af-gallery-rows').innerHTML = '';
+    addGalleryRow('', '');
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const addBtn = document.getElementById('af-gallery-add-btn');
+    const insBtn = document.getElementById('af-gallery-insert-btn');
+    if (addBtn) addBtn.addEventListener('click', () => addGalleryRow('', ''));
+    if (insBtn) insBtn.addEventListener('click', insertGalleryHtml);
+    addGalleryRow('', '');
   });
 })();
 </script>
