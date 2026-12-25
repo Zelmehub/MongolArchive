@@ -3139,36 +3139,36 @@ GITHUB PAGES DEPLOYMENT:
       '<input type="url" class="gb-url" placeholder="Зургийн URL (https://...)" value="' + escAttr(url) + '">' +
       '<input type="text" class="gb-cap" placeholder="Зургийн тайлбар" value="' + escAttr(cap) + '">' +
       '<button type="button" class="gb-del" title="Устгах" style="padding:4px 9px;cursor:pointer;">x</button>';
-    row.querySelector('.gb-del').addEventListener('click', () => row.remove());
+    row.querySelector('.gb-del').addEventListener('click', function() { row.remove(); });
     rows.appendChild(row);
   }
   function findBodyTextarea() {
     return document.getElementById('af-content')
       || document.getElementById('af-body')
-      || document.querySelector('#af-gallery-builder')?.closest('form, .admin-panel, .modal, section, div')?.querySelector('textarea:not(#af-infobox)')
-      || Array.from(document.querySelectorAll('textarea')).find(t => t.id !== 'af-infobox');
+      || (document.getElementById('af-gallery-builder')?.closest('form, .admin-panel, .modal, section, div')?.querySelector('textarea:not(#af-infobox)'))
+      || Array.from(document.querySelectorAll('textarea')).find(function(t) { return t.id !== 'af-infobox'; });
   }
   function insertGalleryHtml() {
     const rows = Array.from(document.querySelectorAll('#af-gallery-rows .gallery-builder-row'));
-    const items = rows.map(r => ({
-      url: r.querySelector('.gb-url').value.trim(),
-      cap: r.querySelector('.gb-cap').value.trim()
-    })).filter(it => it.url);
+    const items = rows.map(function(r) {
+      return {
+        url: r.querySelector('.gb-url').value.trim(),
+        cap: r.querySelector('.gb-cap').value.trim()
+      };
+    }).filter(function(it) { return it.url; });
 
     if (!items.length) {
       setGalleryStatus('Эхлээд дор хаяж нэг зургийн URL оруулна уу.', true);
       return;
     }
 
-    const figures = items.map(it =>
-      '  <figure>
-    <img src="' + escAttr(it.url) + '" alt="' + escAttr(it.cap) + '">
-' +
-      (it.cap ? '    <figcaption>' + escAttr(it.cap) + '</figcaption>
-' : '') +
-      '  </figure>'
-    ).join('
-');
+    const NL = String.fromCharCode(10);
+    const figures = items.map(function(it) {
+      return '  <figure>' + NL +
+        '    <img src="' + escAttr(it.url) + '" alt="' + escAttr(it.cap) + '">' + NL +
+        (it.cap ? '    <figcaption>' + escAttr(it.cap) + '</figcaption>' + NL : '') +
+        '  </figure>';
+    }).join(NL);
 
     const ta = findBodyTextarea();
     if (!ta) {
@@ -3181,22 +3181,12 @@ GITHUB PAGES DEPLOYMENT:
     if (startIdx !== -1) {
       const closeIdx = ta.value.indexOf('</div>', startIdx + marker.length);
       if (closeIdx !== -1) {
-        ta.value = ta.value.slice(0, closeIdx) + figures + '
-' + ta.value.slice(closeIdx);
+        ta.value = ta.value.slice(0, closeIdx) + figures + NL + ta.value.slice(closeIdx);
       } else {
-        ta.value = ta.value + '
-' + figures + '
-</div>
-';
+        ta.value = ta.value + NL + figures + NL + '</div>' + NL;
       }
     } else {
-      const html = '
-<h2>Зургийн цомог</h2>
-<div class="article-gallery">
-' + figures + '
-</div>
-';
-      ta.value = ta.value + html;
+      ta.value = ta.value + NL + '<h2>Зургийн цомог</h2>' + NL + '<div class="article-gallery">' + NL + figures + NL + '</div>' + NL;
     }
 
     ta.dispatchEvent(new Event('input', { bubbles: true }));
@@ -3209,13 +3199,26 @@ GITHUB PAGES DEPLOYMENT:
     document.getElementById('af-gallery-rows').innerHTML = '';
     addGalleryRow('', '');
   }
-  document.addEventListener('DOMContentLoaded', () => {
+  function initGallery() {
     const addBtn = document.getElementById('af-gallery-add-btn');
     const insBtn = document.getElementById('af-gallery-insert-btn');
-    if (addBtn) addBtn.addEventListener('click', () => addGalleryRow('', ''));
-    if (insBtn) insBtn.addEventListener('click', insertGalleryHtml);
-    if (!document.querySelector('#af-gallery-rows .gallery-builder-row')) addGalleryRow('', '');
-  });
+    if (addBtn && !addBtn.dataset.bound) {
+      addBtn.dataset.bound = '1';
+      addBtn.addEventListener('click', function() { addGalleryRow('', ''); });
+    }
+    if (insBtn && !insBtn.dataset.bound) {
+      insBtn.dataset.bound = '1';
+      insBtn.addEventListener('click', insertGalleryHtml);
+    }
+    if (document.getElementById('af-gallery-rows') && !document.querySelector('#af-gallery-rows .gallery-builder-row')) {
+      addGalleryRow('', '');
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGallery);
+  } else {
+    initGallery();
+  }
 })();
 </script>
 
