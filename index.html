@@ -3169,7 +3169,7 @@ GITHUB PAGES DEPLOYMENT:
     const rows = Array.from(document.querySelectorAll('#af-gallery-rows .gallery-builder-row'));
     const items = rows.map(function(r) {
       return {
-        url: r.querySelector('.gb-url').value.trim(),
+        url: r.querySelector('.gb-url').value.trim().replace(/(upload\.wikimedia\.org\/[^?]+)\?.*$/i, '$1'),
         cap: r.querySelector('.gb-cap').value.trim()
       };
     }).filter(function(it) { return it.url; });
