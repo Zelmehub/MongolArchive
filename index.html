@@ -954,6 +954,247 @@ GITHUB PAGES DEPLOYMENT:
     }
   }
 
+
+  /* === APPLE PREMIUM PRO DARK MODE === */
+  :root[data-theme="dark"] {
+    --bg: #000000;
+    --bg-card: #1c1c1e;
+    --surface: #1c1c1e;
+    --border: rgba(255, 255, 255, 0.12);
+    --border-light: rgba(255, 255, 255, 0.08);
+    --text: #f5f5f7;
+    --text-muted: #8e8e93;
+    --accent: #0a84ff;
+    color-scheme: dark;
+  }
+  :root[data-theme="dark"] body {
+    background: #000000 !important;
+    color: #f5f5f7 !important;
+  }
+  :root[data-theme="dark"] header,
+  :root[data-theme="dark"] .topbar,
+  :root[data-theme="dark"] .footer {
+    background: rgba(22, 22, 24, 0.84) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    box-shadow: none !important;
+  }
+  :root[data-theme="dark"] .sidebar,
+  :root[data-theme="dark"] .wiki-article,
+  :root[data-theme="dark"] .wiki-infobox,
+  :root[data-theme="dark"] .main-panel,
+  :root[data-theme="dark"] .article-list-panel,
+  :root[data-theme="dark"] .article-paper,
+  :root[data-theme="dark"] .article-container,
+  :root[data-theme="dark"] #view-encyclopedia > div > div,
+  :root[data-theme="dark"] #view-encyclopedia > div > main,
+  :root[data-theme="dark"] #view-encyclopedia > div > article,
+  :root[data-theme="dark"] .modal-content,
+  :root[data-theme="dark"] .modal-card,
+  :root[data-theme="dark"] .chat-sidebar,
+  :root[data-theme="dark"] .chat-members,
+  :root[data-theme="dark"] .chat-header,
+  :root[data-theme="dark"] .chat-composer {
+    background: #141416 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45) !important;
+  }
+  :root[data-theme="dark"] .article-card,
+  :root[data-theme="dark"] a.article-card,
+  :root[data-theme="dark"] .card,
+  :root[data-theme="dark"] .timeline-item {
+    background: #1c1c1e !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+  }
+  :root[data-theme="dark"] .article-card:hover,
+  :root[data-theme="dark"] a.article-card:hover,
+  :root[data-theme="dark"] .card:hover {
+    background: #242426 !important;
+    border-color: rgba(10, 132, 255, 0.55) !important;
+    transform: translateY(-2px) !important;
+  }
+  :root[data-theme="dark"] input,
+  :root[data-theme="dark"] textarea,
+  :root[data-theme="dark"] select,
+  :root[data-theme="dark"] .form-control,
+  :root[data-theme="dark"] #chat-input {
+    background: #2c2c2e !important;
+    color: #f5f5f7 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+  }
+  :root[data-theme="dark"] .btn-primary {
+    background: #0a84ff !important;
+    border-color: #0a84ff !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+  }
+
+  /* === INSTAGRAM-STYLE COMMUNITY FEED (#view-chat ONLY) === */
+  #view-chat .chat-feed {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    padding: 18px 16px !important;
+    align-items: center !important;
+  }
+  .insta-card {
+    width: 100%;
+    max-width: 560px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  }
+  :root[data-theme="dark"] .insta-card {
+    background: #1c1c1e !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
+  }
+  .insta-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .insta-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .insta-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .insta-name {
+    font-weight: 700;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .insta-time { font-size: 11px; color: #8e8e93; }
+  .insta-role {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(10, 132, 255, 0.14);
+    color: #0a84ff;
+  }
+  .insta-media { position: relative; background: #000; overflow: hidden; }
+  .insta-media img,
+  .insta-media video,
+  .insta-media iframe {
+    width: 100%;
+    max-height: 460px;
+    object-fit: contain;
+    display: block;
+    border: none;
+  }
+  .insta-file {
+    margin: 0 14px 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(128,128,128,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    background: rgba(128,128,128,0.08);
+  }
+  .insta-file a { color: #0a84ff; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .insta-caption {
+    padding: 8px 14px 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .insta-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 14px 12px;
+    border-top: 1px solid rgba(128,128,128,0.12);
+    font-size: 13px;
+  }
+  .insta-like-btn {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .insta-like-btn.liked { color: #ff375f; }
+  .insta-composer-wrap {
+    border-top: 1px solid rgba(128,128,128,0.16);
+    padding: 8px 12px 4px;
+    background: inherit;
+  }
+  .insta-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .insta-tool-btn {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(128,128,128,0.28);
+    background: rgba(128,128,128,0.1);
+    color: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .insta-tool-btn:hover { border-color: #0a84ff; color: #0a84ff; }
+  .insta-url-input {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    display: none;
+  }
+  .insta-preview-chip {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: rgba(10, 132, 255, 0.12);
+    color: #0a84ff;
+    margin-bottom: 6px;
+  }
+  .insta-preview-chip button {
+    border: none;
+    background: transparent;
+    color: #ff453a;
+    font-weight: 800;
+    cursor: pointer;
+    margin-left: auto;
+  }
+
 </style>
 <style>
   :root {
@@ -4120,5 +4361,258 @@ function googleTranslateElementInit() {
   }
 })();
 </script>
+
+<script>
+(function() {
+  var pendingMedia = null;
+  var nsfwRegex = /(18\+|\bnsfw\b|\bporn\b|\bxxx\b|\bsex\b|\bnude\b|\bnudes\b|\bhentai\b|onlyfans|pornhub|xvideos|xnxx|xhamster|redtube|порно|секс|нүцгэн|садар|самуун|завхай)/i;
+
+  function getYouTubeEmbed(url) {
+    if (!url) return null;
+    var m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{6,})/i);
+    return m ? 'https://www.youtube.com/embed/' + m[1] : null;
+  }
+
+  function compressImage(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var img = new Image();
+      img.onload = function() {
+        var maxW = 920;
+        var w = img.width, h = img.height;
+        if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+        var canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        cb(canvas.toDataURL('image/jpeg', 0.76));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function showPreview(label) {
+    var chip = document.getElementById('insta-preview-chip');
+    if (!chip) return;
+    chip.style.display = 'flex';
+    chip.querySelector('span').textContent = label;
+  }
+
+  function clearPending() {
+    pendingMedia = null;
+    var chip = document.getElementById('insta-preview-chip');
+    var urlInp = document.getElementById('insta-media-url');
+    if (chip) chip.style.display = 'none';
+    if (urlInp) { urlInp.value = ''; urlInp.style.display = 'none'; }
+  }
+
+  function mountComposerToolbar() {
+    var form = document.getElementById('chat-form');
+    if (!form || document.getElementById('insta-composer-wrap')) return;
+
+    var wrap = document.createElement('div');
+    wrap.id = 'insta-composer-wrap';
+    wrap.className = 'insta-composer-wrap';
+    wrap.innerHTML =
+      '<div class="insta-toolbar">' +
+        '<button type="button" class="insta-tool-btn" id="insta-btn-img">Зураг</button>' +
+        '<button type="button" class="insta-tool-btn" id="insta-btn-vid">Бичлэг (URL)</button>' +
+        '<button type="button" class="insta-tool-btn" id="insta-btn-file">Файл</button>' +
+        '<input type="file" id="insta-file-input" style="display:none;">' +
+        '<span style="margin-left:auto;font-size:11px;font-weight:700;color:#ff453a;">18+ хориотой</span>' +
+      '</div>' +
+      '<input type="url" id="insta-media-url" class="insta-url-input" placeholder="Зураг / MP4 / YouTube бичлэгийн URL оруулах...">' +
+      '<div class="insta-preview-chip" id="insta-preview-chip"><span></span><button type="button" id="insta-clear-media">x</button></div>';
+
+    form.parentNode.insertBefore(wrap, form);
+
+    var fileInput = document.getElementById('insta-file-input');
+    var urlInput = document.getElementById('insta-media-url');
+
+    document.getElementById('insta-btn-img').addEventListener('click', function() {
+      fileInput.accept = 'image/*';
+      fileInput.click();
+    });
+    document.getElementById('insta-btn-vid').addEventListener('click', function() {
+      urlInput.style.display = urlInput.style.display === 'block' ? 'none' : 'block';
+      urlInput.focus();
+    });
+    document.getElementById('insta-btn-file').addEventListener('click', function() {
+      fileInput.accept = '.pdf,.doc,.docx,.txt,.zip,.ppt,.pptx,.xls,.xlsx,video/mp4,video/webm';
+      fileInput.click();
+    });
+    document.getElementById('insta-clear-media').addEventListener('click', clearPending);
+
+    fileInput.addEventListener('change', function() {
+      var file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (nsfwRegex.test(file.name)) {
+        alert('18+ болон зохисгүй контент оруулахыг хатуу хориглоно!');
+        fileInput.value = '';
+        return;
+      }
+      if (file.type.indexOf('image/') === 0) {
+        compressImage(file, function(dataUrl) {
+          pendingMedia = { url: dataUrl, type: 'image', name: file.name };
+          showPreview('Зураг бэлэн: ' + file.name);
+        });
+      } else if (file.size > 650000) {
+        alert('Файл 650KB-аас том байна. Том бичлэг/файлыг Google Drive эсвэл YouTube URL-аар оруулна уу.');
+      } else {
+        var r = new FileReader();
+        r.onload = function(ev) {
+          var t = file.type.indexOf('video/') === 0 ? 'video' : 'file';
+          pendingMedia = { url: ev.target.result, type: t, name: file.name };
+          showPreview((t === 'video' ? 'Бичлэг бэлэн: ' : 'Файл бэлэн: ') + file.name);
+        };
+        r.readAsDataURL(file);
+      }
+      fileInput.value = '';
+    });
+
+    form.addEventListener('submit', async function(e) {
+      var urlVal = (urlInput.value || '').trim();
+      var input = document.getElementById('chat-input');
+      var text = (input ? input.value : '').trim();
+      var fname = pendingMedia ? (pendingMedia.name || '') : '';
+      if (nsfwRegex.test(text + ' ' + urlVal + ' ' + fname)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        alert('18+ болон зохисгүй контент оруулахыг хатуу хориглоно!');
+        return;
+      }
+      if (!pendingMedia && !urlVal) return;
+
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (typeof currentUser === 'undefined' || !currentUser || currentUser.muted || currentUser.banned || !activeChannelId) return;
+
+      var media = pendingMedia;
+      if (!media && urlVal) {
+        var yt = getYouTubeEmbed(urlVal);
+        if (yt) media = { url: yt, type: 'youtube', name: 'YouTube' };
+        else if (/\.(mp4|webm|mov)(\?|$)/i.test(urlVal)) media = { url: urlVal, type: 'video', name: 'Video' };
+        else media = { url: urlVal, type: 'image', name: 'Image' };
+      }
+
+      var msg = {
+        id: typeof uid === 'function' ? uid('msg') : ('msg_' + Date.now()),
+        channelId: activeChannelId,
+        userId: currentUser.id,
+        username: currentUser.username,
+        role: currentUser.role || 'Гишүүн',
+        color: currentUser.color || '#0a84ff',
+        text: text,
+        mediaUrl: media ? media.url : '',
+        mediaType: media ? media.type : '',
+        fileName: media ? media.name : '',
+        isNsfw: false,
+        createdAt: new Date().toISOString()
+      };
+
+      if (input) input.value = '';
+      clearPending();
+      if (typeof persistDoc === 'function') await persistDoc('messages', msg);
+      if (typeof renderChat === 'function') renderChat();
+    }, true);
+  }
+
+  function enhanceFeed() {
+    var feed = document.getElementById('chat-feed');
+    if (!feed || typeof db === 'undefined' || !db.messages || typeof activeChannelId === 'undefined') return;
+    var msgs = db.messages.filter(function(m) {
+      return m.channelId === activeChannelId && !m.isNsfw && !nsfwRegex.test((m.text || '') + ' ' + (m.fileName || '') + ' ' + (m.mediaUrl || ''));
+    });
+    if (!msgs.length) return;
+
+    var likesMap = {};
+    try { likesMap = JSON.parse(localStorage.getItem('ma_insta_likes') || '{}'); } catch (_) {}
+
+    feed.innerHTML = msgs.slice().reverse().map(function(m) {
+      var letter = (m.username || '?').charAt(0).toUpperCase();
+      var timeStr = (m.createdAt || '').slice(0, 16).replace('T', ' ');
+      var liked = !!likesMap[m.id];
+
+      var mediaHtml = '';
+      if (m.mediaUrl) {
+        if (m.mediaType === 'youtube') {
+          mediaHtml = '<div class="insta-media"><iframe src="' + m.mediaUrl + '" allowfullscreen style="aspect-ratio:16/9;"></iframe></div>';
+        } else if (m.mediaType === 'video') {
+          mediaHtml = '<div class="insta-media"><video src="' + m.mediaUrl + '" controls playsinline></video></div>';
+        } else if (m.mediaType === 'file') {
+          mediaHtml = '<div class="insta-file"><span>Файл: ' + String(m.fileName || 'Файл').replace(/</g,'&lt;') + '</span>' +
+            '<a href="' + m.mediaUrl + '" download="' + String(m.fileName || 'file').replace(/"/g,'') + '">Татах</a></div>';
+        } else {
+          mediaHtml = '<div class="insta-media"><img src="' + m.mediaUrl + '" alt="Community photo" loading="lazy"></div>';
+        }
+      }
+
+      var delBtn = (typeof currentUser !== 'undefined' && currentUser && (currentUser.isAdmin || currentUser.id === m.userId))
+        ? '<button type="button" class="insta-del-btn" data-mid="' + m.id + '" style="border:none;background:transparent;color:#ff453a;font-size:12px;cursor:pointer;font-weight:600;">Устгах</button>'
+        : '';
+
+      return '<article class="insta-card">' +
+        '<div class="insta-head">' +
+          '<div class="insta-author">' +
+            '<span class="insta-avatar" style="background:' + (m.color || '#0a84ff') + '">' + letter + '</span>' +
+            '<div>' +
+              '<div class="insta-name">' + String(m.username || 'Хэрэглэгч').replace(/</g,'&lt;') +
+                '<span class="insta-role">' + String(m.role || 'Гишүүн').replace(/</g,'&lt;') + '</span>' +
+              '</div>' +
+              '<div class="insta-time">' + timeStr + '</div>' +
+            '</div>' +
+          '</div>' +
+          delBtn +
+        '</div>' +
+        mediaHtml +
+        (m.text ? '<div class="insta-caption">' + String(m.text).replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</div>' : '') +
+        '<div class="insta-actions">' +
+          '<button type="button" class="insta-like-btn' + (liked ? ' liked' : '') + '" data-lid="' + m.id + '">' +
+            (liked ? '❤️ Таалагдсан' : '🤍 Таалагдах') +
+          '</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+
+    feed.querySelectorAll('.insta-like-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var id = btn.dataset.lid;
+        likesMap[id] = !likesMap[id];
+        localStorage.setItem('ma_insta_likes', JSON.stringify(likesMap));
+        btn.classList.toggle('liked', !!likesMap[id]);
+        btn.textContent = likesMap[id] ? '❤️ Таалагдсан' : '🤍 Таалагдах';
+      });
+    });
+    feed.querySelectorAll('.insta-del-btn').forEach(function(btn) {
+      btn.addEventListener('click', async function() {
+        var id = btn.dataset.mid;
+        if (!confirm('Энэ постыг устгах уу?')) return;
+        if (typeof deleteDocById === 'function') await deleteDocById('messages', id);
+        if (typeof renderChat === 'function') renderChat();
+      });
+    });
+  }
+
+  function hookRenderChat() {
+    mountComposerToolbar();
+    if (typeof window.renderChat === 'function' && !window.renderChat._instaHooked) {
+      var orig = window.renderChat;
+      var wrapped = function() {
+        orig.apply(this, arguments);
+        mountComposerToolbar();
+        enhanceFeed();
+      };
+      wrapped._instaHooked = true;
+      window.renderChat = wrapped;
+    }
+    enhanceFeed();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hookRenderChat);
+  else hookRenderChat();
+  setTimeout(hookRenderChat, 600);
+})();
+</script>
+
 </body>
 </html>
