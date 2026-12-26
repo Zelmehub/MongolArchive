@@ -637,6 +637,178 @@ GITHUB PAGES DEPLOYMENT:
     color: #e6edf3 !important;
   }
 
+
+  /* === APPLE LIQUID GLASS THEME === */
+  @media screen {
+    /* Ambient depth mesh so glass actually refracts */
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.14), transparent 34%),
+        radial-gradient(circle at 50% 92%, rgba(251, 191, 36, 0.12), transparent 38%),
+        #f2f5fa !important;
+      background-attachment: fixed !important;
+    }
+    :root[data-theme="dark"] body {
+      background:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.18), transparent 38%),
+        radial-gradient(circle at 85% 16%, rgba(139, 92, 246, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.10), transparent 40%),
+        #070b14 !important;
+      background-attachment: fixed !important;
+    }
+
+    /* Core Liquid Glass surface mixin */
+    header,
+    .topbar,
+    .sidebar,
+    .footer,
+    .wiki-article,
+    .main-panel,
+    .article-list-panel,
+    .wiki-infobox,
+    .chat-sidebar,
+    .chat-members,
+    .chat-header,
+    .chat-composer,
+    .modal-content,
+    .modal-card,
+    .admin-card,
+    .lang-toggle-wrap,
+    .founder-badge {
+      background: rgba(255, 255, 255, 0.56) !important;
+      backdrop-filter: blur(22px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.72) !important;
+      box-shadow:
+        0 8px 32px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+    :root[data-theme="dark"] header,
+    :root[data-theme="dark"] .topbar,
+    :root[data-theme="dark"] .sidebar,
+    :root[data-theme="dark"] .footer,
+    :root[data-theme="dark"] .wiki-article,
+    :root[data-theme="dark"] .main-panel,
+    :root[data-theme="dark"] .article-list-panel,
+    :root[data-theme="dark"] .wiki-infobox,
+    :root[data-theme="dark"] .chat-sidebar,
+    :root[data-theme="dark"] .chat-members,
+    :root[data-theme="dark"] .chat-header,
+    :root[data-theme="dark"] .chat-composer,
+    :root[data-theme="dark"] .modal-content,
+    :root[data-theme="dark"] .modal-card,
+    :root[data-theme="dark"] .admin-card,
+    :root[data-theme="dark"] .lang-toggle-wrap,
+    :root[data-theme="dark"] .founder-badge {
+      background: rgba(22, 29, 44, 0.52) !important;
+      backdrop-filter: blur(24px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      box-shadow:
+        0 10px 36px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    }
+
+    /* Rounded liquid glass cards with specular highlight & smooth lift */
+    .sidebar,
+    .wiki-article,
+    .wiki-infobox,
+    .main-panel,
+    .article-list-panel,
+    .modal-content,
+    .modal-card {
+      border-radius: 18px !important;
+    }
+    .article-card,
+    a.article-card,
+    .card,
+    .timeline-item,
+    .article-gallery figure {
+      background: rgba(255, 255, 255, 0.48) !important;
+      backdrop-filter: blur(18px) saturate(170%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(170%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.68) !important;
+      border-radius: 16px !important;
+      box-shadow:
+        0 4px 20px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s ease,
+                  border-color 0.2s ease,
+                  background 0.2s ease !important;
+    }
+    :root[data-theme="dark"] .article-card,
+    :root[data-theme="dark"] a.article-card,
+    :root[data-theme="dark"] .card,
+    :root[data-theme="dark"] .timeline-item,
+    :root[data-theme="dark"] .article-gallery figure {
+      background: rgba(30, 41, 59, 0.42) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      box-shadow:
+        0 6px 24px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    }
+    .article-card:hover,
+    a.article-card:hover,
+    .card:hover {
+      transform: translateY(-3px) scale(1.01) !important;
+      background: rgba(255, 255, 255, 0.68) !important;
+      border-color: rgba(56, 189, 248, 0.45) !important;
+      box-shadow:
+        0 12px 32px rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    }
+    :root[data-theme="dark"] .article-card:hover,
+    :root[data-theme="dark"] a.article-card:hover,
+    :root[data-theme="dark"] .card:hover {
+      background: rgba(45, 58, 82, 0.56) !important;
+      border-color: rgba(125, 211, 252, 0.42) !important;
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+    }
+
+    /* Glassy inputs & pills */
+    input,
+    textarea,
+    select,
+    .form-control {
+      border-radius: 12px !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+    }
+    :root[data-theme="dark"] input,
+    :root[data-theme="dark"] textarea,
+    :root[data-theme="dark"] select,
+    :root[data-theme="dark"] .form-control {
+      background: rgba(15, 23, 42, 0.52) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      color: #f1f5f9 !important;
+    }
+    header .badge,
+    header .pill,
+    .engine-pill,
+    .status-pill,
+    .lang-toggle-wrap,
+    .founder-badge {
+      border-radius: 999px !important;
+    }
+    .infobox-header,
+    .infobox-vertical-wrap {
+      border-radius: 17px 17px 0 0 !important;
+      background: rgba(255, 255, 255, 0.35) !important;
+    }
+    :root[data-theme="dark"] .infobox-header,
+    :root[data-theme="dark"] .infobox-vertical-wrap {
+      background: rgba(255, 255, 255, 0.06) !important;
+    }
+    .chat-feed,
+    .chat-main {
+      background: transparent !important;
+    }
+  }
+
 </style>
 <style>
   :root {
