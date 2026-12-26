@@ -530,6 +530,113 @@ GITHUB PAGES DEPLOYMENT:
     font-size: 12.5px;
   }
 
+
+  /* === PRO DARK MODE (GitHub Dark / Linear aesthetic) === */
+  :root[data-theme="dark"] {
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --surface: #161b22;
+    --border: #30363d;
+    --border-light: #21262d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+  }
+  :root[data-theme="dark"] body {
+    background: #0d1117 !important;
+    color: #e6edf3 !important;
+  }
+  :root[data-theme="dark"] header,
+  :root[data-theme="dark"] .topbar,
+  :root[data-theme="dark"] .footer {
+    background: #161b22 !important;
+    border-color: #30363d !important;
+  }
+  /* Soften header status pills (C++ Wasm / Cloud) */
+  :root[data-theme="dark"] header .badge,
+  :root[data-theme="dark"] header .pill,
+  :root[data-theme="dark"] .engine-pill,
+  :root[data-theme="dark"] .status-pill,
+  :root[data-theme="dark"] span[class*="wasm"],
+  :root[data-theme="dark"] span[class*="cloud"],
+  :root[data-theme="dark"] .storage-badge,
+  :root[data-theme="dark"] .wasm-badge {
+    background: rgba(56, 139, 253, 0.14) !important;
+    color: #79c0ff !important;
+    border: 1px solid rgba(56, 139, 253, 0.35) !important;
+  }
+  :root[data-theme="dark"] .cloud-badge,
+  :root[data-theme="dark"] .mode-badge {
+    background: rgba(46, 160, 67, 0.14) !important;
+    color: #56d364 !important;
+    border: 1px solid rgba(46, 160, 67, 0.35) !important;
+  }
+  /* Panels & Sidebar */
+  :root[data-theme="dark"] .sidebar,
+  :root[data-theme="dark"] .article-list-panel,
+  :root[data-theme="dark"] .wiki-article,
+  :root[data-theme="dark"] .main-panel {
+    background: #161b22 !important;
+    border-color: #30363d !important;
+  }
+  /* Cards - clean elevation + smooth hover */
+  :root[data-theme="dark"] .article-card,
+  :root[data-theme="dark"] a.article-card,
+  :root[data-theme="dark"] .card {
+    background: #1c2128 !important;
+    border: 1px solid #30363d !important;
+    border-radius: 10px !important;
+    transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease !important;
+  }
+  :root[data-theme="dark"] .article-card:hover,
+  :root[data-theme="dark"] a.article-card:hover,
+  :root[data-theme="dark"] .card:hover {
+    background: #22272e !important;
+    border-color: #58a6ff !important;
+    transform: translateY(-2px);
+  }
+  :root[data-theme="dark"] .article-card h3,
+  :root[data-theme="dark"] .article-card-title,
+  :root[data-theme="dark"] .card-title {
+    color: #58a6ff !important;
+  }
+  /* Soft translucent Era & Year badges inside cards (kills glaring white pills) */
+  :root[data-theme="dark"] .era-badge,
+  :root[data-theme="dark"] .badge-era,
+  :root[data-theme="dark"] .card-era,
+  :root[data-theme="dark"] .article-card .badge:first-of-type {
+    background: rgba(210, 153, 34, 0.12) !important;
+    color: #e3b341 !important;
+    border: 1px solid rgba(210, 153, 34, 0.35) !important;
+    border-radius: 999px !important;
+    font-weight: 500 !important;
+  }
+  :root[data-theme="dark"] .year-badge,
+  :root[data-theme="dark"] .badge-year,
+  :root[data-theme="dark"] .card-year,
+  :root[data-theme="dark"] .date-badge,
+  :root[data-theme="dark"] .article-card span:last-child {
+    background: rgba(56, 139, 253, 0.14) !important;
+    color: #79c0ff !important;
+    border: 1px solid rgba(56, 139, 253, 0.35) !important;
+    border-radius: 999px !important;
+    font-weight: 600 !important;
+  }
+  /* Sidebar active item */
+  :root[data-theme="dark"] .era-item.active,
+  :root[data-theme="dark"] .sidebar-item.active {
+    background: rgba(56, 139, 253, 0.15) !important;
+    color: #79c0ff !important;
+    border-color: rgba(56, 139, 253, 0.3) !important;
+  }
+  /* Subtle founder badge + lang toggle */
+  :root[data-theme="dark"] .lang-toggle-wrap,
+  :root[data-theme="dark"] .founder-badge {
+    background: #161b22 !important;
+    border-color: #30363d !important;
+    color: #e6edf3 !important;
+  }
+
 </style>
 <style>
   :root {
