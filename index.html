@@ -438,6 +438,98 @@ GITHUB PAGES DEPLOYMENT:
     .lang-toggle-wrap { display: none !important; }
   }
 
+
+  /* Dark mode polish for chat composer */
+  :root[data-theme="dark"] #chat-input,
+  :root[data-theme="dark"] .chat-composer input {
+    background: #1e293b !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #334155 !important;
+  }
+  :root[data-theme="dark"] #chat-input::placeholder,
+  :root[data-theme="dark"] .chat-composer input::placeholder {
+    color: #94a3b8 !important;
+  }
+  :root[data-theme="dark"] #chat-input:focus,
+  :root[data-theme="dark"] .chat-composer input:focus {
+    outline: none;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+  }
+  :root[data-theme="dark"] .chat-composer {
+    background: #0f172a !important;
+    border-top: 1px solid #1e293b !important;
+  }
+  :root[data-theme="dark"] .chat-header {
+    background: #0f172a !important;
+    border-bottom: 1px solid #1e293b !important;
+  }
+  :root[data-theme="dark"] .chat-sidebar,
+  :root[data-theme="dark"] .chat-members {
+    background: #0f172a !important;
+    border-color: #1e293b !important;
+  }
+  :root[data-theme="dark"] .lang-toggle-wrap,
+  :root[data-theme="dark"] .lang-toggle-wrap select option {
+    background: #1e293b !important;
+    color: #f1f5f9 !important;
+    border-color: #334155 !important;
+  }
+
+  /* Founder credit badge */
+  .founder-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 6px 12px 6px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--border-light);
+    background: var(--bg, #f8fafc);
+    color: var(--text, #111827);
+    font-size: 12.5px;
+    line-height: 1.2;
+  }
+  :root[data-theme="dark"] .founder-badge {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+  }
+  .founder-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #334155, #0f172a);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .founder-avatar svg {
+    width: 17px;
+    height: 17px;
+    fill: #e2e8f0;
+  }
+  .founder-meta {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+  .founder-role {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+  :root[data-theme="dark"] .founder-role {
+    color: #94a3b8;
+  }
+  .founder-name {
+    font-weight: 700;
+    font-size: 12.5px;
+  }
+
 </style>
 <style>
   :root {
