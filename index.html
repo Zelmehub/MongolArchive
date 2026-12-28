@@ -2363,18 +2363,27 @@ GITHUB PAGES DEPLOYMENT:
       overflow-x: clip !important;
     }
     body {
-      padding-top: var(--nav-h) !important;
+      padding-top: calc(var(--nav-h) + 16px) !important;
     }
     .topbar {
       position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      width: 100% !important;
-      max-width: 100vw !important;
+      top: 8px !important;
+      left: 14px !important;
+      right: 14px !important;
+      width: auto !important;
+      max-width: calc(100vw - 28px) !important;
       height: var(--nav-h) !important;
+      border-radius: 999px !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.55) !important;
       box-sizing: border-box !important;
       z-index: 1200 !important;
+    }
+    :root[data-theme="dark"] .topbar {
+      border-color: rgba(255, 255, 255, 0.16) !important;
+    }
+    .wiki-sidebar,
+    .wiki-infobox {
+      top: calc(var(--nav-h) + 24px) !important;
     }
     .topbar > * {
       min-width: 0;
