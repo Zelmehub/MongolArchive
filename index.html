@@ -2205,47 +2205,67 @@ GITHUB PAGES DEPLOYMENT:
       opacity: 1;
     }
 
-    /* Refined 2026/2027 Tahoe Liquid Glass material on chrome (stronger contrast + crisp specular rim) */
+    /* Clear Optical Liquid Glass material on chrome (crystal-clear refraction + crisp bright rim) */
     .topbar {
-      background: rgba(250, 250, 252, 0.74) !important;
-      backdrop-filter: saturate(200%) blur(34px) !important;
-      -webkit-backdrop-filter: saturate(200%) blur(34px) !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.16)) !important;
+      backdrop-filter: saturate(190%) blur(10px) !important;
+      -webkit-backdrop-filter: saturate(190%) blur(10px) !important;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.85),
-        inset 0 -0.5px 0 rgba(60, 60, 67, 0.12),
-        0 6px 26px rgba(0, 0, 0, 0.06) !important;
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.55),
+        0 8px 28px rgba(0, 0, 0, 0.07) !important;
     }
     :root[data-theme="dark"] .topbar {
-      background: rgba(24, 24, 28, 0.76) !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(18, 18, 22, 0.32)) !important;
       box-shadow:
-        inset 0 0.5px 0 rgba(255, 255, 255, 0.16),
-        inset 0 -0.5px 0 rgba(255, 255, 255, 0.08),
-        0 10px 30px rgba(0, 0, 0, 0.42) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.12),
+        0 12px 32px rgba(0, 0, 0, 0.45) !important;
     }
 
     .wiki-sidebar,
     .modal,
     .search-results,
     .lang-toggle-wrap {
-      background: rgba(255, 255, 255, 0.72) !important;
-      backdrop-filter: saturate(195%) blur(30px) !important;
-      -webkit-backdrop-filter: saturate(195%) blur(30px) !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.14)) !important;
+      backdrop-filter: saturate(190%) blur(10px) !important;
+      -webkit-backdrop-filter: saturate(190%) blur(10px) !important;
       box-shadow:
         0 18px 48px rgba(0, 0, 0, 0.10),
         0 2px 6px rgba(0, 0, 0, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.35) !important;
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.55),
+        inset 1px 0 0 rgba(255, 255, 255, 0.45) !important;
     }
     :root[data-theme="dark"] .wiki-sidebar,
     :root[data-theme="dark"] .modal,
     :root[data-theme="dark"] .search-results,
     :root[data-theme="dark"] .lang-toggle-wrap {
-      background: rgba(30, 30, 34, 0.74) !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(18, 18, 22, 0.32)) !important;
       box-shadow:
         0 20px 56px rgba(0, 0, 0, 0.55),
         0 2px 8px rgba(0, 0, 0, 0.30),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24),
-        inset 0 -0.5px 0 rgba(255, 255, 255, 0.08) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.14),
+        inset 1px 0 0 rgba(255, 255, 255, 0.16) !important;
+    }
+    @media (max-width: 768px) {
+      .nav-tabs {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.16)) !important;
+        backdrop-filter: saturate(190%) blur(10px) !important;
+        -webkit-backdrop-filter: saturate(190%) blur(10px) !important;
+        box-shadow:
+          0 12px 32px rgba(0, 0, 0, 0.14),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.50) !important;
+      }
+      :root[data-theme="dark"] .nav-tabs {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(18, 18, 22, 0.34)) !important;
+        box-shadow:
+          0 14px 36px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.38),
+          inset 0 -0.5px 0 rgba(255, 255, 255, 0.14) !important;
+      }
     }
 
     /* Chromium real rim-bending refraction hook */
@@ -5077,18 +5097,19 @@ function googleTranslateElementInit() {
 
     el.setAttribute('data-lg-refract', '1');
     el.dataset.lgRefractInit = '1';
-    el.style.setProperty('--lg-refract-filter', `url(#${id}) saturate(195%) blur(${blurPx}px)`);
+    el.style.setProperty('--lg-refract-filter', `url(#${id}) saturate(190%) blur(${blurPx}px)`);
     el.classList.add('lg-refract-on');
   };
 
   const init = () => {
     const isMobile = window.innerWidth <= 768;
     if (isMobile) {
-      attachRefract(document.querySelector('.nav-tabs'), 14, 16, 22);
+      attachRefract(document.querySelector('.nav-tabs'), 22, 20, 8);
     } else {
-      attachRefract(document.querySelector('.topbar'), 10, 12, 26);
+      attachRefract(document.querySelector('.topbar'), 16, 16, 9);
+      attachRefract(document.querySelector('.wiki-sidebar'), 18, 18, 9);
     }
-    attachRefract(document.querySelector('.lang-toggle-wrap'), 10, 12, 20);
+    attachRefract(document.querySelector('.lang-toggle-wrap'), 18, 18, 8);
   };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => setTimeout(init, 250));
