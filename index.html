@@ -2546,20 +2546,28 @@ GITHUB PAGES DEPLOYMENT:
 
     @media (min-width: 769px) {
       .topbar {
-        padding: 0 16px !important;
-        gap: 10px !important;
+        margin: 8px 10px 0 !important;
+        max-width: calc(100vw - 20px) !important;
+        padding: 0 12px !important;
+        gap: 8px !important;
+      }
+      .search-wrap {
+        flex: 1 1 80px !important;
+        min-width: 80px !important;
+        max-width: 240px !important;
       }
       .brand {
         font-size: 15px !important;
         gap: 6px !important;
       }
       .nav-tab {
-        padding: 5px 10px !important;
-        font-size: 12.5px !important;
+        padding: 5px 9px !important;
+        font-size: 12px !important;
       }
       .auth-area {
         gap: 6px !important;
         margin-right: 2px !important;
+        white-space: nowrap !important;
       }
       .user-chip {
         padding: 3px 10px 3px 4px !important;
@@ -2570,7 +2578,7 @@ GITHUB PAGES DEPLOYMENT:
         font-size: 12.5px !important;
       }
     }
-    @media (max-width: 1420px) {
+    @media (max-width: 1680px) {
       .status-pills {
         display: none !important;
       }
