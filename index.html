@@ -2161,6 +2161,182 @@ GITHUB PAGES DEPLOYMENT:
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(120, 120, 128, 0.45);
     }
+
+    /* === APPLE PREMIUM LIQUID GLASS v3 (Aurora Depth + Scroll Edge + Real Rim Refraction) === */
+    /* Richer ambient wallpaper so frosted glass has real colour & light to refract */
+    html, body {
+      background:
+        radial-gradient(900px circle at 4% 0%, rgba(0, 122, 255, 0.14), transparent 55%),
+        radial-gradient(760px circle at 96% 2%, rgba(175, 82, 222, 0.11), transparent 52%),
+        radial-gradient(720px circle at 50% 45%, rgba(90, 200, 250, 0.08), transparent 60%),
+        radial-gradient(640px circle at 85% 95%, rgba(52, 199, 89, 0.08), transparent 55%),
+        radial-gradient(580px circle at 12% 92%, rgba(255, 149, 0, 0.06), transparent 55%),
+        var(--lg-canvas) !important;
+      background-attachment: fixed !important;
+    }
+    :root[data-theme="dark"] html,
+    :root[data-theme="dark"] body {
+      background:
+        radial-gradient(900px circle at 4% 0%, rgba(10, 132, 255, 0.22), transparent 55%),
+        radial-gradient(760px circle at 96% 2%, rgba(191, 90, 242, 0.18), transparent 52%),
+        radial-gradient(720px circle at 50% 45%, rgba(100, 210, 255, 0.10), transparent 60%),
+        radial-gradient(640px circle at 85% 95%, rgba(48, 209, 88, 0.11), transparent 55%),
+        radial-gradient(580px circle at 12% 92%, rgba(255, 159, 10, 0.08), transparent 55%),
+        var(--lg-canvas) !important;
+    }
+
+    /* Scroll Edge Effect: content smoothly dissolves under the sticky glass toolbar */
+    .topbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 18px;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(245, 245, 247, 0.55), transparent);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    :root[data-theme="dark"] .topbar::after {
+      background: linear-gradient(to bottom, rgba(11, 11, 13, 0.62), transparent);
+    }
+    body.lg-scrolled .topbar::after {
+      opacity: 1;
+    }
+
+    /* Refined 2026/2027 Tahoe Liquid Glass material on chrome (stronger contrast + crisp specular rim) */
+    .topbar {
+      background: rgba(250, 250, 252, 0.74) !important;
+      backdrop-filter: saturate(200%) blur(34px) !important;
+      -webkit-backdrop-filter: saturate(200%) blur(34px) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -0.5px 0 rgba(60, 60, 67, 0.12),
+        0 6px 26px rgba(0, 0, 0, 0.06) !important;
+    }
+    :root[data-theme="dark"] .topbar {
+      background: rgba(24, 24, 28, 0.76) !important;
+      box-shadow:
+        inset 0 0.5px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.08),
+        0 10px 30px rgba(0, 0, 0, 0.42) !important;
+    }
+
+    .wiki-sidebar,
+    .modal,
+    .search-results,
+    .lang-toggle-wrap {
+      background: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: saturate(195%) blur(30px) !important;
+      -webkit-backdrop-filter: saturate(195%) blur(30px) !important;
+      box-shadow:
+        0 18px 48px rgba(0, 0, 0, 0.10),
+        0 2px 6px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.35) !important;
+    }
+    :root[data-theme="dark"] .wiki-sidebar,
+    :root[data-theme="dark"] .modal,
+    :root[data-theme="dark"] .search-results,
+    :root[data-theme="dark"] .lang-toggle-wrap {
+      background: rgba(30, 30, 34, 0.74) !important;
+      box-shadow:
+        0 20px 56px rgba(0, 0, 0, 0.55),
+        0 2px 8px rgba(0, 0, 0, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* Chromium real rim-bending refraction hook */
+    [data-lg-refract].lg-refract-on {
+      backdrop-filter: var(--lg-refract-filter) !important;
+    }
+
+    /* Premium opaque content layer depth & crisp optical typography */
+    .wiki-content,
+    .wiki-infobox {
+      box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.04),
+        0 10px 30px rgba(0, 0, 0, 0.045) !important;
+    }
+    :root[data-theme="dark"] .wiki-content,
+    :root[data-theme="dark"] .wiki-infobox {
+      box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.40),
+        0 14px 36px rgba(0, 0, 0, 0.30),
+        inset 0 0.5px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+
+    /* Spring-smooth segmented control thumb */
+    .nav-tab {
+      transition: background 0.26s cubic-bezier(0.32, 0.72, 0, 1), color 0.16s ease, box-shadow 0.26s cubic-bezier(0.32, 0.72, 0, 1), transform 0.14s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .nav-tab.active {
+      box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.12),
+        0 0.5px 1.5px rgba(0, 0, 0, 0.08),
+        inset 0 0.5px 0 rgba(255, 255, 255, 0.9) !important;
+    }
+    :root[data-theme="dark"] .nav-tab.active {
+      box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.50),
+        inset 0 0.5px 0 rgba(255, 255, 255, 0.18) !important;
+    }
+
+    /* Elevated Apple.com-grade hover on article cards */
+    .ma-card {
+      background: var(--lg-surface) !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 14px rgba(0, 0, 0, 0.03);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease !important;
+    }
+    .ma-card:hover {
+      transform: translateY(-3px) !important;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.09), 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+    }
+    :root[data-theme="dark"] .ma-card {
+      background: var(--lg-surface-2) !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 0.5px 0 rgba(255, 255, 255, 0.06);
+    }
+    :root[data-theme="dark"] .ma-card:hover {
+      background: #2c2c2e !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.50), inset 0 0.5px 0 rgba(255, 255, 255, 0.10) !important;
+    }
+
+    /* Crisp Apple button depth */
+    .btn-primary {
+      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+    }
+
+    /* Optical letter-spacing on titles & body */
+    .article-title {
+      letter-spacing: -0.028em !important;
+      line-height: 1.18 !important;
+    }
+    .article-body {
+      letter-spacing: -0.008em;
+    }
+    .brand span {
+      letter-spacing: -0.022em;
+      font-weight: 600;
+    }
+
+    /* Rationed chrome: hide visual noise in desktop status pills except subtle dot look */
+    .pill {
+      font-weight: 500 !important;
+      letter-spacing: 0 !important;
+      padding: 2px 8px !important;
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .topbar::after { display: none !important; }
+      [data-lg-refract].lg-refract-on {
+        backdrop-filter: none !important;
+      }
+    }
   }
 </style>
 </head>
@@ -4797,5 +4973,129 @@ function googleTranslateElementInit() {
 })();
 </script>
 
+<script id="lg-refract-engine">
+(() => {
+  // Scroll edge fade on sticky glass toolbar
+  const onScroll = () => {
+    document.body.classList.toggle('lg-scrolled', window.scrollY > 8);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Skip live SVG backdrop refraction if user prefers reduced transparency
+  const reduceTrans = window.matchMedia && window.matchMedia('(prefers-reduced-transparency: reduce)').matches;
+  if (reduceTrans) return;
+
+  // Feature check: Chromium supports url() SVG filters in backdrop-filter
+  const isChromium = /Chrome|Chromium|Edg|OPR|Brave/.test(navigator.userAgent) && !/Firefox/.test(navigator.userAgent);
+  if (!isChromium) return;
+
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const defsWrap = document.createElementNS(svgNS, 'svg');
+  defsWrap.setAttribute('aria-hidden', 'true');
+  defsWrap.style.cssText = 'position:fixed;width:0;height:0;pointer-events:none;overflow:hidden;';
+  const defs = document.createElementNS(svgNS, 'defs');
+  defsWrap.appendChild(defs);
+  document.body.appendChild(defsWrap);
+
+  let seq = 0;
+  const makeDisplacementMap = (w, h, r, bezel) => {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext('2d');
+    const img = ctx.createImageData(w, h);
+    const d = img.data;
+    const hw = w / 2, hh = h / 2;
+    const rad = Math.min(r, hw, hh);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        // Signed distance inside rounded rectangle
+        const qx = Math.abs(x - hw) - (hw - rad);
+        const qy = Math.abs(y - hh) - (hh - rad);
+        const ox = Math.max(qx, 0);
+        const oy = Math.max(qy, 0);
+        const distOutside = Math.hypot(ox, oy) + Math.min(Math.max(qx, qy), 0) - rad;
+        const distIn = -distOutside;
+        let dx = 0, dy = 0;
+        if (distIn >= 0 && distIn < bezel) {
+          const t = 1 - distIn / bezel;
+          const curve = t * t * (3 - 2 * t); // smoothstep lens curve
+          let nx = x - hw, ny = y - hh;
+          if (qx > 0 && qy > 0) { nx = Math.sign(x - hw) * ox; ny = Math.sign(y - hh) * oy; }
+          else if (qx > qy) { nx = Math.sign(x - hw); ny = 0; }
+          else { nx = 0; ny = Math.sign(y - hh); }
+          const len = Math.hypot(nx, ny) || 1;
+          dx = -(nx / len) * curve;
+          dy = -(ny / len) * curve;
+        }
+        const idx = (y * w + x) * 4;
+        d[idx] = Math.round(128 + dx * 127);
+        d[idx + 1] = Math.round(128 + dy * 127);
+        d[idx + 2] = 128;
+        d[idx + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c.toDataURL('image/png');
+  };
+
+  const attachRefract = (el, strength, bezel, blurPx) => {
+    if (!el || el.dataset.lgRefractInit) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width < 40 || rect.height < 28) return;
+    const w = Math.min(Math.round(rect.width), 360);
+    const h = Math.min(Math.round(rect.height), 140);
+    const r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 18;
+    const scaledR = Math.min(r * (w / rect.width), h / 2);
+    const id = 'lg-rf-' + (++seq);
+    const mapUrl = makeDisplacementMap(w, h, scaledR, bezel);
+
+    const filter = document.createElementNS(svgNS, 'filter');
+    filter.setAttribute('id', id);
+    filter.setAttribute('x', '0%');
+    filter.setAttribute('y', '0%');
+    filter.setAttribute('width', '100%');
+    filter.setAttribute('height', '100%');
+    filter.setAttribute('color-interpolation-filters', 'sRGB');
+
+    const feImg = document.createElementNS(svgNS, 'feImage');
+    feImg.setAttribute('href', mapUrl);
+    feImg.setAttribute('result', 'map');
+    feImg.setAttribute('preserveAspectRatio', 'none');
+
+    const feDisp = document.createElementNS(svgNS, 'feDisplacementMap');
+    feDisp.setAttribute('in', 'SourceGraphic');
+    feDisp.setAttribute('in2', 'map');
+    feDisp.setAttribute('scale', String(strength));
+    feDisp.setAttribute('xChannelSelector', 'R');
+    feDisp.setAttribute('yChannelSelector', 'G');
+
+    filter.appendChild(feImg);
+    filter.appendChild(feDisp);
+    defs.appendChild(filter);
+
+    el.setAttribute('data-lg-refract', '1');
+    el.dataset.lgRefractInit = '1';
+    el.style.setProperty('--lg-refract-filter', `url(#${id}) saturate(195%) blur(${blurPx}px)`);
+    el.classList.add('lg-refract-on');
+  };
+
+  const init = () => {
+    const isMobile = window.innerWidth <= 768;
+    if (isMobile) {
+      attachRefract(document.querySelector('.nav-tabs'), 14, 16, 22);
+    } else {
+      attachRefract(document.querySelector('.topbar'), 10, 12, 26);
+    }
+    attachRefract(document.querySelector('.lang-toggle-wrap'), 10, 12, 20);
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(init, 250));
+  } else {
+    setTimeout(init, 250);
+  }
+})();
+</script>
 </body>
 </html>
