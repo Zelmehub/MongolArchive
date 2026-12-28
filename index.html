@@ -777,361 +777,6 @@ GITHUB PAGES DEPLOYMENT:
 
   
 
-  /* === APPLE LIQUID GLASS (macOS 26 desktop + iOS 26 mobile) === */
-  @media screen {
-    :root {
-      --lg-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
-      --lg-canvas: #f2f2f7;
-      --lg-surface: #ffffff;
-      --lg-surface-2: #f7f7fa;
-      --lg-fill: rgba(120, 120, 128, 0.12);
-      --lg-sep: rgba(60, 60, 67, 0.14);
-      --lg-label: #000000;
-      --lg-label-2: rgba(60, 60, 67, 0.62);
-      --lg-accent: #007aff;
-      --lg-destructive: #ff3b30;
-      --lg-green: #34c759;
-      --lg-glass: rgba(255, 255, 255, 0.68);
-      --lg-glass-strong: rgba(255, 255, 255, 0.80);
-      --lg-rim-a: rgba(255, 255, 255, 0.92);
-      --lg-rim-b: rgba(255, 255, 255, 0.18);
-      --lg-rim-c: rgba(255, 255, 255, 0.58);
-      --lg-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
-      --lg-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 14px rgba(0, 0, 0, 0.03);
-      --lg-ease: cubic-bezier(0.22, 1, 0.36, 1);
-      color-scheme: light;
-    }
-
-    :root[data-theme="dark"] {
-      --lg-canvas: #0b0b0d;
-      --lg-surface: #1c1c1e;
-      --lg-surface-2: #242426;
-      --lg-fill: rgba(120, 120, 128, 0.24);
-      --lg-sep: rgba(255, 255, 255, 0.11);
-      --lg-label: #f5f5f7;
-      --lg-label-2: rgba(235, 235, 245, 0.62);
-      --lg-accent: #0a84ff;
-      --lg-destructive: #ff453a;
-      --lg-green: #30d158;
-      --lg-glass: rgba(28, 28, 32, 0.72);
-      --lg-glass-strong: rgba(34, 34, 38, 0.84);
-      --lg-rim-a: rgba(255, 255, 255, 0.32);
-      --lg-rim-b: rgba(255, 255, 255, 0.06);
-      --lg-rim-c: rgba(255, 255, 255, 0.18);
-      --lg-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
-      --lg-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.22);
-      color-scheme: dark;
-    }
-
-    body {
-      font-family: var(--lg-font) !important;
-      color: var(--lg-label) !important;
-      background:
-        radial-gradient(640px circle at 8% 0%, rgba(0, 122, 255, 0.08), transparent 60%),
-        radial-gradient(560px circle at 92% 4%, rgba(175, 82, 222, 0.06), transparent 60%),
-        var(--lg-canvas) !important;
-      background-attachment: fixed !important;
-      -webkit-font-smoothing: antialiased;
-      font-weight: 400;
-    }
-    :root[data-theme="dark"] body {
-      background:
-        radial-gradient(640px circle at 8% 0%, rgba(10, 132, 255, 0.12), transparent 60%),
-        radial-gradient(560px circle at 92% 4%, rgba(191, 90, 242, 0.08), transparent 60%),
-        var(--lg-canvas) !important;
-    }
-
-    header,
-    .topbar,
-    .sidebar,
-    .lang-toggle-wrap,
-    .bottom-nav,
-    .mobile-nav,
-    .modal-content,
-    .modal-card {
-      position: relative;
-      background: var(--lg-glass) !important;
-      backdrop-filter: saturate(180%) blur(28px) !important;
-      -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
-      border: none !important;
-      box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-rim-a) !important;
-    }
-    .sidebar::before,
-    .lang-toggle-wrap::before,
-    .bottom-nav::before,
-    .mobile-nav::before,
-    .modal-content::before,
-    .modal-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(145deg, var(--lg-rim-a) 0%, var(--lg-rim-b) 42%, var(--lg-rim-b) 62%, var(--lg-rim-c) 100%);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-    }
-
-    header,
-    .topbar {
-      position: sticky !important;
-      top: 0;
-      z-index: 100;
-      border-bottom: 0.5px solid var(--lg-sep) !important;
-    }
-
-    @supports not (backdrop-filter: blur(1px)) {
-      header, .topbar, .sidebar, .lang-toggle-wrap, .bottom-nav, .mobile-nav, .modal-content, .modal-card {
-        background: var(--lg-surface) !important;
-      }
-    }
-
-    .wiki-article,
-    .main-panel,
-    .article-list-panel,
-    .article-paper,
-    .article-container,
-    .article-surface,
-    .content-card,
-    #view-encyclopedia > div > div,
-    #view-encyclopedia > div > main,
-    #view-encyclopedia > div > article,
-    .wiki-infobox,
-    .article-card,
-    a.article-card,
-    .card,
-    .timeline-item,
-    .insta-card,
-    .article-gallery figure {
-      background: var(--lg-surface) !important;
-      color: var(--lg-label) !important;
-      border: 0.5px solid var(--lg-sep) !important;
-      box-shadow: var(--lg-card-shadow) !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-    }
-
-    #view-encyclopedia .article-grid {
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-    }
-
-    .sidebar-title,
-    .sidebar h4,
-    .sidebar .label,
-    .founder-role {
-      text-transform: none !important;
-      letter-spacing: 0 !important;
-      font-weight: 600 !important;
-      font-size: 13px !important;
-      color: var(--lg-label-2) !important;
-    }
-
-    .btn-primary,
-    button[type="submit"].btn-primary {
-      background: var(--lg-accent) !important;
-      color: #ffffff !important;
-      border: none !important;
-      border-radius: 999px !important;
-      font-weight: 600 !important;
-      transition: transform 0.16s var(--lg-ease), opacity 0.16s ease !important;
-    }
-    .btn:not(.btn-primary):not(.btn-danger) {
-      background: var(--lg-fill) !important;
-      color: var(--lg-label) !important;
-      border: none !important;
-      border-radius: 999px !important;
-      font-weight: 500 !important;
-      transition: transform 0.16s var(--lg-ease), background 0.16s ease !important;
-    }
-    .btn-danger,
-    .insta-del-btn {
-      color: var(--lg-destructive) !important;
-    }
-    button:active,
-    .article-card:active,
-    a.article-card:active,
-    .era-item:active,
-    .channel-item:active {
-      transform: scale(0.97) !important;
-    }
-
-    input,
-    textarea,
-    select,
-    .form-control,
-    #chat-input {
-      background: var(--lg-fill) !important;
-      color: var(--lg-label) !important;
-      border: 0.5px solid transparent !important;
-      border-radius: 12px !important;
-      font-family: var(--lg-font) !important;
-      font-size: max(13px, 1em);
-      box-shadow: none !important;
-    }
-    input:focus,
-    textarea:focus,
-    select:focus,
-    #chat-input:focus {
-      outline: none !important;
-      border-color: var(--lg-accent) !important;
-    }
-    input::placeholder,
-    textarea::placeholder {
-      color: var(--lg-label-2) !important;
-    }
-
-    .era-badge, .badge-era, .card-era {
-      background: rgba(255, 149, 0, 0.14) !important;
-      color: #b45309 !important;
-      border: none !important;
-      border-radius: 999px !important;
-      font-weight: 500 !important;
-    }
-    :root[data-theme="dark"] .era-badge,
-    :root[data-theme="dark"] .badge-era,
-    :root[data-theme="dark"] .card-era {
-      color: #ffd60a !important;
-    }
-    .year-badge, .badge-year, .card-year, .date-badge {
-      background: rgba(0, 122, 255, 0.12) !important;
-      color: var(--lg-accent) !important;
-      border: none !important;
-      border-radius: 999px !important;
-      font-weight: 600 !important;
-    }
-    .article-body h1, .article-body h2, .article-body h3 {
-      font-family: var(--lg-font) !important;
-      font-weight: 700 !important;
-      letter-spacing: -0.022em;
-      color: var(--lg-label) !important;
-      border-bottom: none !important;
-    }
-    .article-body a {
-      color: var(--lg-accent) !important;
-    }
-    .article-body table th,
-    .article-body table td,
-    .infobox-table th,
-    .infobox-table td {
-      border-color: var(--lg-sep) !important;
-      border-width: 0.5px !important;
-    }
-    .infobox-header,
-    .infobox-vertical-wrap {
-      background: var(--lg-surface-2) !important;
-      color: var(--lg-label) !important;
-      border-bottom: 0.5px solid var(--lg-sep) !important;
-      border-radius: 15px 15px 0 0 !important;
-    }
-    .footer {
-      background: transparent !important;
-      border-top: 0.5px solid var(--lg-sep) !important;
-      color: var(--lg-label-2) !important;
-    }
-    .founder-badge {
-      background: var(--lg-surface) !important;
-      border: 0.5px solid var(--lg-sep) !important;
-      color: var(--lg-label) !important;
-      box-shadow: var(--lg-card-shadow) !important;
-    }
-    .lang-toggle-wrap {
-      border-radius: 999px !important;
-      color: var(--lg-label) !important;
-    }
-
-    .era-item.active,
-    .sidebar-item.active,
-    .channel-item.active {
-      background: rgba(0, 122, 255, 0.14) !important;
-      color: var(--lg-accent) !important;
-      border-radius: 10px !important;
-      font-weight: 600 !important;
-    }
-
-    @media (min-width: 768px) {
-      header, .topbar {
-        min-height: 52px;
-      }
-      .sidebar {
-        border-radius: 16px !important;
-        padding: 12px !important;
-        font-size: 13px !important;
-        line-height: 1.35 !important;
-      }
-      .article-card, a.article-card, .card {
-        border-radius: 14px !important;
-        transition: transform 0.2s var(--lg-ease), box-shadow 0.2s var(--lg-ease) !important;
-      }
-      .article-card:hover, a.article-card:hover, .card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
-      }
-      .wiki-article, .wiki-infobox, .main-panel, .article-list-panel,
-      #view-encyclopedia > div > main, #view-encyclopedia > div > article {
-        border-radius: 16px !important;
-      }
-      .article-body {
-        font-size: 15.5px;
-        line-height: 1.65;
-      }
-    }
-
-    @media (max-width: 767px) {
-      .article-body {
-        font-size: 17px !important;
-        line-height: 1.48 !important;
-      }
-      .article-card, a.article-card, .card, .wiki-article, .wiki-infobox, .insta-card {
-        border-radius: 18px !important;
-      }
-      button, .btn, .era-item, .channel-item, .nav-btn, nav a {
-        min-height: 44px;
-      }
-      input, textarea, select, #chat-input {
-        font-size: 16px !important;
-      }
-      .bottom-nav,
-      .mobile-nav {
-        position: fixed !important;
-        left: 12px !important;
-        right: 12px !important;
-        bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
-        border-radius: 999px !important;
-        padding: 4px 6px !important;
-      }
-      .bottom-nav .active,
-      .mobile-nav .active {
-        color: var(--lg-accent) !important;
-        background: transparent !important;
-      }
-      .lang-toggle-wrap {
-        bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
-        left: 12px !important;
-      }
-    }
-
-    @media (prefers-reduced-transparency: reduce) {
-      header, .topbar, .sidebar, .lang-toggle-wrap, .bottom-nav, .mobile-nav, .modal-content, .modal-card {
-        background: var(--lg-surface) !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-      }
-      .sidebar::before, .lang-toggle-wrap::before, .bottom-nav::before, .mobile-nav::before {
-        display: none !important;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition: none !important;
-        animation: none !important;
-      }
-    }
-  }
-
 </style>
 <style>
   :root {
@@ -1915,6 +1560,607 @@ GITHUB PAGES DEPLOYMENT:
     /* Move back-to-top button above bottom nav */
     .btn-top { bottom: calc(var(--bottom-nav-h) + 14px); right: 12px; }
     .footer { display: none; }
+  }
+  /* === APPLE LIQUID GLASS v2 (macOS 26 desktop + iOS 26 mobile) === */
+  @media screen {
+    :root {
+      --lg-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+      --lg-canvas: #f5f5f7;
+      --lg-surface: #ffffff;
+      --lg-surface-2: #f7f7fa;
+      --lg-fill: rgba(118, 118, 128, 0.12);
+      --lg-fill-hover: rgba(118, 118, 128, 0.18);
+      --lg-sep: rgba(60, 60, 67, 0.13);
+      --lg-label: #1d1d1f;
+      --lg-label-2: rgba(60, 60, 67, 0.65);
+      --lg-accent: #007aff;
+      --lg-accent-soft: rgba(0, 122, 255, 0.12);
+      --lg-destructive: #ff3b30;
+      --lg-green: #34c759;
+      --lg-glass: rgba(255, 255, 255, 0.66);
+      --lg-glass-bar: rgba(248, 248, 250, 0.72);
+      --lg-rim-a: rgba(255, 255, 255, 0.92);
+      --lg-rim-b: rgba(255, 255, 255, 0.20);
+      --lg-rim-c: rgba(255, 255, 255, 0.60);
+      --lg-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      --lg-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.035);
+      --lg-pill-shadow: 0 2px 8px rgba(0, 0, 0, 0.10), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+      --lg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --lg-canvas: #0b0b0d;
+      --lg-surface: #1c1c1e;
+      --lg-surface-2: #242426;
+      --lg-fill: rgba(120, 120, 128, 0.24);
+      --lg-fill-hover: rgba(120, 120, 128, 0.34);
+      --lg-sep: rgba(255, 255, 255, 0.10);
+      --lg-label: #f5f5f7;
+      --lg-label-2: rgba(235, 235, 245, 0.62);
+      --lg-accent: #0a84ff;
+      --lg-accent-soft: rgba(10, 132, 255, 0.20);
+      --lg-destructive: #ff453a;
+      --lg-green: #30d158;
+      --lg-glass: rgba(30, 30, 34, 0.68);
+      --lg-glass-bar: rgba(24, 24, 28, 0.74);
+      --lg-rim-a: rgba(255, 255, 255, 0.30);
+      --lg-rim-b: rgba(255, 255, 255, 0.06);
+      --lg-rim-c: rgba(255, 255, 255, 0.16);
+      --lg-shadow: 0 14px 40px rgba(0, 0, 0, 0.48);
+      --lg-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.24);
+      --lg-pill-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), inset 0 0.5px 0 rgba(255, 255, 255, 0.14);
+      color-scheme: dark;
+    }
+
+    html, body {
+      font-family: var(--lg-font) !important;
+      color: var(--lg-label) !important;
+      background:
+        radial-gradient(720px circle at 6% 2%, rgba(0, 122, 255, 0.09), transparent 58%),
+        radial-gradient(640px circle at 94% 6%, rgba(175, 82, 222, 0.07), transparent 58%),
+        radial-gradient(560px circle at 50% 96%, rgba(52, 199, 89, 0.05), transparent 60%),
+        var(--lg-canvas) !important;
+      background-attachment: fixed !important;
+      -webkit-font-smoothing: antialiased;
+    }
+    :root[data-theme="dark"] html,
+    :root[data-theme="dark"] body {
+      background:
+        radial-gradient(720px circle at 6% 2%, rgba(10, 132, 255, 0.14), transparent 58%),
+        radial-gradient(640px circle at 94% 6%, rgba(191, 90, 242, 0.10), transparent 58%),
+        radial-gradient(560px circle at 50% 96%, rgba(48, 209, 88, 0.06), transparent 60%),
+        var(--lg-canvas) !important;
+    }
+
+    /* === FUNCTIONAL CHROME LAYER: True Liquid Glass + uneven 1px specular rim === */
+    .topbar {
+      background: var(--lg-glass-bar) !important;
+      backdrop-filter: saturate(190%) blur(32px) !important;
+      -webkit-backdrop-filter: saturate(190%) blur(32px) !important;
+      border-bottom: 0.5px solid var(--lg-sep) !important;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 4px 20px rgba(0, 0, 0, 0.04) !important;
+    }
+    :root[data-theme="dark"] .topbar {
+      box-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.08) inset, 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+    }
+
+    .wiki-sidebar,
+    .chat-sidebar,
+    .chat-members,
+    .modal,
+    .search-results,
+    .btn-top,
+    .lang-toggle-wrap {
+      position: relative;
+      background: var(--lg-glass) !important;
+      backdrop-filter: saturate(185%) blur(28px) !important;
+      -webkit-backdrop-filter: saturate(185%) blur(28px) !important;
+      border: none !important;
+      box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-rim-a) !important;
+    }
+    .wiki-sidebar::before,
+    .modal::before,
+    .search-results::before,
+    .lang-toggle-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(145deg, var(--lg-rim-a) 0%, var(--lg-rim-b) 40%, var(--lg-rim-b) 62%, var(--lg-rim-c) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .wiki-sidebar,
+    .chat-sidebar,
+    .chat-members {
+      position: sticky;
+    }
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.32) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+    }
+
+    @supports not (backdrop-filter: blur(1px)) {
+      .topbar, .wiki-sidebar, .chat-sidebar, .chat-members, .modal, .search-results, .lang-toggle-wrap {
+        background: var(--lg-surface) !important;
+      }
+    }
+
+    .brand {
+      font-weight: 600 !important;
+      letter-spacing: -0.02em;
+      color: var(--lg-label) !important;
+    }
+    .brand-mark {
+      border-radius: 8px !important;
+      box-shadow: 0 2px 6px rgba(154, 110, 31, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+    }
+
+    .search-input {
+      background: var(--lg-fill) !important;
+      border: 0.5px solid transparent !important;
+      border-radius: 999px !important;
+      color: var(--lg-label) !important;
+      transition: background 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease !important;
+    }
+    .search-input:focus {
+      background: var(--lg-surface) !important;
+      border-color: rgba(0, 122, 255, 0.55) !important;
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.18) !important;
+    }
+    .search-item {
+      border-bottom: 0.5px solid var(--lg-sep) !important;
+    }
+    .search-item:hover {
+      background: var(--lg-accent-soft) !important;
+    }
+    .search-item-title {
+      color: var(--lg-accent) !important;
+    }
+
+    /* Segmented Capsule Nav Tabs (signature macOS / iOS look) */
+    .nav-tabs {
+      background: var(--lg-fill) !important;
+      padding: 3px !important;
+      border-radius: 999px !important;
+      gap: 2px !important;
+    }
+    .nav-tab {
+      border-radius: 999px !important;
+      color: var(--lg-label-2) !important;
+      font-weight: 500 !important;
+      padding: 6px 13px !important;
+      transition: background 0.2s var(--lg-ease), color 0.16s ease, box-shadow 0.2s var(--lg-ease), transform 0.14s var(--lg-ease) !important;
+    }
+    .nav-tab:hover {
+      background: transparent !important;
+      color: var(--lg-label) !important;
+    }
+    .nav-tab.active {
+      background: var(--lg-surface) !important;
+      color: var(--lg-label) !important;
+      font-weight: 600 !important;
+      box-shadow: var(--lg-pill-shadow) !important;
+    }
+    :root[data-theme="dark"] .nav-tab.active {
+      background: #2c2c2e !important;
+      color: #f5f5f7 !important;
+    }
+
+    /* Finder-style Sidebar */
+    .sidebar-title,
+    .member-group-title {
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      color: var(--lg-label-2) !important;
+      border-bottom: none !important;
+      padding-bottom: 2px !important;
+      margin: 10px 0 6px !important;
+    }
+    .sidebar-link,
+    .channel-item {
+      border-radius: 8px !important;
+      color: var(--lg-label) !important;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.14s var(--lg-ease) !important;
+    }
+    .sidebar-link:hover,
+    .channel-item:hover {
+      background: var(--lg-fill) !important;
+      color: var(--lg-label) !important;
+    }
+    .sidebar-link.active,
+    .channel-item.active {
+      background: var(--lg-accent-soft) !important;
+      color: var(--lg-accent) !important;
+      font-weight: 600 !important;
+    }
+
+    /* === CONTENT LAYER: Crisp Opaque Cards (zero fake frosting) === */
+    .wiki-content,
+    .wiki-infobox,
+    .timeline-card,
+    .empty-state,
+    .chat-layout {
+      background: var(--lg-surface) !important;
+      color: var(--lg-label) !important;
+      border: 0.5px solid var(--lg-sep) !important;
+      box-shadow: var(--lg-card-shadow) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .wiki-content,
+    .wiki-infobox {
+      border-radius: 18px !important;
+    }
+    .timeline-card {
+      border-radius: 16px !important;
+      transition: transform 0.2s var(--lg-ease), box-shadow 0.2s var(--lg-ease) !important;
+    }
+    .timeline-card:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08) !important;
+      border-color: var(--lg-accent) !important;
+    }
+    .infobox-header,
+    .infobox-vertical-wrap {
+      background: var(--lg-surface-2) !important;
+      color: var(--lg-label) !important;
+      border-bottom: 0.5px solid var(--lg-sep) !important;
+    }
+    .infobox-table th {
+      background: var(--lg-surface-2) !important;
+      color: var(--lg-label-2) !important;
+    }
+    .infobox-table th,
+    .infobox-table td,
+    .infobox-symbols,
+    .infobox-img-wrap,
+    .article-header,
+    .references-box,
+    .article-body h2,
+    .chat-header,
+    .chat-composer,
+    .modal-header,
+    .admin-tabs,
+    .admin-table th,
+    .admin-table td {
+      border-color: var(--lg-sep) !important;
+    }
+    .article-title {
+      font-family: var(--lg-font) !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.025em !important;
+    }
+    .article-body h2,
+    .article-body h3 {
+      font-family: var(--lg-font) !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.02em !important;
+      border-bottom: none !important;
+    }
+    .article-body a {
+      color: var(--lg-accent) !important;
+    }
+    .article-body blockquote {
+      background: var(--lg-accent-soft) !important;
+      border-left-color: var(--lg-accent) !important;
+      color: var(--lg-label) !important;
+      border-radius: 0 12px 12px 0 !important;
+    }
+    .article-body figure {
+      background: var(--lg-surface-2) !important;
+      border: 0.5px solid var(--lg-sep) !important;
+      border-radius: 14px !important;
+    }
+
+    .btn {
+      background: var(--lg-fill) !important;
+      color: var(--lg-label) !important;
+      border: none !important;
+      border-radius: 999px !important;
+      font-weight: 500 !important;
+      transition: transform 0.14s var(--lg-ease), background 0.14s ease !important;
+    }
+    .btn:hover {
+      background: var(--lg-fill-hover) !important;
+    }
+    .btn-primary {
+      background: var(--lg-accent) !important;
+      color: #ffffff !important;
+      font-weight: 600 !important;
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--lg-accent) !important;
+    }
+    .btn-danger {
+      background: var(--lg-destructive) !important;
+      color: #ffffff !important;
+    }
+    .theme-toggle,
+    .hamburger,
+    .user-chip {
+      background: var(--lg-fill) !important;
+      border: none !important;
+      border-radius: 999px !important;
+      color: var(--lg-label) !important;
+    }
+    button:active,
+    .nav-tab:active,
+    .sidebar-link:active,
+    .channel-item:active,
+    .timeline-card:active {
+      transform: scale(0.97) !important;
+    }
+
+    .era-badge,
+    .timeline-year {
+      background: rgba(255, 149, 0, 0.14) !important;
+      color: #b45309 !important;
+      border: none !important;
+      border-radius: 999px !important;
+    }
+    :root[data-theme="dark"] .era-badge,
+    :root[data-theme="dark"] .timeline-year {
+      color: #ffd60a !important;
+    }
+    .year-badge {
+      background: var(--lg-accent-soft) !important;
+      color: var(--lg-accent) !important;
+      border: none !important;
+      border-radius: 999px !important;
+    }
+    .pill {
+      background: var(--lg-fill) !important;
+      border: none !important;
+      color: var(--lg-label-2) !important;
+    }
+    .pill.cloud {
+      background: rgba(52, 199, 89, 0.16) !important;
+      color: #15803d !important;
+    }
+    :root[data-theme="dark"] .pill.cloud {
+      color: #30d158 !important;
+    }
+    .pill.wasm {
+      background: var(--lg-accent-soft) !important;
+      color: var(--lg-accent) !important;
+    }
+
+    .form-control,
+    .chat-composer input {
+      background: var(--lg-fill) !important;
+      border: 0.5px solid transparent !important;
+      border-radius: 12px !important;
+      color: var(--lg-label) !important;
+    }
+    .form-control:focus,
+    .chat-composer input:focus {
+      outline: none !important;
+      border-color: var(--lg-accent) !important;
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.18) !important;
+    }
+    .modal {
+      border-radius: 20px !important;
+    }
+    .chat-composer {
+      background: var(--lg-surface-2) !important;
+    }
+    .chat-main {
+      background: var(--lg-surface) !important;
+    }
+    .chat-msg:hover {
+      background: var(--lg-fill) !important;
+    }
+    .footer {
+      background: transparent !important;
+      border-top: 0.5px solid var(--lg-sep) !important;
+      color: var(--lg-label-2) !important;
+    }
+    .toast {
+      background: var(--lg-label) !important;
+      color: var(--lg-surface) !important;
+      border-radius: 999px !important;
+    }
+
+    /* === DESKTOP (PC) = macOS 26 === */
+    @media (min-width: 769px) {
+      :root { --nav-h: 56px; }
+      .topbar {
+        padding: 0 18px !important;
+        gap: 14px !important;
+      }
+      .wiki-layout {
+        padding: 20px 24px !important;
+        gap: 18px !important;
+      }
+      .wiki-sidebar {
+        border-radius: 18px !important;
+        padding: 14px 12px !important;
+        font-size: 13px !important;
+      }
+      .chat-layout {
+        margin: 16px 24px !important;
+        border-radius: 20px !important;
+        overflow: hidden !important;
+        height: calc(100vh - var(--nav-h) - 86px) !important;
+      }
+      .chat-sidebar,
+      .chat-members {
+        border: none !important;
+        border-right: 0.5px solid var(--lg-sep) !important;
+      }
+      .chat-members {
+        border-right: none !important;
+        border-left: 0.5px solid var(--lg-sep) !important;
+      }
+      .article-body {
+        font-size: 15.5px !important;
+        line-height: 1.66 !important;
+      }
+    }
+
+    /* === MOBILE = iOS 26 === */
+    @media (max-width: 768px) {
+      .wiki-content,
+      .wiki-infobox,
+      .timeline-card {
+        border-radius: 20px !important;
+      }
+      .wiki-sidebar,
+      .chat-sidebar {
+        position: fixed !important;
+        border-radius: 0 22px 22px 0 !important;
+      }
+      .article-body {
+        font-size: 17px !important;
+        line-height: 1.48 !important;
+      }
+      .nav-tab,
+      .btn,
+      .sidebar-link,
+      .channel-item {
+        min-height: 44px;
+      }
+      .nav-tabs {
+        left: 12px !important;
+        right: 12px !important;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+        height: 58px !important;
+        padding: 4px !important;
+        background: var(--lg-glass) !important;
+        backdrop-filter: saturate(190%) blur(28px) !important;
+        -webkit-backdrop-filter: saturate(190%) blur(28px) !important;
+        border: none !important;
+        border-radius: 999px !important;
+        box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-rim-a) !important;
+      }
+      .nav-tab {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 6px 4px !important;
+        font-size: 11px !important;
+        min-height: 48px !important;
+      }
+      .nav-tab.active {
+        color: var(--lg-accent) !important;
+      }
+      .modal,
+      .modal.modal-xl {
+        border-radius: 24px 24px 0 0 !important;
+      }
+      .btn-top {
+        bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .topbar, .wiki-sidebar, .chat-sidebar, .chat-members, .modal, .search-results, .lang-toggle-wrap, .nav-tabs {
+        background: var(--lg-surface) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .wiki-sidebar::before, .modal::before, .search-results::before, .lang-toggle-wrap::before {
+        display: none !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+    /* Article List Cards (macOS 26 desktop + iOS 26 mobile) */
+    .ma-list-title {
+      font-family: var(--lg-font) !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.025em !important;
+      font-size: 24px !important;
+      margin: 0 0 16px !important;
+      color: var(--lg-label) !important;
+    }
+    .ma-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .ma-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 18px;
+      background: var(--lg-surface-2);
+      border: 0.5px solid var(--lg-sep);
+      border-radius: 16px;
+      color: var(--lg-label);
+      text-decoration: none !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s var(--lg-ease), box-shadow 0.2s var(--lg-ease), border-color 0.2s ease, background 0.16s ease;
+    }
+    .ma-card:hover {
+      transform: translateY(-2px);
+      background: var(--lg-surface);
+      border-color: var(--lg-accent);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    .ma-card:active {
+      transform: scale(0.97);
+    }
+    .ma-card-title {
+      font-weight: 600;
+      font-size: 15.5px;
+      line-height: 1.35;
+      color: var(--lg-accent);
+      letter-spacing: -0.012em;
+    }
+    .ma-card-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--lg-label-2);
+    }
+    @media (max-width: 768px) {
+      .ma-card {
+        border-radius: 18px;
+        padding: 15px 16px;
+      }
+      .ma-card-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    /* Clean SF Pro font on inline-styled headings */
+    h2[style*="font-serif"] {
+      font-family: var(--lg-font) !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.025em !important;
+    }
+
+    /* Subtle macOS-style scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 120, 128, 0.28);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(120, 120, 128, 0.45);
+    }
   }
 </style>
 </head>
@@ -2803,12 +3049,12 @@ GITHUB PAGES DEPLOYMENT:
       }
 
       mainEl.innerHTML = `
-        <h2 style="font-family:var(--font-serif);margin-top:0;">${activeEraFilter ? escHtml(activeEraFilter) : 'Нийтлэлийн жагсаалт'}</h2>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;">
+        <h2 class="ma-list-title">${activeEraFilter ? escHtml(activeEraFilter) : 'Нийтлэлийн жагсаалт'}</h2>
+        <div class="ma-card-grid">
           ${filtered.map(a => `
-            <a href="#article/${encodeURIComponent(a.slug)}" style="display:block;padding:14px;border:1px solid var(--border-light);border-radius:8px;background:var(--bg);color:inherit;text-decoration:none;">
-              <div style="font-weight:700;color:var(--primary);margin-bottom:4px;">${escHtml(a.title)}</div>
-              <div style="font-size:12px;color:var(--text-muted);display:flex;gap:6px;flex-wrap:wrap;">
+            <a href="#article/${encodeURIComponent(a.slug)}" class="ma-card">
+              <div class="ma-card-title">${escHtml(a.title)}</div>
+              <div class="ma-card-meta">
                 ${a.era ? `<span class="era-badge">${escHtml(a.era)}</span>` : ''}
                 ${a.year !== null && a.year !== undefined && a.year !== '' ? `<span class="year-badge">${formatYear(a.year)}</span>` : ''}
               </div>
