@@ -3050,6 +3050,34 @@ GITHUB PAGES DEPLOYMENT:
         transition: none !important;
       }
     }
+
+    /* === ULTRA-FAST PAINT & 60FPS GPU OPTIMIZATIONS === */
+    /* Stop full-page background-position repaint every frame (huge CPU/FPS win!) */
+    html, body {
+      animation: none !important;
+      background-size: auto !important;
+    }
+
+    /* Skip layout/paint for off-screen article sections until scrolled into view */
+    .references-box,
+    .article-gallery,
+    .timeline-card {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 220px;
+    }
+
+    /* Apply will-change only while hovering to save GPU memory & speed up first paint */
+    .ma-card,
+    .timeline-card,
+    .wiki-infobox,
+    .article-body figure,
+    .article-gallery figure {
+      will-change: auto !important;
+    }
+    .ma-card:hover,
+    .timeline-card:hover {
+      will-change: transform;
+    }
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
@@ -3128,14 +3156,14 @@ GITHUB PAGES DEPLOYMENT:
   var tries = 0;
   var iv = setInterval(function() {
     tries++;
-    if (isReady() || tries >= 24) {
+    if (isReady() || tries >= 14) {
       clearInterval(iv);
       // Small frame settle so CSS + images paint cleanly together
       requestAnimationFrame(function() { setTimeout(reveal, 30); });
     }
   }, 50);
   // Hard fallback so the loader can never get stuck
-  setTimeout(reveal, 1500);
+  setTimeout(reveal, 900);
 })();
 </script>
 
