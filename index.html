@@ -2960,12 +2960,109 @@ GITHUB PAGES DEPLOYMENT:
     html.ma-atomic-translating .footer {
       visibility: hidden !important;
     }
+
+    /* === FAST RENDER + RICH APPLE INTERACTION ANIMATIONS === */
+    @media (max-width: 768px) {
+      /* Avoid heavy repainting on mobile scrolling */
+      html, body { background-attachment: scroll !important; }
+    }
+
+    /* Smooth GPU-accelerated spring transitions on interactive elements */
+    .ma-card,
+    .timeline-card,
+    .wiki-infobox,
+    .article-body figure,
+    .article-gallery figure {
+      will-change: transform;
+      transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease,
+        background-color 0.2s ease !important;
+    }
+    .article-body figure img,
+    .article-gallery figure img,
+    .infobox-img-wrap img {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .article-body figure:hover img,
+    .article-gallery figure:hover img,
+    .infobox-img-wrap:hover img {
+      transform: scale(1.025);
+    }
+    .ma-card:hover,
+    .timeline-card:hover {
+      transform: translateY(-4px) scale(1.006) !important;
+    }
+    .ma-card:active,
+    .timeline-card:active {
+      transform: scale(0.975) !important;
+      transition-duration: 0.1s !important;
+    }
+
+    /* Crisp spring micro-interactions on buttons & pills */
+    .btn,
+    .nav-tab,
+    .theme-toggle,
+    .user-chip,
+    .admin-tab {
+      transition:
+        transform 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+        background-color 0.18s ease,
+        color 0.16s ease,
+        box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .btn:active,
+    .nav-tab:active,
+    .theme-toggle:active,
+    .user-chip:active,
+    .admin-tab:active {
+      transform: scale(0.94) !important;
+      transition-duration: 0.08s !important;
+    }
+
+    /* Smooth modal backdrop fade + sheet spring */
+    .modal-backdrop {
+      transition: opacity 0.22s ease !important;
+    }
+    .modal-backdrop.open .modal {
+      animation: lgModalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+
+    /* Smooth single-pass reveal when switching between tabs (Encyclopedia / Timeline / Map / Chat) */
+    @keyframes maTabFade {
+      from { opacity: 0.35; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    body.ma-tab-switched .view-section.active {
+      animation: maTabFade 0.24s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+
+    /* Slight lift on active sidebar items */
+    .sidebar-link.active,
+    .channel-item.active {
+      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.14);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://translate-pa.googleapis.com" crossorigin>
 <link rel="dns-prefetch" href="https://translate.google.com">
 <link rel="dns-prefetch" href="https://translate.googleapis.com">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
+<link rel="dns-prefetch" href="https://upload.wikimedia.org">
+<link rel="dns-prefetch" href="https://firestore.googleapis.com">
 </head>
 <body>
 <div id="ma-boot-loader" aria-hidden="true">
@@ -3031,14 +3128,14 @@ GITHUB PAGES DEPLOYMENT:
   var tries = 0;
   var iv = setInterval(function() {
     tries++;
-    if (isReady() || tries >= 22) {
+    if (isReady() || tries >= 24) {
       clearInterval(iv);
       // Small frame settle so CSS + images paint cleanly together
-      requestAnimationFrame(function() { setTimeout(reveal, 120); });
+      requestAnimationFrame(function() { setTimeout(reveal, 30); });
     }
-  }, 100);
+  }, 50);
   // Hard fallback so the loader can never get stuck
-  setTimeout(reveal, 2800);
+  setTimeout(reveal, 1500);
 })();
 </script>
 
@@ -6023,6 +6120,54 @@ function googleTranslateElementInit() {
     document.addEventListener('DOMContentLoaded', unlockInput);
   } else {
     unlockInput();
+  }
+})();
+</script>
+<script id="ma-perf-and-motion">
+(function() {
+  function optimizeImages(root) {
+    if (!root) return;
+    var imgs = root.querySelectorAll('img:not([loading])');
+    imgs.forEach(function(img) {
+      img.setAttribute('loading', 'lazy');
+      img.setAttribute('decoding', 'async');
+    });
+  }
+
+  function init() {
+    optimizeImages(document);
+    if (window.MutationObserver) {
+      var obs = new MutationObserver(function(muts) {
+        muts.forEach(function(m) {
+          m.addedNodes.forEach(function(n) {
+            if (n.nodeType === 1) {
+              if (n.tagName === 'IMG') {
+                n.setAttribute('loading', 'lazy');
+                n.setAttribute('decoding', 'async');
+              } else if (n.querySelectorAll) {
+                optimizeImages(n);
+              }
+            }
+          });
+        });
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+
+    // Trigger smooth tab-switch fade only AFTER initial load
+    document.addEventListener('click', function(e) {
+      var tab = e.target && e.target.closest ? e.target.closest('.nav-tab') : null;
+      if (!tab) return;
+      document.body.classList.remove('ma-tab-switched');
+      void document.body.offsetWidth;
+      document.body.classList.add('ma-tab-switched');
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();
 </script>
