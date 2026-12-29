@@ -5571,7 +5571,7 @@ function googleTranslateElementInit() {
 
       if (input) input.value = '';
       clearPending();
-      if (typeof persistDoc === 'function') await persistDoc('messages', msg);
+      if (typeof persistDoc === 'function') { try { await persistDoc('messages', msg); } catch (err) { console.error(err); alert('Зураг/зурвас илгээхэд алдаа гарлаа: ' + (err && err.message ? err.message : err)); return; } }
       if (typeof renderChat === 'function') renderChat();
     }, true);
   }
@@ -5580,7 +5580,7 @@ function googleTranslateElementInit() {
     var feed = document.getElementById('chat-feed');
     if (!feed || typeof db === 'undefined' || !db.messages || typeof activeChannelId === 'undefined') return;
     var msgs = db.messages.filter(function(m) {
-      return m.channelId === activeChannelId && !m.isNsfw && !nsfwRegex.test((m.text || '') + ' ' + (m.fileName || '') + ' ' + (m.mediaUrl || ''));
+      return m.channelId === activeChannelId && !m.isNsfw && !nsfwRegex.test((m.text || '') + ' ' + (m.fileName || '') + ' ' + ((m.mediaUrl && m.mediaUrl.indexOf('data:') !== 0) ? m.mediaUrl : ''));
     });
     if (!msgs.length) return;
 
