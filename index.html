@@ -2855,6 +2855,29 @@ GITHUB PAGES DEPLOYMENT:
     @media (prefers-reduced-motion: reduce) {
       .ma-skel-bar { animation: none !important; }
     }
+
+    /* === FIX: EVERYTHING APPEARS TOGETHER (NO STAGGERED ONE-BY-ONE POP-IN) === */
+    .topbar,
+    .view-section.active,
+    .wiki-sidebar,
+    .wiki-content,
+    .wiki-infobox,
+    .ma-card {
+      animation: none !important;
+      animation-delay: 0s !important;
+      opacity: 1 !important;
+    }
+
+    /* Hide brief raw-text flash during foreign-to-foreign language switches */
+    html.ma-translating .wiki-content > *:not(.ma-skel-overlay),
+    html.ma-translating .wiki-infobox > *:not(.ma-skel-overlay) {
+      visibility: hidden !important;
+    }
+    html.ma-translating .wiki-sidebar,
+    html.ma-translating .topbar .nav-tabs {
+      opacity: 0.55;
+      transition: opacity 0.15s ease;
+    }
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
@@ -5678,14 +5701,16 @@ function googleTranslateElementInit() {
   setTimeout(attach, 400);
 })();
 </script>
+
 <script id="ma-translate-skeleton">
 (function() {
-  var hideTimer = null;
+  var settleTimer = null;
+  var maxTimer = null;
   var observer = null;
 
   function buildMainSkeleton() {
     var el = document.createElement('div');
-    el.className = 'ma-skel-overlay';
+    el.className = 'ma-skel-overlay show';
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML =
       '<div class="ma-skel-bar ma-skel-title"></div>' +
@@ -5705,7 +5730,7 @@ function googleTranslateElementInit() {
 
   function buildInfoSkeleton() {
     var el = document.createElement('div');
-    el.className = 'ma-skel-overlay';
+    el.className = 'ma-skel-overlay show';
     el.style.padding = '16px';
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML =
@@ -5718,57 +5743,60 @@ function googleTranslateElementInit() {
     return el;
   }
 
-  function hideSkeletons() {
-    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+  function finishTranslating() {
+    if (settleTimer) { clearTimeout(settleTimer); settleTimer = null; }
+    if (maxTimer) { clearTimeout(maxTimer); maxTimer = null; }
     if (observer) { observer.disconnect(); observer = null; }
-    var overlays = document.querySelectorAll('.ma-skel-overlay');
-    overlays.forEach(function(o) {
-      o.classList.remove('show');
-      setTimeout(function() { if (o.parentNode) o.parentNode.removeChild(o); }, 180);
+    document.documentElement.classList.remove('ma-translating');
+    document.querySelectorAll('.ma-skel-overlay').forEach(function(o) {
+      if (o.parentNode) o.parentNode.removeChild(o);
     });
   }
 
-  function showSkeletons() {
-    hideSkeletons();
+  function startTranslating() {
+    finishTranslating();
+    document.documentElement.classList.add('ma-translating');
+
     var main = document.querySelector('.wiki-content');
     var info = document.querySelector('.wiki-infobox');
     if (main) {
       main.classList.add('ma-skel-host');
-      var ms = buildMainSkeleton();
-      main.appendChild(ms);
-      requestAnimationFrame(function() { ms.classList.add('show'); });
+      main.appendChild(buildMainSkeleton());
     }
     if (info && info.style.display !== 'none') {
       info.classList.add('ma-skel-host');
-      var inf = buildInfoSkeleton();
-      info.appendChild(inf);
-      requestAnimationFrame(function() { inf.classList.add('show'); });
+      info.appendChild(buildInfoSkeleton());
     }
-    // Hide as soon as Google Translate updates DOM text (after short settle)
+
+    // Debounce: wait until Google Translate STOPS changing text (skips the MN flash)
     if (main && window.MutationObserver) {
-      var settled = false;
-      observer = new MutationObserver(function() {
-        if (settled) return;
-        settled = true;
-        setTimeout(hideSkeletons, 220);
+      observer = new MutationObserver(function(mutations) {
+        var relevant = mutations.some(function(m) {
+          var t = m.target;
+          return !(t && t.closest && t.closest('.ma-skel-overlay'));
+        });
+        if (!relevant) return;
+        if (settleTimer) clearTimeout(settleTimer);
+        settleTimer = setTimeout(finishTranslating, 360);
       });
       observer.observe(main, { childList: true, subtree: true, characterData: true });
     }
-    // Safety fallback so skeleton never gets stuck
-    hideTimer = setTimeout(hideSkeletons, 950);
+
+    // Hard safety cap so skeleton never gets stuck
+    maxTimer = setTimeout(finishTranslating, 1800);
   }
 
   function attach() {
     var sel = document.querySelector('.lang-toggle-wrap select');
-    if (!sel || sel.dataset.maSkelBound) return;
-    sel.dataset.maSkelBound = '1';
+    if (!sel || sel.dataset.maSkelV2) return;
+    sel.dataset.maSkelV2 = '1';
     sel.addEventListener('change', function() {
       var val = (sel.value || '').toLowerCase();
       if (val === 'mn' || val === 'auto' || !val) {
-        hideSkeletons();
+        setTimeout(finishTranslating, 80);
         return;
       }
-      showSkeletons();
+      startTranslating();
     }, true);
   }
 
