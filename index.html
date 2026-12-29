@@ -2878,6 +2878,64 @@ GITHUB PAGES DEPLOYMENT:
       opacity: 0.55;
       transition: opacity 0.15s ease;
     }
+
+    /* === FULL-PAGE APPLE SKELETON BOOT LOADER === */
+    #ma-boot-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--lg-canvas, #f5f5f7);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      opacity: 1;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    :root[data-theme="dark"] #ma-boot-loader {
+      background: var(--lg-canvas, #0b0b0d);
+    }
+    #ma-boot-loader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .ma-boot-top {
+      height: 56px;
+      border-radius: 999px;
+      background: var(--lg-surface, #ffffff);
+      border: 0.5px solid var(--lg-sep, rgba(60,60,67,0.12));
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      gap: 14px;
+    }
+    .ma-boot-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) 290px;
+      gap: 18px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .ma-boot-card {
+      background: var(--lg-surface, #ffffff);
+      border: 0.5px solid var(--lg-sep, rgba(60,60,67,0.12));
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (max-width: 1024px) {
+      .ma-boot-grid { grid-template-columns: 200px minmax(0, 1fr); }
+      .ma-boot-info { display: none; }
+    }
+    @media (max-width: 768px) {
+      .ma-boot-grid { grid-template-columns: 1fr; }
+      .ma-boot-side { display: none; }
+    }
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
@@ -2886,6 +2944,80 @@ GITHUB PAGES DEPLOYMENT:
 <link rel="dns-prefetch" href="https://translate.googleapis.com">
 </head>
 <body>
+<div id="ma-boot-loader" aria-hidden="true">
+  <div class="ma-boot-top">
+    <div class="ma-skel-bar" style="width:28px;height:28px;border-radius:8px;"></div>
+    <div class="ma-skel-bar" style="width:120px;height:16px;"></div>
+    <div class="ma-skel-bar" style="width:180px;height:32px;border-radius:999px;"></div>
+    <div class="ma-skel-bar" style="width:260px;height:32px;border-radius:999px;margin-left:auto;"></div>
+  </div>
+  <div class="ma-boot-grid">
+    <div class="ma-boot-card ma-boot-side">
+      <div class="ma-skel-bar" style="width:55%;height:14px;"></div>
+      <div class="ma-skel-bar ma-skel-w92"></div>
+      <div class="ma-skel-bar ma-skel-w84"></div>
+      <div class="ma-skel-bar ma-skel-w100"></div>
+      <div class="ma-skel-bar ma-skel-w68"></div>
+      <div class="ma-skel-bar ma-skel-w92"></div>
+      <div class="ma-skel-bar ma-skel-w84"></div>
+    </div>
+    <div class="ma-boot-card">
+      <div class="ma-skel-bar ma-skel-title"></div>
+      <div class="ma-skel-pills">
+        <div class="ma-skel-bar ma-skel-pill"></div>
+        <div class="ma-skel-bar ma-skel-pill" style="width:68px;"></div>
+      </div>
+      <div class="ma-skel-bar ma-skel-w100"></div>
+      <div class="ma-skel-bar ma-skel-w92"></div>
+      <div class="ma-skel-bar ma-skel-w84"></div>
+      <div class="ma-skel-bar ma-skel-sub"></div>
+      <div class="ma-skel-bar ma-skel-w100"></div>
+      <div class="ma-skel-bar ma-skel-w92"></div>
+      <div class="ma-skel-bar ma-skel-w100"></div>
+      <div class="ma-skel-bar ma-skel-w68"></div>
+    </div>
+    <div class="ma-boot-card ma-boot-info">
+      <div class="ma-skel-bar" style="width:72%;height:20px;margin:0 auto;"></div>
+      <div class="ma-skel-bar ma-skel-img"></div>
+      <div class="ma-skel-bar ma-skel-w100"></div>
+      <div class="ma-skel-bar ma-skel-w84"></div>
+      <div class="ma-skel-bar ma-skel-w92"></div>
+      <div class="ma-skel-bar ma-skel-w68"></div>
+    </div>
+  </div>
+</div>
+<script id="ma-boot-loader-js">
+(function() {
+  var done = false;
+  function reveal() {
+    if (done) return;
+    done = true;
+    var el = document.getElementById('ma-boot-loader');
+    if (!el) return;
+    el.classList.add('done');
+    setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 300);
+  }
+  function isReady() {
+    var era = document.getElementById('era-list');
+    var main = document.getElementById('article-main');
+    var hasEras = era && era.children && era.children.length > 0;
+    var hasArticle = main && main.innerHTML && main.innerHTML.trim().length > 60 && main.innerHTML.indexOf('хоосон байна') === -1;
+    return hasEras && hasArticle;
+  }
+  var tries = 0;
+  var iv = setInterval(function() {
+    tries++;
+    if (isReady() || tries >= 22) {
+      clearInterval(iv);
+      // Small frame settle so CSS + images paint cleanly together
+      requestAnimationFrame(function() { setTimeout(reveal, 120); });
+    }
+  }, 100);
+  // Hard fallback so the loader can never get stuck
+  setTimeout(reveal, 2800);
+})();
+</script>
+
 
 <!-- TOP NAVIGATION BAR -->
 <header class="topbar">
