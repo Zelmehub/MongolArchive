@@ -68,8 +68,8 @@ GITHUB PAGES DEPLOYMENT:
 <meta name="apple-mobile-web-app-title" content="MongolArchive">
 <title>MongolArchive — Монголын Түүхийн Нэвтэрхий Толь</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Mongolian&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Mongolian&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" media="print" onload="this.media='all'">
 <style>
 /* Instant taps & smoother mobile scrolling */
   button, a, .nav-tab, .channel-item, .timeline-card {
@@ -3091,6 +3091,7 @@ GITHUB PAGES DEPLOYMENT:
 <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
 <link rel="dns-prefetch" href="https://upload.wikimedia.org">
 <link rel="dns-prefetch" href="https://firestore.googleapis.com">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
 </head>
 <body>
 <div id="ma-boot-loader" aria-hidden="true">
@@ -3551,7 +3552,7 @@ GITHUB PAGES DEPLOYMENT:
 
 <div class="toast" id="toast"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
 <script>
 (() => {
   'use strict';
