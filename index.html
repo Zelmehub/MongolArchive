@@ -2696,6 +2696,50 @@ GITHUB PAGES DEPLOYMENT:
         border-top: 0.5px solid var(--lg-sep) !important;
       }
     }
+ 
+    /* === FIX: CLEAN SIDE-BY-SIDE LANGUAGE PILL + BACK-TO-TOP ARROW === */
+    .lang-toggle-wrap {
+      position: fixed !important;
+      left: 16px !important;
+      bottom: 16px !important;
+      right: auto !important;
+      top: auto !important;
+      z-index: 1250 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      height: 40px !important;
+      padding: 0 12px !important;
+      border-radius: 999px !important;
+      white-space: nowrap !important;
+    }
+    .btn-top {
+      position: fixed !important;
+      left: 178px !important;
+      bottom: 16px !important;
+      right: auto !important;
+      top: auto !important;
+      width: 40px !important;
+      height: 40px !important;
+      z-index: 1250 !important;
+      border-radius: 999px !important;
+      align-items: center !important;
+      justify-content: center !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .btn-top.show {
+      display: inline-flex !important;
+    }
+    @media (max-width: 768px) {
+      .lang-toggle-wrap {
+        left: 12px !important;
+        bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      .btn-top {
+        left: 174px !important;
+        bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+    }
   }
 </style>
 </head>
