@@ -3078,6 +3078,25 @@ GITHUB PAGES DEPLOYMENT:
     .timeline-card:hover {
       will-change: transform;
     }
+
+    /* === KING OPTIMIZATION: CSS CONTAINMENT & ZERO-REFLOW ISOLATION === */
+    .wiki-content,
+    .wiki-infobox,
+    .wiki-sidebar,
+    .ma-card,
+    .timeline-card {
+      contain: layout style;
+    }
+    .article-body img,
+    .infobox-img-wrap img,
+    .article-gallery img {
+      content-visibility: auto;
+    }
+    /* Reserve smooth GPU layer only for the floating fixed bars */
+    .topbar {
+      contain: layout style;
+      transform: translateZ(0);
+    }
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
@@ -3092,6 +3111,10 @@ GITHUB PAGES DEPLOYMENT:
 <link rel="dns-prefetch" href="https://upload.wikimedia.org">
 <link rel="dns-prefetch" href="https://firestore.googleapis.com">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preload" href="engine.wasm" as="fetch" crossorigin>
+<link rel="preload" href="engine.js" as="script">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <div id="ma-boot-loader" aria-hidden="true">
@@ -6197,6 +6220,22 @@ function googleTranslateElementInit() {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
+  }
+})();
+</script>
+<script id="ma-lcp-priority">
+(function() {
+  function boostLcp() {
+    var hero = document.querySelector('.infobox-img-wrap img');
+    if (hero) {
+      hero.setAttribute('loading', 'eager');
+      hero.setAttribute('fetchpriority', 'high');
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(boostLcp, 150); });
+  } else {
+    setTimeout(boostLcp, 150);
   }
 })();
 </script>
