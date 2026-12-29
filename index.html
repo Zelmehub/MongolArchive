@@ -2741,6 +2741,60 @@ GITHUB PAGES DEPLOYMENT:
       }
     }
   }
+
+    /* === EMBED LANGUAGE SWITCHER IN TOPBAR + REMOVE BACK-TO-TOP ARROW === */
+    .btn-top,
+    .btn-top.show {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    .topbar .lang-toggle-wrap {
+      position: static !important;
+      left: auto !important;
+      right: auto !important;
+      top: auto !important;
+      bottom: auto !important;
+      transform: none !important;
+      margin: 0 !important;
+      padding: 0 8px !important;
+      height: 32px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      flex-shrink: 0 !important;
+      border-radius: 999px !important;
+      background: var(--lg-fill) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      border: none !important;
+      z-index: auto !important;
+      font-size: 12px !important;
+    }
+    .topbar .lang-toggle-wrap::before {
+      display: none !important;
+    }
+    .topbar .lang-toggle-wrap select {
+      background: transparent !important;
+      border: none !important;
+      color: var(--lg-label) !important;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      padding: 0 4px !important;
+      height: 28px !important;
+      cursor: pointer !important;
+      outline: none !important;
+    }
+    @media (max-width: 768px) {
+      .topbar .lang-toggle-wrap {
+        height: 30px !important;
+        padding: 0 4px !important;
+      }
+      .topbar .lang-toggle-wrap select {
+        font-size: 11px !important;
+        max-width: 72px !important;
+      }
+    }
 </style>
 </head>
 <body>
@@ -5498,6 +5552,27 @@ function googleTranslateElementInit() {
   } else {
     setTimeout(init, 250);
   }
+})();
+</script>
+<script id="ma-embed-lang-in-topbar">
+(function() {
+  function moveLang() {
+    var topbar = document.querySelector('.topbar');
+    var lang = document.querySelector('.lang-toggle-wrap');
+    if (!topbar || !lang || topbar.contains(lang)) return;
+    var anchor = topbar.querySelector('#auth-area') || topbar.querySelector('.auth-area');
+    if (anchor) {
+      topbar.insertBefore(lang, anchor);
+    } else {
+      topbar.appendChild(lang);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', moveLang);
+  } else {
+    moveLang();
+  }
+  setTimeout(moveLang, 300);
 })();
 </script>
 </body>
