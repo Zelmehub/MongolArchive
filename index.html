@@ -2654,6 +2654,48 @@ GITHUB PAGES DEPLOYMENT:
       backdrop-filter: blur(10px) !important;
       -webkit-backdrop-filter: blur(10px) !important;
     }
+
+    /* === LOCK ALL 3 DESKTOP SIDEBARS/BARS SO THEY NEVER SHIFT AT BOTTOM === */
+    @media (min-width: 1025px) {
+      .wiki-layout {
+        display: grid !important;
+        grid-template-columns: 230px minmax(0, 1fr) 290px !important;
+        gap: 18px !important;
+        max-width: 1440px !important;
+        margin: 0 auto !important;
+        padding: 20px 24px 64px !important;
+      }
+      .wiki-content {
+        grid-column: 2 / 3 !important;
+        min-width: 0 !important;
+      }
+      .wiki-sidebar {
+        position: fixed !important;
+        top: calc(var(--nav-h) + 24px) !important;
+        left: max(24px, calc(50% - 720px + 24px)) !important;
+        width: 230px !important;
+        max-height: calc(100vh - var(--nav-h) - 44px) !important;
+        overflow-y: auto !important;
+        z-index: 900 !important;
+      }
+      .wiki-infobox {
+        position: fixed !important;
+        top: calc(var(--nav-h) + 24px) !important;
+        right: max(24px, calc(50% - 720px + 24px)) !important;
+        width: 290px !important;
+        max-height: calc(100vh - var(--nav-h) - 44px) !important;
+        overflow-y: auto !important;
+        z-index: 900 !important;
+      }
+      .footer {
+        position: relative !important;
+        z-index: 910 !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        max-width: calc(1440px - 560px) !important;
+        border-top: 0.5px solid var(--lg-sep) !important;
+      }
+    }
   }
 </style>
 </head>
@@ -5095,7 +5137,6 @@ function googleTranslateElementInit() {
         '<button type="button" class="insta-tool-btn" id="insta-btn-vid">Бичлэг (URL)</button>' +
         '<button type="button" class="insta-tool-btn" id="insta-btn-file">Файл</button>' +
         '<input type="file" id="insta-file-input" style="display:none;">' +
-        '<span style="margin-left:auto;font-size:11px;font-weight:700;color:#ff453a;">18+ хориотой</span>' +
       '</div>' +
       '<input type="url" id="insta-media-url" class="insta-url-input" placeholder="Зураг / MP4 / YouTube бичлэгийн URL оруулах...">' +
       '<div class="insta-preview-chip" id="insta-preview-chip"><span></span><button type="button" id="insta-clear-media">x</button></div>';
@@ -5123,7 +5164,6 @@ function googleTranslateElementInit() {
       var file = fileInput.files && fileInput.files[0];
       if (!file) return;
       if (nsfwRegex.test(file.name)) {
-        alert('18+ болон зохисгүй контент оруулахыг хатуу хориглоно!');
         fileInput.value = '';
         return;
       }
@@ -5154,7 +5194,8 @@ function googleTranslateElementInit() {
       if (nsfwRegex.test(text + ' ' + urlVal + ' ' + fname)) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        alert('18+ болон зохисгүй контент оруулахыг хатуу хориглоно!');
+        clearPending();
+        if (urlInput) urlInput.value = '';
         return;
       }
       if (!pendingMedia && !urlVal) return;
