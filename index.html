@@ -2796,6 +2796,11 @@ GITHUB PAGES DEPLOYMENT:
       }
     }
 </style>
+<link rel="preconnect" href="https://translate.google.com" crossorigin>
+<link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://translate-pa.googleapis.com" crossorigin>
+<link rel="dns-prefetch" href="https://translate.google.com">
+<link rel="dns-prefetch" href="https://translate.googleapis.com">
 </head>
 <body>
 
@@ -5573,6 +5578,44 @@ function googleTranslateElementInit() {
     moveLang();
   }
   setTimeout(moveLang, 300);
+})();
+</script>
+<script id="ma-fast-translate">
+(function() {
+  function attach() {
+    var sel = document.querySelector('.lang-toggle-wrap select');
+    if (!sel || sel.dataset.maFastBound) return;
+    sel.dataset.maFastBound = '1';
+
+    sel.addEventListener('change', function() {
+      var val = (sel.value || '').toLowerCase();
+      // Instant native return to Mongolian without waiting on Google Translate
+      if (val === 'mn' || val === 'auto' || !val) {
+        document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+        document.cookie = 'googtrans=; path=/; domain=' + location.hostname + '; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+        var gt = document.querySelector('.goog-te-combo');
+        if (gt) {
+          gt.value = 'mn';
+          gt.dispatchEvent(new Event('change'));
+        }
+        return;
+      }
+      // Subtle visual feedback during translation round-trip
+      var main = document.querySelector('.wiki-content');
+      if (main) {
+        main.style.transition = 'opacity 0.15s ease';
+        main.style.opacity = '0.72';
+        setTimeout(function() { main.style.opacity = '1'; }, 450);
+      }
+    }, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach);
+  } else {
+    attach();
+  }
+  setTimeout(attach, 400);
 })();
 </script>
 </body>
