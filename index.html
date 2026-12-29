@@ -5969,5 +5969,62 @@ function googleTranslateElementInit() {
   setTimeout(attach, 450);
 })();
 </script>
+<script id="ma-chat-img-fix">
+(function() {
+  function safeCompress(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      var img = new Image();
+      img.onload = function() {
+        try {
+          var maxW = 900, maxH = 900;
+          var w = img.width, h = img.height;
+          if (w > maxW || h > maxH) {
+            var ratio = Math.min(maxW / w, maxH / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          var canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var out = canvas.toDataURL('image/jpeg', 0.72);
+          // Re-compress harder if still close to Firestore 1MB limit
+          if (out.length > 750000) out = canvas.toDataURL('image/jpeg', 0.5);
+          if (out.length > 900000) {
+            alert('Зураг хэтэрхий том байна. Жижиг зураг сонгоно уу.');
+            return;
+          }
+          cb(out);
+        } catch (err) {
+          alert('Зураг боловсруулахад алдаа гарлаа.');
+        }
+      };
+      img.onerror = function() {
+        alert('Энэ зургийн форматыг уншиж чадсангүй (JPG/PNG ашиглана уу).');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Override global compressImage if defined so existing toolbar uses safe version
+  window.compressImage = safeCompress;
+
+  // Ensure #chat-input is never blocking image-only sends
+  function unlockInput() {
+    var inp = document.getElementById('chat-input');
+    if (inp) inp.removeAttribute('required');
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', unlockInput);
+  } else {
+    unlockInput();
+  }
+})();
+</script>
 </body>
 </html>
