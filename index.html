@@ -2795,6 +2795,66 @@ GITHUB PAGES DEPLOYMENT:
         max-width: 72px !important;
       }
     }
+
+    /* === TRANSLATE SKELETON SHIMMER OVERLAY === */
+    @keyframes maSkelShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .ma-skel-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      padding: 26px 32px;
+      border-radius: inherit;
+      background: var(--lg-surface, #ffffff);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+    .ma-skel-overlay.show {
+      opacity: 1;
+    }
+    .ma-skel-bar {
+      height: 14px;
+      border-radius: 8px;
+      background: linear-gradient(90deg,
+        rgba(120, 120, 128, 0.12) 25%,
+        rgba(120, 120, 128, 0.24) 50%,
+        rgba(120, 120, 128, 0.12) 75%);
+      background-size: 200% 100%;
+      animation: maSkelShimmer 1.15s ease-in-out infinite;
+    }
+    :root[data-theme="dark"] .ma-skel-bar {
+      background: linear-gradient(90deg,
+        rgba(255, 255, 255, 0.08) 25%,
+        rgba(255, 255, 255, 0.18) 50%,
+        rgba(255, 255, 255, 0.08) 75%);
+      background-size: 200% 100%;
+    }
+    .ma-skel-title { height: 28px; width: 62%; border-radius: 10px; }
+    .ma-skel-sub { height: 18px; width: 40%; margin-top: 8px; }
+    .ma-skel-pills { display: flex; gap: 8px; margin-bottom: 4px; }
+    .ma-skel-pill { height: 20px; width: 88px; border-radius: 999px; }
+    .ma-skel-w100 { width: 100%; }
+    .ma-skel-w92 { width: 92%; }
+    .ma-skel-w84 { width: 84%; }
+    .ma-skel-w68 { width: 68%; }
+    .ma-skel-img { height: 150px; width: 100%; border-radius: 12px; }
+    .wiki-content.ma-skel-host,
+    .wiki-infobox.ma-skel-host {
+      position: relative !important;
+      overflow: hidden !important;
+    }
+    @media (max-width: 768px) {
+      .ma-skel-overlay { padding: 18px 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ma-skel-bar { animation: none !important; }
+    }
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
@@ -5616,6 +5676,108 @@ function googleTranslateElementInit() {
     attach();
   }
   setTimeout(attach, 400);
+})();
+</script>
+<script id="ma-translate-skeleton">
+(function() {
+  var hideTimer = null;
+  var observer = null;
+
+  function buildMainSkeleton() {
+    var el = document.createElement('div');
+    el.className = 'ma-skel-overlay';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML =
+      '<div class="ma-skel-bar ma-skel-title"></div>' +
+      '<div class="ma-skel-pills">' +
+        '<div class="ma-skel-bar ma-skel-pill"></div>' +
+        '<div class="ma-skel-bar ma-skel-pill" style="width:64px;"></div>' +
+      '</div>' +
+      '<div class="ma-skel-bar ma-skel-w100"></div>' +
+      '<div class="ma-skel-bar ma-skel-w92"></div>' +
+      '<div class="ma-skel-bar ma-skel-w84"></div>' +
+      '<div class="ma-skel-bar ma-skel-sub"></div>' +
+      '<div class="ma-skel-bar ma-skel-w100"></div>' +
+      '<div class="ma-skel-bar ma-skel-w92"></div>' +
+      '<div class="ma-skel-bar ma-skel-w68"></div>';
+    return el;
+  }
+
+  function buildInfoSkeleton() {
+    var el = document.createElement('div');
+    el.className = 'ma-skel-overlay';
+    el.style.padding = '16px';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML =
+      '<div class="ma-skel-bar" style="height:22px;width:72%;margin:0 auto;"></div>' +
+      '<div class="ma-skel-bar ma-skel-img"></div>' +
+      '<div class="ma-skel-bar ma-skel-w100"></div>' +
+      '<div class="ma-skel-bar ma-skel-w84"></div>' +
+      '<div class="ma-skel-bar ma-skel-w92"></div>' +
+      '<div class="ma-skel-bar ma-skel-w68"></div>';
+    return el;
+  }
+
+  function hideSkeletons() {
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+    if (observer) { observer.disconnect(); observer = null; }
+    var overlays = document.querySelectorAll('.ma-skel-overlay');
+    overlays.forEach(function(o) {
+      o.classList.remove('show');
+      setTimeout(function() { if (o.parentNode) o.parentNode.removeChild(o); }, 180);
+    });
+  }
+
+  function showSkeletons() {
+    hideSkeletons();
+    var main = document.querySelector('.wiki-content');
+    var info = document.querySelector('.wiki-infobox');
+    if (main) {
+      main.classList.add('ma-skel-host');
+      var ms = buildMainSkeleton();
+      main.appendChild(ms);
+      requestAnimationFrame(function() { ms.classList.add('show'); });
+    }
+    if (info && info.style.display !== 'none') {
+      info.classList.add('ma-skel-host');
+      var inf = buildInfoSkeleton();
+      info.appendChild(inf);
+      requestAnimationFrame(function() { inf.classList.add('show'); });
+    }
+    // Hide as soon as Google Translate updates DOM text (after short settle)
+    if (main && window.MutationObserver) {
+      var settled = false;
+      observer = new MutationObserver(function() {
+        if (settled) return;
+        settled = true;
+        setTimeout(hideSkeletons, 220);
+      });
+      observer.observe(main, { childList: true, subtree: true, characterData: true });
+    }
+    // Safety fallback so skeleton never gets stuck
+    hideTimer = setTimeout(hideSkeletons, 950);
+  }
+
+  function attach() {
+    var sel = document.querySelector('.lang-toggle-wrap select');
+    if (!sel || sel.dataset.maSkelBound) return;
+    sel.dataset.maSkelBound = '1';
+    sel.addEventListener('change', function() {
+      var val = (sel.value || '').toLowerCase();
+      if (val === 'mn' || val === 'auto' || !val) {
+        hideSkeletons();
+        return;
+      }
+      showSkeletons();
+    }, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach);
+  } else {
+    attach();
+  }
+  setTimeout(attach, 450);
 })();
 </script>
 </body>
