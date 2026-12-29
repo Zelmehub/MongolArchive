@@ -2936,6 +2936,30 @@ GITHUB PAGES DEPLOYMENT:
       .ma-boot-grid { grid-template-columns: 1fr; }
       .ma-boot-side { display: none; }
     }
+
+    /* === ATOMIC FULL-PAGE TRANSLATE REVEAL (BARS + ARTICLE TOGETHER) === */
+    #ma-translate-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: var(--lg-canvas, #f5f5f7);
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      pointer-events: all;
+    }
+    :root[data-theme="dark"] #ma-translate-curtain {
+      background: var(--lg-canvas, #0b0b0d);
+    }
+    html.ma-atomic-translating #ma-translate-curtain {
+      display: flex !important;
+    }
+    html.ma-atomic-translating .topbar,
+    html.ma-atomic-translating .app-main,
+    html.ma-atomic-translating .footer {
+      visibility: hidden !important;
+    }
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
@@ -5834,101 +5858,106 @@ function googleTranslateElementInit() {
 })();
 </script>
 
+
 <script id="ma-translate-skeleton">
 (function() {
-  var settleTimer = null;
+  var quietTimer = null;
   var maxTimer = null;
   var observer = null;
+  var active = false;
 
-  function buildMainSkeleton() {
-    var el = document.createElement('div');
-    el.className = 'ma-skel-overlay show';
+  function ensureCurtain() {
+    var el = document.getElementById('ma-translate-curtain');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'ma-translate-curtain';
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML =
-      '<div class="ma-skel-bar ma-skel-title"></div>' +
-      '<div class="ma-skel-pills">' +
-        '<div class="ma-skel-bar ma-skel-pill"></div>' +
-        '<div class="ma-skel-bar ma-skel-pill" style="width:64px;"></div>' +
+      '<div class="ma-boot-top">' +
+        '<div class="ma-skel-bar" style="width:28px;height:28px;border-radius:8px;"></div>' +
+        '<div class="ma-skel-bar" style="width:120px;height:16px;"></div>' +
+        '<div class="ma-skel-bar" style="width:180px;height:32px;border-radius:999px;"></div>' +
+        '<div class="ma-skel-bar" style="width:260px;height:32px;border-radius:999px;margin-left:auto;"></div>' +
       '</div>' +
-      '<div class="ma-skel-bar ma-skel-w100"></div>' +
-      '<div class="ma-skel-bar ma-skel-w92"></div>' +
-      '<div class="ma-skel-bar ma-skel-w84"></div>' +
-      '<div class="ma-skel-bar ma-skel-sub"></div>' +
-      '<div class="ma-skel-bar ma-skel-w100"></div>' +
-      '<div class="ma-skel-bar ma-skel-w92"></div>' +
-      '<div class="ma-skel-bar ma-skel-w68"></div>';
+      '<div class="ma-boot-grid">' +
+        '<div class="ma-boot-card ma-boot-side">' +
+          '<div class="ma-skel-bar" style="width:55%;height:14px;"></div>' +
+          '<div class="ma-skel-bar ma-skel-w92"></div>' +
+          '<div class="ma-skel-bar ma-skel-w84"></div>' +
+          '<div class="ma-skel-bar ma-skel-w100"></div>' +
+          '<div class="ma-skel-bar ma-skel-w68"></div>' +
+          '<div class="ma-skel-bar ma-skel-w92"></div>' +
+        '</div>' +
+        '<div class="ma-boot-card">' +
+          '<div class="ma-skel-bar ma-skel-title"></div>' +
+          '<div class="ma-skel-pills">' +
+            '<div class="ma-skel-bar ma-skel-pill"></div>' +
+            '<div class="ma-skel-bar ma-skel-pill" style="width:68px;"></div>' +
+          '</div>' +
+          '<div class="ma-skel-bar ma-skel-w100"></div>' +
+          '<div class="ma-skel-bar ma-skel-w92"></div>' +
+          '<div class="ma-skel-bar ma-skel-w84"></div>' +
+          '<div class="ma-skel-bar ma-skel-sub"></div>' +
+          '<div class="ma-skel-bar ma-skel-w100"></div>' +
+          '<div class="ma-skel-bar ma-skel-w92"></div>' +
+          '<div class="ma-skel-bar ma-skel-w68"></div>' +
+        '</div>' +
+        '<div class="ma-boot-card ma-boot-info">' +
+          '<div class="ma-skel-bar" style="width:72%;height:20px;margin:0 auto;"></div>' +
+          '<div class="ma-skel-bar ma-skel-img"></div>' +
+          '<div class="ma-skel-bar ma-skel-w100"></div>' +
+          '<div class="ma-skel-bar ma-skel-w84"></div>' +
+          '<div class="ma-skel-bar ma-skel-w92"></div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(el);
     return el;
   }
 
-  function buildInfoSkeleton() {
-    var el = document.createElement('div');
-    el.className = 'ma-skel-overlay show';
-    el.style.padding = '16px';
-    el.setAttribute('aria-hidden', 'true');
-    el.innerHTML =
-      '<div class="ma-skel-bar" style="height:22px;width:72%;margin:0 auto;"></div>' +
-      '<div class="ma-skel-bar ma-skel-img"></div>' +
-      '<div class="ma-skel-bar ma-skel-w100"></div>' +
-      '<div class="ma-skel-bar ma-skel-w84"></div>' +
-      '<div class="ma-skel-bar ma-skel-w92"></div>' +
-      '<div class="ma-skel-bar ma-skel-w68"></div>';
-    return el;
-  }
-
-  function finishTranslating() {
-    if (settleTimer) { clearTimeout(settleTimer); settleTimer = null; }
+  function revealAll() {
+    if (!active) return;
+    active = false;
+    if (quietTimer) { clearTimeout(quietTimer); quietTimer = null; }
     if (maxTimer) { clearTimeout(maxTimer); maxTimer = null; }
     if (observer) { observer.disconnect(); observer = null; }
-    document.documentElement.classList.remove('ma-translating');
-    document.querySelectorAll('.ma-skel-overlay').forEach(function(o) {
-      if (o.parentNode) o.parentNode.removeChild(o);
+    // Single frame reveal: topbar + sidebar + article + infobox appear together
+    requestAnimationFrame(function() {
+      document.documentElement.classList.remove('ma-atomic-translating');
     });
   }
 
-  function startTranslating() {
-    finishTranslating();
-    document.documentElement.classList.add('ma-translating');
+  function startAtomicTranslate() {
+    ensureCurtain();
+    if (quietTimer) clearTimeout(quietTimer);
+    if (maxTimer) clearTimeout(maxTimer);
+    if (observer) observer.disconnect();
+    active = true;
+    document.documentElement.classList.add('ma-atomic-translating');
 
-    var main = document.querySelector('.wiki-content');
-    var info = document.querySelector('.wiki-infobox');
-    if (main) {
-      main.classList.add('ma-skel-host');
-      main.appendChild(buildMainSkeleton());
-    }
-    if (info && info.style.display !== 'none') {
-      info.classList.add('ma-skel-host');
-      info.appendChild(buildInfoSkeleton());
-    }
-
-    // Debounce: wait until Google Translate STOPS changing text (skips the MN flash)
-    if (main && window.MutationObserver) {
+    // Observe the entire body so we wait until BOTH bars AND article stop changing
+    if (window.MutationObserver) {
       observer = new MutationObserver(function(mutations) {
         var relevant = mutations.some(function(m) {
           var t = m.target;
-          return !(t && t.closest && t.closest('.ma-skel-overlay'));
+          return !(t && t.closest && t.closest('#ma-translate-curtain'));
         });
         if (!relevant) return;
-        if (settleTimer) clearTimeout(settleTimer);
-        settleTimer = setTimeout(finishTranslating, 360);
+        if (quietTimer) clearTimeout(quietTimer);
+        quietTimer = setTimeout(revealAll, 450);
       });
-      observer.observe(main, { childList: true, subtree: true, characterData: true });
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
     }
 
-    // Hard safety cap so skeleton never gets stuck
-    maxTimer = setTimeout(finishTranslating, 1800);
+    // Hard safety cap so the curtain can never get stuck
+    maxTimer = setTimeout(revealAll, 2400);
   }
 
   function attach() {
     var sel = document.querySelector('.lang-toggle-wrap select');
-    if (!sel || sel.dataset.maSkelV2) return;
-    sel.dataset.maSkelV2 = '1';
+    if (!sel || sel.dataset.maAtomicBound) return;
+    sel.dataset.maAtomicBound = '1';
     sel.addEventListener('change', function() {
-      var val = (sel.value || '').toLowerCase();
-      if (val === 'mn' || val === 'auto' || !val) {
-        setTimeout(finishTranslating, 80);
-        return;
-      }
-      startTranslating();
+      startAtomicTranslate();
     }, true);
   }
 
