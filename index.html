@@ -3566,7 +3566,6 @@ body::before, body::after, .lg-aurora, .aurora-bg {
 /* === SYMMETRICAL 3-COLUMN APPLE LAYOUT === */
 @media (min-width: 1025px) {
   #view-encyclopedia, .wiki-layout {
-    display: block !important;
     padding: 64px 0 32px 0 !important;
     max-width: none !important;
     margin: 0 !important;
@@ -4064,6 +4063,14 @@ body::before, body::after, .lg-aurora, .aurora-bg {
   }
 }
 /* === END MATCHED SKELETON === */
+
+/* === FIX TAB SWITCHING (LET JS HIDE/SHOW VIEWS) === */
+#view-encyclopedia[hidden],
+#view-encyclopedia[style*="display: none"],
+#view-encyclopedia[style*="display:none"] {
+  display: none !important;
+}
+/* === END FIX TAB SWITCHING === */
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
