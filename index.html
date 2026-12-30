@@ -3940,6 +3940,130 @@ body::before, body::after, .lg-aurora, .aurora-bg {
   box-sizing: border-box !important;
 }
 /* === END UNIFORM AUTH BUTTONS & GLITCH-FREE SEARCH === */
+
+/* === MATCHED NATIVE APPLE 3-COLUMN SKELETON === */
+#ma-boot-loader {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  background: var(--sys-bg) !important;
+  background-image: none !important;
+  padding: 64px 16px 16px 16px !important;
+  display: flex !important;
+  gap: 16px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  transition: opacity 0.22s ease !important;
+}
+
+#ma-boot-loader::before {
+  content: "" !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 52px !important;
+  background: var(--sys-chrome) !important;
+  backdrop-filter: saturate(180%) blur(28px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
+  border-bottom: 0.5px solid var(--sys-sep) !important;
+  z-index: 10000 !important;
+}
+
+#ma-boot-loader .ma-sk-topbar,
+#ma-boot-loader .sk-topbar {
+  display: none !important;
+}
+
+#ma-boot-loader .ma-sk-grid,
+#ma-boot-loader .sk-grid,
+#ma-boot-loader > div {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+@media (min-width: 1025px) {
+  #ma-boot-loader .ma-sk-side,
+  #ma-boot-loader .ma-sk-info,
+  #ma-boot-loader .sk-sidebar,
+  #ma-boot-loader .sk-infobox {
+    position: fixed !important;
+    top: 64px !important;
+    bottom: 16px !important;
+    width: 272px !important;
+    border-radius: 14px !important;
+    background: var(--sys-surface) !important;
+    box-shadow: var(--sys-shadow-card) !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+  }
+  #ma-boot-loader .ma-sk-side,
+  #ma-boot-loader .sk-sidebar {
+    left: 16px !important;
+    right: auto !important;
+  }
+  #ma-boot-loader .ma-sk-info,
+  #ma-boot-loader .sk-infobox {
+    right: 16px !important;
+    left: auto !important;
+  }
+  #ma-boot-loader .ma-sk-main,
+  #ma-boot-loader .sk-content {
+    position: fixed !important;
+    top: 64px !important;
+    bottom: 16px !important;
+    left: 304px !important;
+    right: 304px !important;
+    border-radius: 14px !important;
+    background: var(--sys-surface) !important;
+    box-shadow: var(--sys-shadow-card) !important;
+    padding: 28px 34px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Shimmer мөрүүд: Apple саарал зөөлөн долгион */
+#ma-boot-loader .ma-sk-line,
+#ma-boot-loader .sk-line,
+#ma-boot-loader .ma-sk-block,
+#ma-boot-loader .sk-block {
+  background: linear-gradient(90deg, var(--sys-fill) 25%, var(--sys-surface-2) 50%, var(--sys-fill) 75%) !important;
+  background-size: 200% 100% !important;
+  animation: maSysShimmer 1.3s ease-in-out infinite !important;
+  border-radius: 7px !important;
+}
+
+@keyframes maSysShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (max-width: 768px) {
+  #ma-boot-loader {
+    padding: 56px 8px 76px 8px !important;
+  }
+  #ma-boot-loader::before {
+    height: 50px !important;
+  }
+  #ma-boot-loader .ma-sk-side,
+  #ma-boot-loader .ma-sk-info,
+  #ma-boot-loader .sk-sidebar,
+  #ma-boot-loader .sk-infobox {
+    display: none !important;
+  }
+  #ma-boot-loader .ma-sk-main,
+  #ma-boot-loader .sk-content {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 12px !important;
+    background: var(--sys-surface) !important;
+    box-shadow: var(--sys-shadow-card) !important;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+}
+/* === END MATCHED SKELETON === */
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
