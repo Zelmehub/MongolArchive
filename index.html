@@ -3767,6 +3767,42 @@ body::before, body::after, .lg-aurora, .aurora-bg {
   }
 }
 /* === END FOOTER INSIDE ARTICLE === */
+
+/* === FOOTER INSIDE ARTICLE & ALIGNED BOTTOM LINE === */
+.ma-inner-footer {
+  margin-top: 32px !important;
+  padding: 16px 0 4px 0 !important;
+  border-top: 0.5px solid var(--sys-sep) !important;
+  text-align: center !important;
+  font-size: 12px !important;
+  color: var(--sys-tertiary) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  width: 100% !important;
+}
+
+@media (min-width: 1025px) {
+  #view-encyclopedia {
+    padding: 64px 0 16px 0 !important;
+  }
+  .wiki-content,
+  .article-card {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: calc(100vh - 80px) !important;
+    padding-bottom: 20px !important;
+  }
+  .ma-inner-footer {
+    margin-top: auto !important;
+    padding-top: 20px !important;
+  }
+  .wiki-sidebar,
+  .wiki-infobox {
+    top: 64px !important;
+    bottom: 16px !important;
+  }
+}
+/* === END FOOTER INSIDE ARTICLE === */
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
@@ -6907,6 +6943,38 @@ function googleTranslateElementInit() {
   } else {
     setTimeout(boostLcp, 150);
   }
+})();
+</script>
+
+<script>
+(function(){
+  function moveFooterInside(){
+    var article = document.querySelector('.wiki-content');
+    if (!article) return;
+    var footer = document.querySelector('footer');
+    if (!footer) {
+      var nodes = document.querySelectorAll('div, p');
+      for (var i = nodes.length - 1; i >= 0; i--) {
+        if ((nodes[i].textContent || '').indexOf('2026 MongolArchive') !== -1 && nodes[i].children.length <= 2) {
+          footer = nodes[i];
+          break;
+        }
+      }
+    }
+    if (footer && !article.contains(footer)) {
+      footer.classList.add('ma-inner-footer');
+      footer.style.margin = '';
+      footer.style.border = '';
+      article.appendChild(footer);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', moveFooterInside);
+  } else {
+    moveFooterInside();
+  }
+  setTimeout(moveFooterInside, 400);
+  setTimeout(moveFooterInside, 1200);
 })();
 </script>
 
