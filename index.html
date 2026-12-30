@@ -3685,6 +3685,52 @@ body::before, body::after, .lg-aurora, .aurora-bg {
   }
 }
 /* === END ALIGN 3 COLUMNS === */
+
+/* === EXACT 1-LINE TOP ALIGNMENT (FIX DOUBLE PADDING) === */
+@media (min-width: 1025px) {
+  html,
+  body,
+  main,
+  .main,
+  #app,
+  .app,
+  .app-shell,
+  .content-wrap {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  #view-encyclopedia {
+    padding: 64px 0 32px 0 !important;
+    margin: 0 !important;
+  }
+
+  .wiki-layout {
+    padding: 0 !important;
+    margin: 0 !important;
+    position: relative !important;
+  }
+
+  .wiki-content,
+  .article-card {
+    margin: 0 304px !important;
+    position: relative !important;
+    top: 0 !important;
+  }
+
+  .wiki-sidebar,
+  .wiki-infobox {
+    top: 64px !important;
+    margin-top: 0 !important;
+  }
+}
+@media (min-width: 1025px) and (max-width: 1240px) {
+  .wiki-content,
+  .article-card {
+    margin: 0 264px !important;
+  }
+}
+/* === END EXACT 1-LINE TOP ALIGNMENT === */
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
