@@ -4071,6 +4071,86 @@ body::before, body::after, .lg-aurora, .aurora-bg {
   display: none !important;
 }
 /* === END FIX TAB SWITCHING === */
+
+/* === LOCK FIXED SIDEBARS TO VIEWPORT + SOFT TABLE BORDERS === */
+@media (min-width: 1025px) {
+  html,
+  body,
+  main,
+  #app,
+  #view-encyclopedia,
+  .wiki-layout {
+    contain: none !important;
+    transform: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    perspective: none !important;
+    will-change: auto !important;
+    overflow-x: visible !important;
+  }
+
+  .wiki-sidebar,
+  .wiki-infobox {
+    position: fixed !important;
+    top: 64px !important;
+    bottom: 16px !important;
+    max-height: calc(100vh - 80px) !important;
+    height: auto !important;
+    overflow-y: auto !important;
+    z-index: 40 !important;
+    display: block !important;
+  }
+  .wiki-sidebar {
+    left: 16px !important;
+    right: auto !important;
+    width: 272px !important;
+  }
+  .wiki-infobox {
+    right: 16px !important;
+    left: auto !important;
+    width: 272px !important;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1240px) {
+  .wiki-sidebar,
+  .wiki-infobox {
+    width: 232px !important;
+  }
+}
+
+/* Нийтлэл доторх хүснэгтийг Apple цэвэрхэн hairline болгох */
+.article-body table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 0.5px solid var(--sys-sep) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  margin: 16px 0 !important;
+}
+.article-body th,
+.article-body td {
+  border: none !important;
+  border-bottom: 0.5px solid var(--sys-sep) !important;
+  padding: 10px 14px !important;
+  text-align: left !important;
+}
+.article-body th {
+  background: var(--sys-surface-2) !important;
+  color: var(--sys-label) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+}
+.article-body th + th,
+.article-body td + td {
+  border-left: 0.5px solid var(--sys-sep) !important;
+}
+.article-body tr:last-child td {
+  border-bottom: none !important;
+}
+/* === END LOCK FIXED SIDEBARS === */
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
