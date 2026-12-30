@@ -3269,6 +3269,503 @@ GITHUB PAGES DEPLOYMENT:
       .btn-top, .btn-top.show { display: none !important; }
       .footer { display: none !important; }
     }
+
+    /* === AUTHENTIC WIKIPEDIA (VECTOR 2022 + MINERVA MOBILE) THEME === */
+    @media screen {
+      :root {
+        --wp-bg: #ffffff;
+        --wp-bg-alt: #f8f9fa;
+        --wp-surface: #ffffff;
+        --wp-border: #a2a9b1;
+        --wp-border-light: #c8ccd1;
+        --wp-border-subtle: #eaecf0;
+        --wp-text: #202122;
+        --wp-text-muted: #54595d;
+        --wp-link: #3366cc;
+        --wp-link-hover: #2a4b8d;
+        --wp-link-visited: #795cb2;
+        --wp-red: #cc3333;
+        --wp-active-bg: #eaf3ff;
+        --wp-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato, Helvetica, Arial, sans-serif;
+        --wp-serif: "Linux Libertine", "Georgia", "Noto Serif", "Times", serif;
+      }
+
+      :root[data-theme="dark"] {
+        --wp-bg: #101418;
+        --wp-bg-alt: #161b22;
+        --wp-surface: #101418;
+        --wp-border: #54595d;
+        --wp-border-light: #3a4046;
+        --wp-border-subtle: #272d34;
+        --wp-text: #eaecf0;
+        --wp-text-muted: #a2a9b1;
+        --wp-link: #6b9eff;
+        --wp-link-hover: #9bc0ff;
+        --wp-link-visited: #a989e8;
+        --wp-red: #ff6b6b;
+        --wp-active-bg: #1d2838;
+      }
+
+      /* Plain clean Wikipedia canvas — zero aurora, zero glass, zero shadows */
+      html, body {
+        background: var(--wp-bg) !important;
+        background-image: none !important;
+        color: var(--wp-text) !important;
+        font-family: var(--wp-sans) !important;
+        animation: none !important;
+        padding-top: 56px !important;
+      }
+      body::before,
+      .topbar::after,
+      .wiki-sidebar::before,
+      .modal::before,
+      .search-results::before,
+      .lang-toggle-wrap::before {
+        display: none !important;
+        content: none !important;
+      }
+
+      /* Flat, crisp Vector 2022 header bar */
+      .topbar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        height: 54px !important;
+        border-radius: 0 !important;
+        background: var(--wp-surface) !important;
+        border: none !important;
+        border-bottom: 1px solid var(--wp-border-subtle) !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        padding: 0 20px !important;
+        gap: 12px !important;
+      }
+      body.lg-scrolled .topbar {
+        background: var(--wp-surface) !important;
+        box-shadow: 0 1px 0 var(--wp-border-light) !important;
+      }
+
+      .brand {
+        font-family: var(--wp-serif) !important;
+        font-weight: 700 !important;
+        font-size: 19px !important;
+        color: var(--wp-text) !important;
+        letter-spacing: 0 !important;
+        transform: none !important;
+      }
+      .brand-mark {
+        background: var(--wp-bg-alt) !important;
+        color: var(--wp-text) !important;
+        border: 1px solid var(--wp-border-light) !important;
+        border-radius: 2px !important;
+        box-shadow: none !important;
+        font-family: var(--wp-serif) !important;
+      }
+
+      /* Plain rectangular Wikipedia search box */
+      .search-input {
+        background: var(--wp-surface) !important;
+        border: 1px solid var(--wp-border) !important;
+        border-radius: 2px !important;
+        color: var(--wp-text) !important;
+        box-shadow: none !important;
+        font-size: 14px !important;
+      }
+      .search-input:focus {
+        border-color: var(--wp-link) !important;
+        box-shadow: inset 0 0 0 1px var(--wp-link) !important;
+        outline: none !important;
+      }
+      .search-results {
+        background: var(--wp-surface) !important;
+        border: 1px solid var(--wp-border) !important;
+        border-radius: 2px !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      /* Clean Wikipedia underlined navigation tabs (no capsule pill) */
+      .nav-tabs {
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        gap: 2px !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .nav-tab {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 2px solid transparent !important;
+        border-radius: 0 !important;
+        color: var(--wp-text-muted) !important;
+        font-weight: 500 !important;
+        font-size: 13.5px !important;
+        padding: 8px 10px !important;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+      .nav-tab:hover {
+        color: var(--wp-text) !important;
+        background: var(--wp-bg-alt) !important;
+        transform: none !important;
+      }
+      .nav-tab.active {
+        background: transparent !important;
+        color: var(--wp-link) !important;
+        border-bottom: 2px solid var(--wp-link) !important;
+        font-weight: 600 !important;
+        box-shadow: none !important;
+      }
+
+      /* Clean buttons (Wikipedia OOUI/Codex style) */
+      .btn,
+      .theme-toggle,
+      .hamburger,
+      .user-chip,
+      .topbar .lang-toggle-wrap {
+        background: var(--wp-bg-alt) !important;
+        border: 1px solid var(--wp-border-light) !important;
+        border-radius: 2px !important;
+        color: var(--wp-text) !important;
+        box-shadow: none !important;
+        font-weight: 600 !important;
+        transform: none !important;
+      }
+      .btn:hover,
+      .theme-toggle:hover,
+      .user-chip:hover {
+        background: var(--wp-surface) !important;
+        border-color: var(--wp-border) !important;
+        transform: none !important;
+      }
+      .btn-primary {
+        background: #3366cc !important;
+        border-color: #3366cc !important;
+        color: #ffffff !important;
+      }
+      .btn-primary:hover {
+        background: #2a4b8d !important;
+        border-color: #2a4b8d !important;
+      }
+      .btn-danger {
+        background: #d73333 !important;
+        border-color: #d73333 !important;
+        color: #ffffff !important;
+      }
+
+      /* 3-column Wikipedia Vector 2022 layout */
+      .wiki-layout {
+        background: var(--wp-bg) !important;
+        max-width: 1460px !important;
+        gap: 24px !important;
+      }
+      .wiki-sidebar {
+        background: transparent !important;
+        border: none !important;
+        border-right: 1px solid var(--wp-border-subtle) !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        padding: 12px 14px 12px 8px !important;
+      }
+      .sidebar-title {
+        font-size: 12.5px !important;
+        font-weight: 700 !important;
+        color: var(--wp-text) !important;
+        border-bottom: 1px solid var(--wp-border-subtle) !important;
+        padding-bottom: 5px !important;
+        margin: 10px 0 6px !important;
+        text-transform: none !important;
+      }
+      .sidebar-link {
+        color: var(--wp-link) !important;
+        font-size: 13px !important;
+        border-radius: 2px !important;
+        padding: 4px 6px !important;
+        transform: none !important;
+        box-shadow: none !important;
+      }
+      .sidebar-link:hover {
+        background: var(--wp-bg-alt) !important;
+        text-decoration: underline !important;
+        transform: none !important;
+      }
+      .sidebar-link.active {
+        background: transparent !important;
+        color: var(--wp-text) !important;
+        font-weight: 700 !important;
+        box-shadow: none !important;
+      }
+
+      /* Classic Wikipedia article typography */
+      .wiki-content {
+        background: var(--wp-bg) !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 14px 12px 40px !important;
+      }
+      .article-header {
+        border-bottom: 1px solid var(--wp-border) !important;
+        padding-bottom: 6px !important;
+        margin-bottom: 16px !important;
+      }
+      .article-title {
+        font-family: var(--wp-serif) !important;
+        font-weight: 400 !important;
+        font-size: 30px !important;
+        line-height: 1.3 !important;
+        letter-spacing: 0 !important;
+        color: var(--wp-text) !important;
+      }
+      .article-body {
+        font-family: var(--wp-sans) !important;
+        font-size: 15px !important;
+        line-height: 1.65 !important;
+        color: var(--wp-text) !important;
+      }
+      .article-body h2 {
+        font-family: var(--wp-serif) !important;
+        font-weight: 400 !important;
+        font-size: 22px !important;
+        border-bottom: 1px solid var(--wp-border-light) !important;
+        padding-bottom: 3px !important;
+        margin: 24px 0 10px !important;
+        color: var(--wp-text) !important;
+      }
+      .article-body h3 {
+        font-family: var(--wp-sans) !important;
+        font-weight: 700 !important;
+        font-size: 16px !important;
+        margin: 18px 0 6px !important;
+        color: var(--wp-text) !important;
+      }
+      .article-body a,
+      .infobox-table a,
+      .references-box a {
+        color: var(--wp-link) !important;
+      }
+      .article-body a:hover,
+      .infobox-table a:hover,
+      .references-box a:hover {
+        color: var(--wp-link-hover) !important;
+        text-decoration: underline !important;
+      }
+      .article-body table {
+        border-collapse: collapse !important;
+        background: var(--wp-bg-alt) !important;
+        border: 1px solid var(--wp-border-light) !important;
+        margin: 14px 0 !important;
+        font-size: 14px !important;
+      }
+      .article-body table th {
+        background: var(--wp-border-subtle) !important;
+        border: 1px solid var(--wp-border-light) !important;
+        padding: 6px 10px !important;
+        font-weight: 700 !important;
+      }
+      .article-body table td {
+        background: var(--wp-surface) !important;
+        border: 1px solid var(--wp-border-light) !important;
+        padding: 6px 10px !important;
+      }
+      .article-body figure,
+      .article-gallery figure {
+        background: var(--wp-bg-alt) !important;
+        border: 1px solid var(--wp-border-light) !important;
+        border-radius: 2px !important;
+        box-shadow: none !important;
+      }
+      .article-body blockquote {
+        background: var(--wp-bg-alt) !important;
+        border-left: 3px solid var(--wp-border) !important;
+        border-radius: 0 !important;
+        color: var(--wp-text) !important;
+      }
+
+      /* Classic Wikipedia Infobox */
+      .wiki-infobox {
+        background: var(--wp-bg-alt) !important;
+        border: 1px solid var(--wp-border) !important;
+        border-radius: 2px !important;
+        box-shadow: none !important;
+        font-size: 13px !important;
+      }
+      .infobox-header {
+        background: var(--wp-border-subtle) !important;
+        color: var(--wp-text) !important;
+        font-family: var(--wp-sans) !important;
+        font-weight: 700 !important;
+        font-size: 14.5px !important;
+        border-bottom: 1px solid var(--wp-border-light) !important;
+        padding: 8px 10px !important;
+      }
+      .infobox-vertical-wrap {
+        background: var(--wp-surface) !important;
+        border-bottom: 1px solid var(--wp-border-light) !important;
+      }
+      .vertical-mongol {
+        color: var(--wp-text) !important;
+      }
+      .infobox-table th {
+        background: var(--wp-bg-alt) !important;
+        color: var(--wp-text) !important;
+        font-weight: 700 !important;
+        border-bottom: 1px solid var(--wp-border-subtle) !important;
+      }
+      .infobox-table td {
+        background: var(--wp-bg-alt) !important;
+        color: var(--wp-text) !important;
+        border-bottom: 1px solid var(--wp-border-subtle) !important;
+      }
+
+      /* Plain clean article list cards */
+      .ma-list-title,
+      h2[style*="font-serif"] {
+        font-family: var(--wp-serif) !important;
+        font-weight: 400 !important;
+        border-bottom: 1px solid var(--wp-border-light) !important;
+        padding-bottom: 4px !important;
+      }
+      .ma-card {
+        background: var(--wp-bg-alt) !important;
+        border: 1px solid var(--wp-border-light) !important;
+        border-radius: 2px !important;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+      .ma-card:hover {
+        background: var(--wp-surface) !important;
+        border-color: var(--wp-link) !important;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+      .ma-card-title {
+        color: var(--wp-link) !important;
+        font-weight: 700 !important;
+      }
+
+      /* Plain understated badges */
+      .era-badge,
+      .year-badge,
+      .timeline-year,
+      .pill {
+        background: var(--wp-bg-alt) !important;
+        color: var(--wp-text-muted) !important;
+        border: 1px solid var(--wp-border-light) !important;
+        border-radius: 2px !important;
+        font-weight: 600 !important;
+      }
+
+      /* Timeline & Modals */
+      .timeline-card {
+        background: var(--wp-surface) !important;
+        border: 1px solid var(--wp-border-light) !important;
+        border-radius: 2px !important;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+      .timeline-card:hover {
+        border-color: var(--wp-link) !important;
+        transform: none !important;
+        box-shadow: none !important;
+      }
+      .modal {
+        background: var(--wp-surface) !important;
+        border: 1px solid var(--wp-border) !important;
+        border-radius: 2px !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+      }
+      .modal-backdrop {
+        background: rgba(0, 0, 0, 0.45) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .chat-layout {
+        background: var(--wp-surface) !important;
+        border: 1px solid var(--wp-border-light) !important;
+        border-radius: 2px !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+      .chat-sidebar,
+      .chat-members {
+        background: var(--wp-bg-alt) !important;
+        border-color: var(--wp-border-light) !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .footer {
+        background: var(--wp-bg-alt) !important;
+        border-top: 1px solid var(--wp-border-light) !important;
+        color: var(--wp-text-muted) !important;
+      }
+
+      /* Mobile Wikipedia (Minerva) clean layout */
+      @media (max-width: 768px) {
+        body {
+          padding-top: 54px !important;
+          padding-bottom: 58px !important;
+        }
+        .topbar {
+          top: 0 !important;
+          left: 0 !important;
+          right: 0 !important;
+          max-width: 100vw !important;
+          border-radius: 0 !important;
+          height: 50px !important;
+          padding: 0 8px !important;
+        }
+        .nav-tabs {
+          left: 0 !important;
+          right: 0 !important;
+          bottom: 0 !important;
+          height: 50px !important;
+          border-radius: 0 !important;
+          background: var(--wp-surface) !important;
+          border-top: 1px solid var(--wp-border-light) !important;
+          padding: 0 !important;
+        }
+        .nav-tab {
+          height: 48px !important;
+          border-bottom: none !important;
+          border-top: 2px solid transparent !important;
+          font-size: 11px !important;
+        }
+        .nav-tab.active {
+          border-bottom: none !important;
+          border-top: 2px solid var(--wp-link) !important;
+        }
+        .wiki-sidebar,
+        .chat-sidebar {
+          top: 50px !important;
+          bottom: 50px !important;
+          border-radius: 0 !important;
+          background: var(--wp-surface) !important;
+          border-right: 1px solid var(--wp-border) !important;
+        }
+        .wiki-content {
+          padding: 14px 12px 24px !important;
+        }
+        .wiki-infobox {
+          border-radius: 2px !important;
+        }
+        .modal, .modal.modal-xl {
+          border-radius: 4px 4px 0 0 !important;
+        }
+      }
+    }
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
