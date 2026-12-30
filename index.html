@@ -4151,6 +4151,60 @@ body::before, body::after, .lg-aurora, .aurora-bg {
   border-bottom: none !important;
 }
 /* === END LOCK FIXED SIDEBARS === */
+
+/* === FIX DOUBLE-SQUISHED CENTER ARTICLE === */
+@media (min-width: 1025px) {
+  .wiki-layout {
+    display: block !important;
+    grid-template-columns: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+  }
+
+  .wiki-content,
+  .article-card {
+    display: flex !important;
+    flex-direction: column !important;
+    width: calc(100% - 608px) !important;
+    max-width: none !important;
+    margin: 0 304px !important;
+    box-sizing: border-box !important;
+  }
+
+  .wiki-sidebar {
+    position: fixed !important;
+    left: 16px !important;
+    right: auto !important;
+    top: 64px !important;
+    bottom: 16px !important;
+    width: 272px !important;
+  }
+
+  .wiki-infobox {
+    position: fixed !important;
+    right: 16px !important;
+    left: auto !important;
+    top: 64px !important;
+    bottom: 16px !important;
+    width: 272px !important;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1240px) {
+  .wiki-content,
+  .article-card {
+    width: calc(100% - 528px) !important;
+    margin: 0 264px !important;
+  }
+  .wiki-sidebar,
+  .wiki-infobox {
+    width: 232px !important;
+  }
+}
+/* === END FIX DOUBLE-SQUISHED CENTER ARTICLE === */
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
