@@ -777,424 +777,6 @@ GITHUB PAGES DEPLOYMENT:
 
   
 
-
-/* === NATIVE APPLE SYSTEM THEME (macOS + iOS) === */
-:root {
-  --sys-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Noto Sans Mongolian", system-ui, sans-serif;
-  --sys-bg: #f2f2f7;
-  --sys-surface: #ffffff;
-  --sys-surface-2: #f9f9fb;
-  --sys-chrome: rgba(248, 248, 250, 0.78);
-  --sys-sidebar: rgba(242, 242, 247, 0.82);
-  --sys-label: #1c1c1e;
-  --sys-secondary: #636366;
-  --sys-tertiary: #8e8e93;
-  --sys-sep: rgba(60, 60, 67, 0.14);
-  --sys-fill: rgba(118, 118, 128, 0.12);
-  --sys-fill-strong: rgba(118, 118, 128, 0.20);
-  --sys-accent: #007aff;
-  --sys-accent-bg: rgba(0, 122, 255, 0.12);
-  --sys-red: #ff3b30;
-  --sys-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(60, 60, 67, 0.12);
-  --sys-shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.10), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
-}
-
-[data-theme="dark"], body.dark, html.dark {
-  --sys-bg: #000000;
-  --sys-surface: #1c1c1e;
-  --sys-surface-2: #2c2c2e;
-  --sys-chrome: rgba(28, 28, 30, 0.78);
-  --sys-sidebar: rgba(22, 22, 24, 0.82);
-  --sys-label: #f2f2f7;
-  --sys-secondary: #aeaeb2;
-  --sys-tertiary: #8e8e93;
-  --sys-sep: rgba(84, 84, 88, 0.38);
-  --sys-fill: rgba(118, 118, 128, 0.24);
-  --sys-fill-strong: rgba(118, 118, 128, 0.34);
-  --sys-accent: #0a84ff;
-  --sys-accent-bg: rgba(10, 132, 255, 0.18);
-  --sys-red: #ff453a;
-  --sys-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
-  --sys-shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.06);
-}
-
-html, body {
-  font-family: var(--sys-font) !important;
-  background: var(--sys-bg) !important;
-  background-image: none !important;
-  color: var(--sys-label) !important;
-  height: auto !important;
-  min-height: 100vh !important;
-  -webkit-font-smoothing: antialiased !important;
-  -moz-osx-font-smoothing: grayscale !important;
-  animation: none !important;
-}
-
-body::before, body::after, .lg-aurora, .aurora-bg {
-  display: none !important;
-  animation: none !important;
-}
-
-/* --- Chrome давхарга: Нэгдмэл тунгалаг macOS Toolbar --- */
-.topbar {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: 52px !important;
-  margin: 0 !important;
-  border-radius: 0 !important;
-  padding: 0 14px !important;
-  background: var(--sys-chrome) !important;
-  backdrop-filter: saturate(180%) blur(28px) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
-  border: none !important;
-  border-bottom: 0.5px solid var(--sys-sep) !important;
-  box-shadow: inset 0 -0.5px 0 var(--sys-sep) !important;
-  z-index: 1000 !important;
-}
-
-.topbar::before, .topbar::after {
-  display: none !important;
-}
-
-.brand, .brand-name {
-  font-family: var(--sys-font) !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.02em !important;
-  color: var(--sys-label) !important;
-}
-
-.brand-mark {
-  border-radius: 8px !important;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.12) !important;
-}
-
-/* Хайлтын талбар: Apple Spotlight / Safari style */
-.search-input, #global-search {
-  font-family: var(--sys-font) !important;
-  background: var(--sys-fill) !important;
-  color: var(--sys-label) !important;
-  border: none !important;
-  border-radius: 10px !important;
-  box-shadow: none !important;
-  padding: 6px 12px !important;
-  font-size: 13px !important;
-  transition: background 0.15s ease, box-shadow 0.15s ease !important;
-}
-.search-input:focus, #global-search:focus {
-  outline: none !important;
-  background: var(--sys-surface) !important;
-  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.28), 0 0 0 0.5px var(--sys-accent) !important;
-}
-
-/* Nav Tabs: iOS / macOS Segmented Control */
-.nav-tabs {
-  background: var(--sys-fill) !important;
-  padding: 3px !important;
-  border-radius: 9px !important;
-  border: none !important;
-  box-shadow: none !important;
-  gap: 2px !important;
-}
-
-.nav-tab {
-  font-family: var(--sys-font) !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
-  color: var(--sys-secondary) !important;
-  background: transparent !important;
-  border: none !important;
-  border-radius: 7px !important;
-  padding: 5px 12px !important;
-  box-shadow: none !important;
-  transition: background 0.18s cubic-bezier(0.32, 0.72, 0, 1), color 0.15s ease, transform 0.1s ease !important;
-}
-.nav-tab:hover {
-  color: var(--sys-label) !important;
-}
-.nav-tab.active {
-  background: var(--sys-surface) !important;
-  color: var(--sys-label) !important;
-  font-weight: 600 !important;
-  box-shadow: var(--sys-shadow-thumb) !important;
-}
-.nav-tab:active {
-  transform: scale(0.96) !important;
-}
-
-/* Жижиг товчнууд, theme toggle, auth */
-.hamburger, .theme-toggle, .topbar button, .lang-toggle-wrap select {
-  font-family: var(--sys-font) !important;
-  border-radius: 8px !important;
-  border: none !important;
-  box-shadow: none !important;
-  transition: background 0.15s ease, transform 0.1s ease !important;
-}
-.hamburger:hover, .theme-toggle:hover {
-  background: var(--sys-fill) !important;
-}
-.hamburger:active, .theme-toggle:active, button:active {
-  transform: scale(0.96) !important;
-}
-
-.status-pills .pill, #pill-engine, #pill-storage {
-  background: var(--sys-fill) !important;
-  color: var(--sys-secondary) !important;
-  border: none !important;
-  border-radius: 999px !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
-  box-shadow: none !important;
-}
-
-/* --- Үндсэн Layout --- */
-#view-encyclopedia, .wiki-layout {
-  padding-top: 64px !important;
-  background: transparent !important;
-}
-
-/* --- Sidebar: macOS Finder / Settings style --- */
-.wiki-sidebar {
-  background: var(--sys-sidebar) !important;
-  backdrop-filter: saturate(180%) blur(28px) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
-  border: none !important;
-  border-right: 0.5px solid var(--sys-sep) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  top: 52px !important;
-}
-
-.sidebar-title {
-  font-family: var(--sys-font) !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  text-transform: none !important;
-  letter-spacing: 0 !important;
-  color: var(--sys-tertiary) !important;
-  padding: 12px 10px 4px !important;
-  border: none !important;
-}
-
-.sidebar-link {
-  font-family: var(--sys-font) !important;
-  font-size: 13px !important;
-  font-weight: 400 !important;
-  color: var(--sys-label) !important;
-  border-radius: 7px !important;
-  padding: 6px 10px !important;
-  margin: 1px 0 !important;
-  border: none !important;
-  background: transparent !important;
-  transition: background 0.12s ease, transform 0.1s ease !important;
-}
-.sidebar-link:hover {
-  background: var(--sys-fill) !important;
-}
-.sidebar-link.active {
-  background: var(--sys-accent-bg) !important;
-  color: var(--sys-accent) !important;
-  font-weight: 600 !important;
-}
-.sidebar-link:active {
-  transform: scale(0.98) !important;
-}
-
-/* --- Content давхарга: 100% Цул, шилгүй карт --- */
-.wiki-content, .article-card {
-  background: var(--sys-surface) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: none !important;
-  border-radius: 14px !important;
-  box-shadow: var(--sys-shadow-card) !important;
-  color: var(--sys-label) !important;
-  padding: 28px 32px !important;
-}
-
-.article-header {
-  border-bottom: 0.5px solid var(--sys-sep) !important;
-  padding-bottom: 14px !important;
-  margin-bottom: 20px !important;
-}
-
-.article-title {
-  font-family: var(--sys-font) !important;
-  font-size: 30px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.025em !important;
-  line-height: 1.18 !important;
-  color: var(--sys-label) !important;
-  border: none !important;
-}
-
-.article-body {
-  font-family: var(--sys-font) !important;
-  font-size: 16px !important;
-  line-height: 1.62 !important;
-  color: var(--sys-label) !important;
-}
-
-.article-body h2, .article-body h3 {
-  font-family: var(--sys-font) !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.015em !important;
-  color: var(--sys-label) !important;
-  border-bottom: 0.5px solid var(--sys-sep) !important;
-  padding-bottom: 6px !important;
-}
-
-.article-body a, a.wiki-link {
-  color: var(--sys-accent) !important;
-  text-decoration: none !important;
-}
-.article-body a:hover, a.wiki-link:hover {
-  text-decoration: underline !important;
-}
-
-/* Infobox: macOS Inspector Grouped Card */
-.wiki-infobox {
-  background: var(--sys-surface) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: none !important;
-  border-radius: 14px !important;
-  box-shadow: var(--sys-shadow-card) !important;
-  overflow: hidden !important;
-  top: 64px !important;
-}
-
-.infobox-header {
-  background: var(--sys-surface-2) !important;
-  color: var(--sys-label) !important;
-  font-family: var(--sys-font) !important;
-  font-size: 14px !important;
-  font-weight: 600 !important;
-  border-bottom: 0.5px solid var(--sys-sep) !important;
-  padding: 10px 14px !important;
-}
-
-.infobox-table {
-  border-collapse: collapse !important;
-  width: 100% !important;
-}
-.infobox-table tr {
-  border-bottom: 0.5px solid var(--sys-sep) !important;
-}
-.infobox-table tr:last-child {
-  border-bottom: none !important;
-}
-.infobox-table th {
-  font-family: var(--sys-font) !important;
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  color: var(--sys-secondary) !important;
-  background: transparent !important;
-  padding: 8px 12px !important;
-}
-.infobox-table td {
-  font-family: var(--sys-font) !important;
-  font-size: 13px !important;
-  color: var(--sys-label) !important;
-  background: transparent !important;
-  padding: 8px 12px !important;
-}
-
-/* Нийтлэлийн картууд ба References */
-.ma-card, .references-box {
-  background: var(--sys-surface) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: none !important;
-  border-radius: 12px !important;
-  box-shadow: var(--sys-shadow-card) !important;
-  transition: transform 0.14s ease, box-shadow 0.14s ease !important;
-}
-.ma-card:hover {
-  transform: translateY(-1px) !important;
-}
-.ma-card:active {
-  transform: scale(0.985) !important;
-}
-.ma-card-title {
-  font-family: var(--sys-font) !important;
-  font-weight: 600 !important;
-  color: var(--sys-label) !important;
-}
-.ma-card-meta {
-  font-family: var(--sys-font) !important;
-  color: var(--sys-secondary) !important;
-}
-
-/* Modal / Admin: Цул macOS Sheet */
-.modal {
-  background: var(--sys-surface) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: none !important;
-  border-radius: 16px !important;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22), 0 0 0 0.5px var(--sys-sep) !important;
-  color: var(--sys-label) !important;
-}
-.modal-backdrop, .overlay {
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-}
-
-/* --- iOS Гар утасны харагдац (<= 768px) --- */
-@media (max-width: 768px) {
-  .topbar {
-    height: 50px !important;
-    padding: 0 10px !important;
-  }
-  #view-encyclopedia, .wiki-layout {
-    padding-top: 56px !important;
-    padding-bottom: 76px !important;
-  }
-  .wiki-content, .article-card {
-    border-radius: 12px !important;
-    padding: 18px 16px !important;
-    margin: 0 8px !important;
-  }
-  .article-title {
-    font-size: 24px !important;
-  }
-  .wiki-infobox {
-    margin: 12px 8px !important;
-    border-radius: 12px !important;
-  }
-  .nav-tabs {
-    min-height: 44px !important;
-  }
-  .nav-tab {
-    min-height: 36px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-}
-
-/* --- Дэмжихгүй хөтөч болон Accessibility fallback --- */
-@supports not (backdrop-filter: blur(1px)) {
-  .topbar, .wiki-sidebar {
-    background: var(--sys-surface) !important;
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .topbar, .wiki-sidebar {
-    background: var(--sys-surface) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
-/* === END NATIVE APPLE SYSTEM THEME === */
 </style>
 <style>
   :root {
@@ -3688,4 +3270,3439 @@ body::before, body::after, .lg-aurora, .aurora-bg {
       .footer { display: none !important; }
     }
 
-    
+/* === NATIVE APPLE SYSTEM THEME (macOS + iOS) === */
+:root {
+  --sys-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Noto Sans Mongolian", system-ui, sans-serif;
+  --sys-bg: #f2f2f7;
+  --sys-surface: #ffffff;
+  --sys-surface-2: #f9f9fb;
+  --sys-chrome: rgba(248, 248, 250, 0.80);
+  --sys-sidebar: rgba(242, 242, 247, 0.84);
+  --sys-label: #1c1c1e;
+  --sys-secondary: #636366;
+  --sys-tertiary: #8e8e93;
+  --sys-sep: rgba(60, 60, 67, 0.14);
+  --sys-fill: rgba(118, 118, 128, 0.12);
+  --sys-accent: #007aff;
+  --sys-accent-bg: rgba(0, 122, 255, 0.12);
+  --sys-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(60, 60, 67, 0.12);
+  --sys-shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.10), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"], body.dark, html.dark {
+  --sys-bg: #000000;
+  --sys-surface: #1c1c1e;
+  --sys-surface-2: #2c2c2e;
+  --sys-chrome: rgba(28, 28, 30, 0.80);
+  --sys-sidebar: rgba(22, 22, 24, 0.84);
+  --sys-label: #f2f2f7;
+  --sys-secondary: #aeaeb2;
+  --sys-tertiary: #8e8e93;
+  --sys-sep: rgba(84, 84, 88, 0.38);
+  --sys-fill: rgba(118, 118, 128, 0.24);
+  --sys-accent: #0a84ff;
+  --sys-accent-bg: rgba(10, 132, 255, 0.18);
+  --sys-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --sys-shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+}
+
+html, body {
+  font-family: var(--sys-font) !important;
+  background: var(--sys-bg) !important;
+  background-image: none !important;
+  color: var(--sys-label) !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  -webkit-font-smoothing: antialiased !important;
+  animation: none !important;
+}
+
+body::before, body::after, .lg-aurora, .aurora-bg {
+  display: none !important;
+  animation: none !important;
+}
+
+.topbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 52px !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 14px !important;
+  background: var(--sys-chrome) !important;
+  backdrop-filter: saturate(180%) blur(28px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
+  border: none !important;
+  border-bottom: 0.5px solid var(--sys-sep) !important;
+  box-shadow: inset 0 -0.5px 0 var(--sys-sep) !important;
+  z-index: 1000 !important;
+}
+.topbar::before, .topbar::after { display: none !important; }
+
+.brand, .brand-name {
+  font-family: var(--sys-font) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--sys-label) !important;
+}
+.brand-mark { border-radius: 8px !important; }
+
+.search-input, #global-search {
+  font-family: var(--sys-font) !important;
+  background: var(--sys-fill) !important;
+  color: var(--sys-label) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+}
+.search-input:focus, #global-search:focus {
+  outline: none !important;
+  background: var(--sys-surface) !important;
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.28), 0 0 0 0.5px var(--sys-accent) !important;
+}
+
+.nav-tabs {
+  background: var(--sys-fill) !important;
+  padding: 3px !important;
+  border-radius: 9px !important;
+  border: none !important;
+  box-shadow: none !important;
+  gap: 2px !important;
+}
+.nav-tab {
+  font-family: var(--sys-font) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--sys-secondary) !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 7px !important;
+  padding: 5px 12px !important;
+  box-shadow: none !important;
+  transition: background 0.18s cubic-bezier(0.32, 0.72, 0, 1), color 0.15s ease, transform 0.1s ease !important;
+}
+.nav-tab:hover { color: var(--sys-label) !important; }
+.nav-tab.active {
+  background: var(--sys-surface) !important;
+  color: var(--sys-label) !important;
+  font-weight: 600 !important;
+  box-shadow: var(--sys-shadow-thumb) !important;
+}
+.nav-tab:active, .hamburger:active, .theme-toggle:active, button:active {
+  transform: scale(0.96) !important;
+}
+
+.hamburger, .theme-toggle, .topbar button, .lang-toggle-wrap select {
+  font-family: var(--sys-font) !important;
+  border-radius: 8px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.hamburger:hover, .theme-toggle:hover { background: var(--sys-fill) !important; }
+
+.status-pills .pill, #pill-engine, #pill-storage {
+  background: var(--sys-fill) !important;
+  color: var(--sys-secondary) !important;
+  border: none !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+#view-encyclopedia, .wiki-layout {
+  padding-top: 64px !important;
+  background: transparent !important;
+}
+
+.wiki-sidebar {
+  background: var(--sys-sidebar) !important;
+  backdrop-filter: saturate(180%) blur(28px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
+  border: none !important;
+  border-right: 0.5px solid var(--sys-sep) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  top: 52px !important;
+}
+.sidebar-title {
+  font-family: var(--sys-font) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--sys-tertiary) !important;
+  padding: 12px 10px 4px !important;
+  border: none !important;
+}
+.sidebar-link {
+  font-family: var(--sys-font) !important;
+  font-size: 13px !important;
+  color: var(--sys-label) !important;
+  border-radius: 7px !important;
+  padding: 6px 10px !important;
+  margin: 1px 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+.sidebar-link:hover { background: var(--sys-fill) !important; }
+.sidebar-link.active {
+  background: var(--sys-accent-bg) !important;
+  color: var(--sys-accent) !important;
+  font-weight: 600 !important;
+}
+
+.wiki-content, .article-card {
+  background: var(--sys-surface) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: var(--sys-shadow-card) !important;
+  color: var(--sys-label) !important;
+  padding: 28px 32px !important;
+}
+.article-header {
+  border-bottom: 0.5px solid var(--sys-sep) !important;
+  padding-bottom: 14px !important;
+  margin-bottom: 20px !important;
+}
+.article-title {
+  font-family: var(--sys-font) !important;
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.18 !important;
+  color: var(--sys-label) !important;
+  border: none !important;
+}
+.article-body {
+  font-family: var(--sys-font) !important;
+  font-size: 16px !important;
+  line-height: 1.62 !important;
+  color: var(--sys-label) !important;
+}
+.article-body h2, .article-body h3 {
+  font-family: var(--sys-font) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--sys-label) !important;
+  border-bottom: 0.5px solid var(--sys-sep) !important;
+  padding-bottom: 6px !important;
+}
+.article-body a, a.wiki-link { color: var(--sys-accent) !important; text-decoration: none !important; }
+.article-body a:hover, a.wiki-link:hover { text-decoration: underline !important; }
+
+.wiki-infobox {
+  background: var(--sys-surface) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: var(--sys-shadow-card) !important;
+  overflow: hidden !important;
+  top: 64px !important;
+}
+.infobox-header {
+  background: var(--sys-surface-2) !important;
+  color: var(--sys-label) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  border-bottom: 0.5px solid var(--sys-sep) !important;
+  padding: 10px 14px !important;
+}
+.infobox-table { border-collapse: collapse !important; width: 100% !important; }
+.infobox-table tr { border-bottom: 0.5px solid var(--sys-sep) !important; }
+.infobox-table tr:last-child { border-bottom: none !important; }
+.infobox-table th { font-size: 12px !important; font-weight: 500 !important; color: var(--sys-secondary) !important; background: transparent !important; padding: 8px 12px !important; }
+.infobox-table td { font-size: 13px !important; color: var(--sys-label) !important; background: transparent !important; padding: 8px 12px !important; }
+
+.ma-card, .references-box {
+  background: var(--sys-surface) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: var(--sys-shadow-card) !important;
+}
+.ma-card-title { font-weight: 600 !important; color: var(--sys-label) !important; }
+.ma-card-meta { color: var(--sys-secondary) !important; }
+
+.modal {
+  background: var(--sys-surface) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22), 0 0 0 0.5px var(--sys-sep) !important;
+  color: var(--sys-label) !important;
+}
+
+@media (max-width: 768px) {
+  .topbar { height: 50px !important; padding: 0 10px !important; }
+  #view-encyclopedia, .wiki-layout { padding-top: 56px !important; padding-bottom: 76px !important; }
+  .wiki-content, .article-card { border-radius: 12px !important; padding: 18px 16px !important; margin: 0 8px !important; }
+  .article-title { font-size: 24px !important; }
+  .wiki-infobox { margin: 12px 8px !important; border-radius: 12px !important; }
+  .nav-tabs { min-height: 44px !important; }
+  .nav-tab { min-height: 36px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .topbar, .wiki-sidebar { background: var(--sys-surface) !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .topbar, .wiki-sidebar { background: var(--sys-surface) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+/* === END NATIVE APPLE SYSTEM THEME === */
+</style>
+<link rel="preconnect" href="https://translate.google.com" crossorigin>
+<link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://translate-pa.googleapis.com" crossorigin>
+<link rel="dns-prefetch" href="https://translate.google.com">
+<link rel="dns-prefetch" href="https://translate.googleapis.com">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
+<link rel="dns-prefetch" href="https://upload.wikimedia.org">
+<link rel="dns-prefetch" href="https://firestore.googleapis.com">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preload" href="engine.wasm" as="fetch" crossorigin>
+<link rel="preload" href="engine.js" as="script">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+<div id="ma-boot-loader" aria-hidden="true">
+  <div class="ma-boot-top">
+    <div class="ma-skel-bar" style="width:28px;height:28px;border-radius:8px;"></div>
+    <div class="ma-skel-bar" style="width:120px;height:16px;"></div>
+    <div class="ma-skel-bar" style="width:180px;height:32px;border-radius:999px;"></div>
+    <div class="ma-skel-bar" style="width:260px;height:32px;border-radius:999px;margin-left:auto;"></div>
+  </div>
+  <div class="ma-boot-grid">
+    <div class="ma-boot-card ma-boot-side">
+      <div class="ma-skel-bar" style="width:55%;height:14px;"></div>
+      <div class="ma-skel-bar ma-skel-w92"></div>
+      <div class="ma-skel-bar ma-skel-w84"></div>
+      <div class="ma-skel-bar ma-skel-w100"></div>
+      <div class="ma-skel-bar ma-skel-w68"></div>
+      <div class="ma-skel-bar ma-skel-w92"></div>
+      <div class="ma-skel-bar ma-skel-w84"></div>
+    </div>
+    <div class="ma-boot-card">
+      <div class="ma-skel-bar ma-skel-title"></div>
+      <div class="ma-skel-pills">
+        <div class="ma-skel-bar ma-skel-pill"></div>
+        <div class="ma-skel-bar ma-skel-pill" style="width:68px;"></div>
+      </div>
+      <div class="ma-skel-bar ma-skel-w100"></div>
+      <div class="ma-skel-bar ma-skel-w92"></div>
+      <div class="ma-skel-bar ma-skel-w84"></div>
+      <div class="ma-skel-bar ma-skel-sub"></div>
+      <div class="ma-skel-bar ma-skel-w100"></div>
+      <div class="ma-skel-bar ma-skel-w92"></div>
+      <div class="ma-skel-bar ma-skel-w100"></div>
+      <div class="ma-skel-bar ma-skel-w68"></div>
+    </div>
+    <div class="ma-boot-card ma-boot-info">
+      <div class="ma-skel-bar" style="width:72%;height:20px;margin:0 auto;"></div>
+      <div class="ma-skel-bar ma-skel-img"></div>
+      <div class="ma-skel-bar ma-skel-w100"></div>
+      <div class="ma-skel-bar ma-skel-w84"></div>
+      <div class="ma-skel-bar ma-skel-w92"></div>
+      <div class="ma-skel-bar ma-skel-w68"></div>
+    </div>
+  </div>
+</div>
+<script id="ma-boot-loader-js">
+(function() {
+  var done = false;
+  function reveal() {
+    if (done) return;
+    done = true;
+    var el = document.getElementById('ma-boot-loader');
+    if (!el) return;
+    el.classList.add('done');
+    setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 300);
+  }
+  function isReady() {
+    var era = document.getElementById('era-list');
+    var main = document.getElementById('article-main');
+    var hasEras = era && era.children && era.children.length > 0;
+    var hasArticle = main && main.innerHTML && main.innerHTML.trim().length > 60 && main.innerHTML.indexOf('хоосон байна') === -1;
+    return hasEras && hasArticle;
+  }
+  var tries = 0;
+  var iv = setInterval(function() {
+    tries++;
+    if (isReady() || tries >= 14) {
+      clearInterval(iv);
+      // Small frame settle so CSS + images paint cleanly together
+      requestAnimationFrame(function() { setTimeout(reveal, 30); });
+    }
+  }, 50);
+  // Hard fallback so the loader can never get stuck
+  setTimeout(reveal, 900);
+})();
+</script>
+
+
+<!-- TOP NAVIGATION BAR -->
+<header class="topbar">
+  <button class="hamburger" id="btn-hamburger" aria-label="Цэс">☰</button>
+  <div class="brand" id="brand-home">
+    <div class="brand-mark">М</div>
+    <span>MongolArchive</span>
+  </div>
+  <div class="status-pills">
+    <span class="pill" id="pill-engine">JS Engine</span>
+    <span class="pill" id="pill-storage">Local</span>
+  </div>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="global-search" class="search-input" placeholder="Түүхээс хайх..." autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+  </div>
+
+  <nav class="nav-tabs" id="nav-tabs">
+    <button class="nav-tab active" data-view="encyclopedia">Нэвтэрхий толь</button>
+    <button class="nav-tab" data-view="timeline">Он цагийн хэлхээс</button>
+    <button class="nav-tab" data-view="map">Түүхэн газрын зураг</button>
+    <button class="nav-tab" data-view="chat">Хэлэлцүүлэг</button>
+  </nav>
+
+  <div class="auth-area" id="auth-area"></div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="app-main">
+
+  <!-- 1. ENCYCLOPEDIA VIEW -->
+  <section class="view-section active" id="view-encyclopedia">
+    <div class="wiki-layout">
+      <aside class="wiki-sidebar" id="wiki-sidebar">
+        <div class="sidebar-title">Түүхэн үеүүд</div>
+        <ul class="sidebar-list" id="era-list"></ul>
+        <div class="sidebar-title">Агуулга</div>
+        <ul class="sidebar-list" id="toc-list"></ul>
+      </aside>
+      <article class="wiki-content" id="article-main"></article>
+      <aside class="wiki-infobox" id="article-infobox" style="display:none;"></aside>
+    </div>
+  </section>
+
+  <!-- 2. TIMELINE VIEW -->
+  <section class="view-section" id="view-timeline">
+    <div class="timeline-container">
+      <h2 style="font-family:var(--font-serif);margin:0 0 4px;">Он цагийн хэлхээс</h2>
+      <p style="margin:0;color:var(--text-muted);font-size:13.5px;">Монголын түүхэн үйл явдлуудын он дараалал (МЭӨ–МЭ).</p>
+      <div id="timeline-content"></div>
+    </div>
+  </section>
+
+  <!-- 3. HISTORICAL MAP VIEW -->
+  <section class="view-section" id="view-map">
+    <div class="map-container">
+      <div style="margin-bottom:10px;">
+        <h2 style="font-family:var(--font-serif);margin:0 0 2px;">Түүхэн газрын зураг</h2>
+        <p style="margin:0;color:var(--text-muted);font-size:13px;">Монгол орны түүхэн дурсгалт газрууд ба эртний хот сууринууд.</p>
+      </div>
+      <div id="history-map"></div>
+    </div>
+  </section>
+
+  <!-- 4. COMMUNITY CHAT VIEW (DISCORD-STYLE) -->
+  <section class="view-section" id="view-chat">
+    <div class="chat-layout">
+      <aside class="chat-sidebar" id="chat-sidebar">
+        <div class="sidebar-title">Сувгууд</div>
+        <div id="channel-list"></div>
+      </aside>
+      <div class="chat-main">
+        <div class="chat-header">
+          <h3 id="active-channel-title"># Хэлэлцүүлэг</h3>
+          <span id="active-channel-desc" style="font-size:12px;color:var(--text-muted);"></span>
+        </div>
+        <div class="chat-feed" id="chat-feed"></div>
+        <form class="chat-composer" id="chat-form">
+          <input type="text" id="chat-input" placeholder="Зурвас бичих...">
+          <button type="submit" class="btn btn-primary">Илгээх</button>
+        </form>
+      </div>
+      <aside class="chat-members" id="chat-members">
+        <div class="sidebar-title">Гишүүд</div>
+        <div id="member-list"></div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER (Triple-click triggers hidden Admin Login Modal) -->
+<footer class="footer">
+  <span id="footer-copy">© 2026 MongolArchive — Монголын Түүхийн Нэвтэрхий Толь</span>
+</footer>
+
+<!-- USER AUTH MODAL (Login / Register) -->
+<div class="modal-backdrop" id="modal-auth">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="auth-modal-title">Нэвтрэх</h3>
+      <button class="modal-close" data-close="modal-auth">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="auth-mode-switch" style="display:flex;gap:6px;margin-bottom:14px;">
+        <button type="button" class="btn btn-sm btn-primary" id="btn-mode-login">Нэвтрэх</button>
+        <button type="button" class="btn btn-sm" id="btn-mode-register">Бүртгүүлэх</button>
+      </div>
+      <form id="auth-form">
+        <div class="form-group" id="fg-username" style="display:none;">
+          <label>Хэрэглэгчийн нэр</label>
+          <input type="text" class="form-control" id="auth-username" placeholder="Нэр эсвэл хоч">
+        </div>
+        <div class="form-group">
+          <label>Имэйл</label>
+          <input type="email" class="form-control" id="auth-email" required placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label>Нууц үг</label>
+          <input type="password" class="form-control" id="auth-password" required placeholder="••••••">
+        </div>
+        <div id="auth-error" style="color:var(--danger);font-size:12.5px;margin-bottom:8px;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="auth-submit-btn">Нэвтрэх</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal-backdrop" id="modal-profile">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Миний профайл</h3>
+      <button class="modal-close" data-close="modal-profile">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="profile-form">
+        <div class="form-group">
+          <label>Аватар өнгө</label>
+          <input type="color" id="prof-color" style="width:60px;height:36px;border:none;cursor:pointer;">
+        </div>
+        <div class="form-group">
+          <label>Товч танилцуулга</label>
+          <textarea class="form-control" id="prof-bio" rows="3"></textarea>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:space-between;">
+          <button type="button" class="btn btn-danger" id="btn-logout">Гарах</button>
+          <button type="submit" class="btn btn-primary">Хадгалах</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- HIDDEN ADMIN LOGIN MODAL -->
+<div class="modal-backdrop" id="modal-admin-login">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Удирдлагын нэвтрэлт</h3>
+      <button class="modal-close" data-close="modal-admin-login">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label>Админ имэйл</label>
+          <input type="email" class="form-control" id="admin-email" required autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>Нууц үг</label>
+          <input type="password" class="form-control" id="admin-password" required autocomplete="off">
+        </div>
+        <div id="admin-login-err" style="color:var(--danger);font-size:12.5px;margin-bottom:8px;"></div>
+        <button type="submit" class="btn btn-gold" style="width:100%;">Баталгаажуулах</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD MODAL (6 COMPLETE TABS) -->
+<div class="modal-backdrop" id="modal-admin">
+  <div class="modal modal-xl">
+    <div class="modal-header">
+      <h3>MongolArchive — Удирдлагын самбар</h3>
+      <button class="modal-close" data-close="modal-admin">&times;</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-atab="articles">1. Нийтлэлүүд</button>
+      <button class="admin-tab" data-atab="eras">2. Түүхэн үе</button>
+      <button class="admin-tab" data-atab="pins">3. Газрын зураг</button>
+      <button class="admin-tab" data-atab="chat">4. Чат ба Суваг</button>
+      <button class="admin-tab" data-atab="users">5. Хэрэглэгчид</button>
+      <button class="admin-tab" data-atab="backup">6. Нөөцлөлт</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- TAB 1: ARTICLES -->
+      <div class="admin-pane active" id="apane-articles">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong>Нийтлэл үүсгэх / засах</strong>
+          <button type="button" class="btn btn-sm" id="btn-art-new">+ Шинэ нийтлэл</button>
+        </div>
+        <form id="admin-article-form">
+          <input type="hidden" id="af-id">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Гарчиг *</label>
+              <input type="text" class="form-control" id="af-title" required>
+            </div>
+            <div class="form-group">
+              <label>Түүхэн үе</label>
+              <select class="form-control" id="af-era"></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Он цаг (МЭӨ бол хасах тоо, ж: -209)</label>
+              <input type="number" class="form-control" id="af-year" placeholder="ж: 1206 эсвэл -209">
+            </div>
+            <div class="form-group">
+              <label>Монгол бичиг (Босоо)</label>
+              <input type="text" class="form-control" id="af-vertical" placeholder="ᠴᠢᠩᠭᠢᠰ ᠬᠠᠭᠠᠨ">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Infobox зургийн URL</label>
+              <input type="url" class="form-control" id="af-img" placeholder="https://...">
+            </div>
+            <div class="form-group">
+              <label>Зургийн тайлбар</label>
+              <input type="text" class="form-control" id="af-img-cap">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">
+            <div>
+              <label>Төрийн далбаа (зургийн URL)</label>
+              <input type="url" id="af-flag" placeholder="https://.../flag.svg">
+            </div>
+            <div>
+              <label>Төрийн сүлд (зургийн URL)</label>
+              <input type="url" id="af-emblem" placeholder="https://.../emblem.svg">
+            </div>
+          </div>
+          <div class="gallery-builder" id="af-gallery-builder">
+            <label style="display:block;font-weight:600;margin-bottom:6px;">Олон зураг + тайлбар (Цомог нэмэх)</label>
+            <div id="af-gallery-rows"></div>
+            <div class="gallery-builder-actions">
+              <button type="button" id="af-gallery-add-btn" class="btn-secondary">+ Зураг нэмэх</button>
+              <button type="button" id="af-gallery-insert-btn" class="btn-primary">Нийтлэлд цомог болгож оруулах</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Өмнөх нийтлэл</label>
+              <select class="form-control" id="af-prev"></select>
+            </div>
+            <div class="form-group">
+              <label>Дараагийн нийтлэл</label>
+              <select class="form-control" id="af-next"></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Infobox нэмэлт мөрүүд (Түлхүүр : Утга)</label>
+            <div id="kv-builder"></div>
+            <button type="button" class="btn btn-sm" id="btn-add-kv">+ Мөр нэмэх</button>
+          </div>
+          <div class="form-group">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <label style="margin:0;">Агуулга (HTML болон [[Нийтлэлийн нэр]] дэмжинэ)</label>
+              <button type="button" class="btn btn-sm" id="btn-toggle-preview">Урьдчилан харах</button>
+            </div>
+            <div class="toolbar">
+              <button type="button" class="btn btn-sm" data-fmt="h2">H2</button>
+              <button type="button" class="btn btn-sm" data-fmt="h3">H3</button>
+              <button type="button" class="btn btn-sm" data-fmt="b"><b>B</b></button>
+              <button type="button" class="btn btn-sm" data-fmt="i"><i>I</i></button>
+              <button type="button" class="btn btn-sm" data-fmt="ul">List</button>
+              <button type="button" class="btn btn-sm" data-fmt="quote">Quote</button>
+              <button type="button" class="btn btn-sm" data-fmt="img">Image</button>
+              <button type="button" class="btn btn-sm" data-fmt="wiki">[[WikiLink]]</button>
+              <button type="button" class="btn btn-sm" data-fmt="ref">[Ref]</button>
+            </div>
+            <textarea class="form-control" id="af-body" rows="8" placeholder="<h2>Танилцуулга</h2>&#10;<p>...</p>"></textarea>
+            <div id="af-preview" class="article-body" style="display:none;border:1px solid var(--border);border-radius:6px;padding:14px;background:var(--bg);margin-top:6px;"></div>
+          </div>
+          <div class="form-group">
+            <label>Эх сурвалж (Мөр бүрт нэг эх сурвалж)</label>
+            <textarea class="form-control" id="af-refs" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Нийтлэл хадгалах</button>
+        </form>
+        <table class="admin-table" id="admin-articles-table"></table>
+      </div>
+
+      <!-- TAB 2: ERAS -->
+      <div class="admin-pane" id="apane-eras">
+        <form id="admin-era-form" style="display:flex;gap:8px;margin-bottom:12px;">
+          <input type="hidden" id="ef-id">
+          <input type="text" class="form-control" id="ef-name" placeholder="Түүхэн үеийн нэр (ж: Их Монгол Улс)" required>
+          <input type="number" class="form-control" id="ef-order" placeholder="Дараалал" style="width:110px;" value="0">
+          <button type="submit" class="btn btn-primary">Хадгалах</button>
+        </form>
+        <table class="admin-table" id="admin-eras-table"></table>
+      </div>
+
+      <!-- TAB 3: MAP PINS -->
+      <div class="admin-pane" id="apane-pins">
+        <form id="admin-pin-form">
+          <input type="hidden" id="pf-id">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Газрын нэр *</label>
+              <input type="text" class="form-control" id="pf-title" required>
+            </div>
+            <div class="form-group">
+              <label>Холбох нийтлэл</label>
+              <select class="form-control" id="pf-article"></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Өргөрөг (Lat) *</label>
+              <input type="number" step="any" class="form-control" id="pf-lat" required placeholder="47.2022">
+            </div>
+            <div class="form-group">
+              <label>Уртраг (Lng) *</label>
+              <input type="number" step="any" class="form-control" id="pf-lng" required placeholder="102.8388">
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-muted);">Газрын зураг дээр дарж координат сонгоно уу:</div>
+          <div id="picker-map"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Зургийн URL</label>
+              <input type="url" class="form-control" id="pf-img">
+            </div>
+            <div class="form-group">
+              <label>Товч тайлбар</label>
+              <input type="text" class="form-control" id="pf-summary">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Цэг хадгалах</button>
+        </form>
+        <table class="admin-table" id="admin-pins-table"></table>
+      </div>
+
+      <!-- TAB 4: CHAT & CHANNELS -->
+      <div class="admin-pane" id="apane-chat">
+        <form id="admin-channel-form" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+          <input type="text" class="form-control" id="cf-name" placeholder="Сувгийн нэр (ж: ерөнхий-чат)" required style="flex:1;min-width:160px;">
+          <input type="text" class="form-control" id="cf-desc" placeholder="Тайлбар" style="flex:1;min-width:160px;">
+          <button type="submit" class="btn btn-primary">Суваг үүсгэх</button>
+        </form>
+        <table class="admin-table" id="admin-channels-table"></table>
+        <h4 style="margin:18px 0 6px;font-size:13.5px;">Сүүлийн зурвасууд</h4>
+        <table class="admin-table" id="admin-messages-table"></table>
+      </div>
+
+      <!-- TAB 5: USERS & ROLES -->
+      <div class="admin-pane" id="apane-users">
+        <p style="font-size:12.5px;color:var(--text-muted);margin-top:0;">Хэрэглэгчийн түүхэн цол олгох, дуугүй болгох (mute) болон хориглох (ban).</p>
+        <table class="admin-table" id="admin-users-table"></table>
+      </div>
+
+      <!-- TAB 6: BACKUP -->
+      <div class="admin-pane" id="apane-backup">
+        <p style="font-size:13px;color:var(--text-muted);margin-top:0;">Бүх нийтлэл, түүхэн үе, газрын зураг, суваг, зурвас, хэрэглэгчийн өгөгдлийг JSON файлаар нөөцөлж, сэргээх боломжтой.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="btn-export-json">JSON татах (Export)</button>
+          <label class="btn" style="display:inline-flex;align-items:center;">
+            JSON оруулах (Import)
+            <input type="file" id="input-import-json" accept="application/json" style="display:none;">
+          </label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // 1. CONFIGURATION (Triple-Mode Storage Layer)
+  // =========================================================================
+  const APP_CONFIG = {
+    useCppApi: false,
+    cppApiUrl: 'http://localhost:8080/api',
+    firebaseConfig: {
+      apiKey: "AIzaSyBZllN3f86JwRtLNp8RqRTZwYbm23vbcHY",
+      authDomain: "mongolarchive-45be2.firebaseapp.com",
+      projectId: "mongolarchive-45be2",
+      storageBucket: "mongolarchive-45be2.firebasestorage.app",
+      messagingSenderId: "30866568684",
+      appId: "1:30866568684:web:7108bc0ad874d5743abcc9",
+      measurementId: "G-VMEXLMVKXS"
+    }
+  };  
+
+  // Hidden Admin Credentials (verified via Web Crypto SHA-256 — no plaintext password!)
+  const ADMIN_EMAIL = 'zelmetuvshin@gmail.com';
+  const ADMIN_PASSWORD_HASH = '8d4c35981fd5b3e257fa66001491417c48aa55463194db73aed7f3b9667d6a41';
+  const ROLES = ['Админ', 'Түүхч', 'Судлаач', 'Баатар', 'Гишүүн'];
+  const STORAGE_KEY = 'mongolarchive_db_v1';
+  const SESSION_KEY = 'mongolarchive_session_v1';
+
+  // Clean Slate Empty DB
+  const emptyDB = () => ({
+    articles: [],
+    eras: [],
+    pins: [],
+    channels: [],
+    messages: [],
+    users: []
+  });
+
+  let db = emptyDB();
+  let currentUser = null;
+  let activeMode = 'local'; // 'cpp' | 'firebase' | 'local'
+  let fb = null;            // Firebase references when active
+  let activeArticleSlug = null;
+  let activeEraFilter = null;
+  let activeChannelId = null;
+  let mainMap = null;
+  let mainMarkersLayer = null;
+  let pickerMap = null;
+  let pickerMarker = null;
+
+  // =========================================================================
+  // 2. ENGINE LAYER (C++ Wasm Auto-Detection + Identical JS Fallback)
+  // =========================================================================
+  const CYR_MAP = {
+    'а':'a','б':'b','в':'v','г':'g','д':'d','е':'ye','ё':'yo','ж':'j','з':'z',
+    'и':'i','й':'i','к':'k','л':'l','м':'m','н':'n','о':'o','ө':'o','п':'p',
+    'р':'r','с':'s','т':'t','у':'u','ү':'u','ф':'f','х':'kh','ц':'ts','ч':'ch',
+    'ш':'sh','щ':'shch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'
+  };
+
+  function jsSlugify(title) {
+    const low = String(title || '').toLowerCase();
+    let raw = '';
+    for (const ch of low) {
+      if ((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9')) raw += ch;
+      else if (CYR_MAP[ch] !== undefined) raw += CYR_MAP[ch];
+      else raw += '-';
+    }
+    const slug = raw.replace(/-+/g, '-').replace(/^-|-$/g, '');
+    return slug || 'niitlel';
+  }
+
+  function jsLevenshtein(a, b) {
+    const n = a.length, m = b.length;
+    if (!n) return m;
+    if (!m) return n;
+    if (n > 64 || m > 64) return 999;
+    let prev = Array.from({ length: m + 1 }, (_, i) => i);
+    for (let i = 1; i <= n; i++) {
+      const cur = [i];
+      for (let j = 1; j <= m; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      }
+      prev = cur;
+    }
+    return prev[m];
+  }
+
+  function stripHtml(html) {
+    return String(html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function jsSearch(articles, query) {
+    const q = String(query || '').toLowerCase().trim();
+    const qTokens = q.split(/[^a-z0-9а-яёөү]+/i).filter(Boolean);
+    if (!qTokens.length) return [];
+    const hits = [];
+    for (const a of articles) {
+      const t = (a.title || '').toLowerCase();
+      const e = (a.era || '').toLowerCase();
+      const b = stripHtml(a.body || '').toLowerCase();
+      const tToks = t.split(/[^a-z0-9а-яёөү]+/i).filter(Boolean);
+      const bToks = b.split(/[^a-z0-9а-яёөү]+/i).filter(Boolean);
+      let score = 0;
+      if (t.includes(q)) score += 60;
+      if (e.includes(q)) score += 25;
+      if (b.includes(q)) score += 15;
+      for (const qt of qTokens) {
+        const maxD = qt.length <= 3 ? 1 : qt.length <= 6 ? 2 : 3;
+        if (t.includes(qt)) score += 24;
+        else {
+          let best = 999;
+          for (const wt of tToks) best = Math.min(best, jsLevenshtein(qt, wt));
+          if (best <= maxD) score += 16 / (1 + best);
+        }
+        if (e.includes(qt)) score += 10;
+        if (b.includes(qt)) score += 6;
+        else {
+          let best = 999;
+          for (const wt of bToks) {
+            if (Math.abs(wt.length - qt.length) > maxD) continue;
+            best = Math.min(best, jsLevenshtein(qt, wt));
+            if (best === 1) break;
+          }
+          if (best <= maxD) score += 4 / (1 + best);
+        }
+      }
+      if (score > 0) hits.push({ id: a.id, score: Math.round(score * 100) / 100 });
+    }
+    return hits.sort((x, y) => y.score - x.score);
+  }
+
+  function jsSortTimeline(articles) {
+    return articles
+      .filter(a => a.year !== null && a.year !== undefined && a.year !== '' && !Number.isNaN(Number(a.year)))
+      .map(a => ({ id: a.id, year: Number(a.year), title: a.title || '' }))
+      .sort((a, b) => a.year !== b.year ? a.year - b.year : a.title.localeCompare(b.title));
+  }
+
+  const Engine = {
+    isWasm: false,
+    _slugify: jsSlugify,
+    _search: (arts, q) => jsSearch(arts, q),
+    _sortTimeline: (arts) => jsSortTimeline(arts),
+    slugify(title) { try { return this._slugify(title) || jsSlugify(title); } catch (_) { return jsSlugify(title); } },
+    search(arts, q) { try { return this._search(arts, q); } catch (_) { return jsSearch(arts, q); } },
+    sortTimeline(arts) { try { return this._sortTimeline(arts); } catch (_) { return jsSortTimeline(arts); } },
+    async init() {
+      const pill = document.getElementById('pill-engine');
+      try {
+        await new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = './engine.js';
+          s.async = true;
+          const t = setTimeout(() => reject(new Error('timeout')), 1800);
+          s.onload = () => { clearTimeout(t); resolve(); };
+          s.onerror = () => { clearTimeout(t); reject(new Error('missing')); };
+          document.head.appendChild(s);
+        });
+        if (window.Module && typeof window.Module.cwrap === 'function') {
+          const bind = () => {
+            const wSlug = window.Module.cwrap('wasm_slugify', 'string', ['string']);
+            const wSearch = window.Module.cwrap('wasm_search', 'string', ['string', 'string']);
+            const wSort = window.Module.cwrap('wasm_sort_timeline', 'string', ['string']);
+            this._slugify = (t) => wSlug(String(t || ''));
+            this._search = (arts, q) => JSON.parse(wSearch(JSON.stringify(arts), String(q || '')));
+            this._sortTimeline = (arts) => JSON.parse(wSort(JSON.stringify(arts)));
+            this.isWasm = true;
+            pill.textContent = 'C++ Wasm';
+            pill.classList.add('wasm');
+          };
+          if (window.Module.calledRun) bind();
+          else window.Module.onRuntimeInitialized = bind;
+        }
+      } catch (_) {
+        pill.textContent = 'JS Engine';
+      }
+    }
+  };
+
+  // =========================================================================
+  // 3. UTILITIES (Security, Hashing, Formatting)
+  // =========================================================================
+  function escHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatYear(y) {
+    if (y === null || y === undefined || y === '') return '';
+    const num = Number(y);
+    if (Number.isNaN(num)) return '';
+    return num < 0 ? `МЭӨ ${Math.abs(num)} он` : `${num} он`;
+  }
+
+  function initials(name) {
+    const parts = String(name || '?').trim().split(/\s+/);
+    return (parts[0]?.[0] || '?').toUpperCase() + (parts[1]?.[0] || '').toUpperCase();
+  }
+
+  function uid(prefix = 'id') {
+    return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+  }
+
+  async function sha256Hex(text) {
+    const data = new TextEncoder().encode(text);
+    const hash = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function isAdmin() {
+    return !!(currentUser && currentUser.role === 'Админ' && currentUser.email === ADMIN_EMAIL);
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  // =========================================================================
+  // 4. STORAGE LAYER (C++ SQLite API | Firebase v10+ | localStorage)
+  // =========================================================================
+  function saveLocal() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  }
+
+  function saveSession() {
+    if (currentUser) localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+    else localStorage.removeItem(SESSION_KEY);
+  }
+
+  async function apiFetch(path, opts = {}) {
+    const res = await fetch(APP_CONFIG.cppApiUrl + path, {
+      ...opts,
+      headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) }
+    });
+    if (!res.ok) throw new Error(`API ${res.status}`);
+    return res.json();
+  }
+
+  async function initStorage() {
+    const pill = document.getElementById('pill-storage');
+    try {
+      const savedSess = localStorage.getItem(SESSION_KEY);
+      if (savedSess) currentUser = JSON.parse(savedSess);
+    } catch (_) {}
+
+    // Mode 1: C++ SQLite API
+    if (APP_CONFIG.useCppApi) {
+      try {
+        const data = await apiFetch('/bootstrap');
+        db = { ...emptyDB(), ...data };
+        activeMode = 'cpp';
+        pill.textContent = 'C++ DB';
+        pill.classList.add('cppdb');
+        return;
+      } catch (_) {
+        toast('C++ API холбогдож чадсангүй — Local горим руу шилжлээ.');
+      }
+    }
+
+    // Mode 2: Firebase v10+ Modular SDK via CDN
+    if (APP_CONFIG.firebaseConfig && APP_CONFIG.firebaseConfig.apiKey) {
+      try {
+        const [{ initializeApp }, authMod, fsMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+        ]);
+        const app = initializeApp(APP_CONFIG.firebaseConfig);
+        fb = { auth: authMod.getAuth(app), store: fsMod.getFirestore(app), authMod, fsMod };
+        activeMode = 'firebase';
+        pill.textContent = 'Cloud';
+        pill.classList.add('cloud');
+
+        for (const col of ['articles', 'eras', 'pins', 'channels', 'messages', 'users']) {
+          fsMod.onSnapshot(fsMod.collection(fb.store, col), (snap) => {
+            db[col] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderAll();
+          });
+        }
+        authMod.onAuthStateChanged(fb.auth, (user) => {
+          if (user) {
+            const found = db.users.find(u => u.id === user.uid);
+            currentUser = found || {
+              id: user.uid,
+              email: user.email,
+              username: user.email.split('@')[0],
+              role: user.email === ADMIN_EMAIL ? 'Админ' : 'Гишүүн',
+              color: user.email === ADMIN_EMAIL ? '#9b1c1c' : '#3366cc',
+              bio: ''
+            };
+          } else {
+            currentUser = null;
+          }
+          renderAuthArea();
+          renderChat();
+        });
+        return;
+      } catch (e) {
+        toast('Firebase алдаа — Local горим руу шилжлээ.');
+      }
+    }
+
+    // Mode 3: Instant localStorage Fallback
+    activeMode = 'local';
+    pill.textContent = 'Local';
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) db = { ...emptyDB(), ...JSON.parse(raw) };
+    } catch (_) {
+      db = emptyDB();
+    }
+  }
+
+  async function persistDoc(col, item) {
+    try {
+      if (activeMode === 'local') {
+        const idx = db[col].findIndex(x => x.id === item.id);
+        if (idx >= 0) db[col][idx] = item; else db[col].push(item);
+        saveLocal();
+      } else if (activeMode === 'cpp') {
+        const endpoint = col === 'users' ? '/users/register' : `/${col}`;
+        await apiFetch(endpoint, { method: 'POST', body: JSON.stringify(item) });
+      } else if (activeMode === 'firebase' && fb) {
+        await fb.fsMod.setDoc(fb.fsMod.doc(fb.store, col, item.id), item);
+      }
+      const idx = db[col].findIndex(x => x.id === item.id);
+      if (idx >= 0) db[col][idx] = item; else db[col].push(item);
+    } catch (err) {
+      console.error('Хадгалах алдаа:', err);
+      toast('Хадгалах алдаа: ' + (err?.code || err?.message || err));
+      throw err;
+    }
+  }
+
+  async function deleteDocById(col, id) {
+    db[col] = db[col].filter(x => x.id !== id);
+    if (col === 'channels') db.messages = db.messages.filter(m => m.channelId !== id);
+
+    if (activeMode === 'local') {
+      saveLocal();
+    } else if (activeMode === 'cpp') {
+      await apiFetch(`/${col}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    } else if (activeMode === 'firebase' && fb) {
+      await fb.fsMod.deleteDoc(fb.fsMod.doc(fb.store, col, id));
+    }
+  }
+
+  // =========================================================================
+  // 5. HASH ROUTING (#article/slug, #timeline, #map, #chat)
+  // =========================================================================
+  function switchView(viewName, updateHash = true) {
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+    document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `view-${viewName}`));
+    document.getElementById('nav-tabs').classList.remove('mobile-open');
+    document.getElementById('wiki-sidebar').classList.remove('drawer-open');
+    document.getElementById('chat-sidebar').classList.remove('drawer-open');
+
+    if (updateHash) {
+      if (viewName === 'encyclopedia' && activeArticleSlug) location.hash = `#article/${activeArticleSlug}`;
+      else if (viewName === 'encyclopedia') location.hash = '#article/';
+      else location.hash = `#${viewName}`;
+    }
+
+    if (viewName === 'map') setTimeout(() => { initMainMap(); mainMap.invalidateSize(); }, 80);
+    if (viewName === 'timeline') renderTimeline();
+    if (viewName === 'chat') renderChat();
+    if (viewName === 'encyclopedia') renderEncyclopedia();
+  }
+
+  function handleHash() {
+    const h = (location.hash || '').replace(/^#/, '');
+    if (h === 'timeline') switchView('timeline', false);
+    else if (h === 'map') switchView('map', false);
+    else if (h === 'chat') switchView('chat', false);
+    else if (h.startsWith('article/')) {
+      const slug = decodeURIComponent(h.slice(8));
+      activeArticleSlug = slug || null;
+      switchView('encyclopedia', false);
+    } else {
+      switchView('encyclopedia', false);
+    }
+  }
+
+  // =========================================================================
+  // 6. AUTH AREA RENDERING
+  // =========================================================================
+  function renderAuthArea() {
+    const box = document.getElementById('auth-area');
+    if (currentUser) {
+      box.innerHTML = `
+        <div class="user-chip" id="btn-open-profile" title="Профайл">
+          <span class="avatar" style="background:${escHtml(currentUser.color || '#3366cc')}">${escHtml(initials(currentUser.username))}</span>
+          <span class="btn-label" style="font-weight:600;">${escHtml(currentUser.username)}</span>
+          <span class="role-badge role-${escHtml(currentUser.role)}">${escHtml(currentUser.role)}</span>
+        </div>
+      `;
+      document.getElementById('btn-open-profile').onclick = () => {
+        document.getElementById('prof-color').value = currentUser.color || '#3366cc';
+        document.getElementById('prof-bio').value = currentUser.bio || '';
+        openModal('modal-profile');
+      };
+    } else {
+      box.innerHTML = `
+        <button class="btn btn-sm" id="btn-login-open">Нэвтрэх</button>
+        <button class="btn btn-sm btn-primary btn-label" id="btn-reg-open">Бүртгүүлэх</button>
+      `;
+      document.getElementById('btn-login-open').onclick = () => showAuthModal('login');
+      document.getElementById('btn-reg-open').onclick = () => showAuthModal('register');
+    }
+  }
+
+  let authMode = 'login';
+  function showAuthModal(mode) {
+    authMode = mode;
+    document.getElementById('auth-modal-title').textContent = mode === 'login' ? 'Нэвтрэх' : 'Бүртгүүлэх';
+    document.getElementById('fg-username').style.display = mode === 'register' ? 'block' : 'none';
+    document.getElementById('auth-submit-btn').textContent = mode === 'login' ? 'Нэвтрэх' : 'Бүртгүүлэх';
+    document.getElementById('btn-mode-login').classList.toggle('btn-primary', mode === 'login');
+    document.getElementById('btn-mode-register').classList.toggle('btn-primary', mode === 'register');
+    document.getElementById('auth-error').textContent = '';
+    openModal('modal-auth');
+  }
+
+  // =========================================================================
+  // 7. ENCYCLOPEDIA VIEW (Wikipedia Vector Style)
+  // =========================================================================
+  function processWikiLinks(html) {
+    return String(html || '').replace(/\[\[([^\]]+)\]\]/g, (_, raw) => {
+      const target = raw.trim();
+      const targetSlug = Engine.slugify(target);
+      const found = db.articles.find(a =>
+        a.slug === targetSlug || (a.title || '').toLowerCase() === target.toLowerCase()
+      );
+      if (found) {
+        return `<a href="#article/${encodeURIComponent(found.slug)}">${escHtml(target)}</a>`;
+      }
+      return `<a href="#article/${encodeURIComponent(targetSlug)}" class="wikilink-missing" title="Энэ нийтлэл хараахан үүсээгүй байна">${escHtml(target)}</a>`;
+    });
+  }
+
+  function renderEncyclopedia() {
+    const eraList = document.getElementById('era-list');
+    const tocList = document.getElementById('toc-list');
+    const mainEl = document.getElementById('article-main');
+    const infoEl = document.getElementById('article-infobox');
+
+    // Dynamic Historical Eras
+    const sortedEras = [...db.eras].sort((a, b) => (a.order || 0) - (b.order || 0));
+    if (!sortedEras.length) {
+      eraList.innerHTML = `<li style="font-size:12px;color:var(--text-muted);padding:4px 8px;">Түүхэн үе нэмэгдээгүй байна.</li>`;
+    } else {
+      eraList.innerHTML = `<li><a class="sidebar-link ${!activeEraFilter ? 'active' : ''}" data-era="">Бүх нийтлэл (${db.articles.length})</a></li>` +
+        sortedEras.map(e => {
+          const cnt = db.articles.filter(a => a.era === e.name).length;
+          return `<li><a class="sidebar-link ${activeEraFilter === e.name ? 'active' : ''}" data-era="${escHtml(e.name)}">${escHtml(e.name)} (${cnt})</a></li>`;
+        }).join('');
+      eraList.querySelectorAll('.sidebar-link').forEach(a => {
+        a.onclick = () => { activeEraFilter = a.dataset.era || null; activeArticleSlug = null; if (location.hash !== '#article/') location.hash = '#article/'; renderEncyclopedia(); };
+      });
+    }
+
+    // Determine active article
+    const filtered = activeEraFilter ? db.articles.filter(a => a.era === activeEraFilter) : db.articles;
+    let article = activeArticleSlug ? db.articles.find(a =>
+      a.slug === activeArticleSlug ||
+      a.id === activeArticleSlug ||
+      (a.slug || '').toLowerCase() === activeArticleSlug.toLowerCase() ||
+      (a.title || '').toLowerCase() === activeArticleSlug.toLowerCase()
+    ) : null;
+
+    if (!article) {
+      tocList.innerHTML = `<li style="font-size:12px;color:var(--text-muted);padding:4px 8px;">—</li>`;
+      infoEl.style.display = 'none';
+
+      if (!filtered.length) {
+        mainEl.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📜</div>
+            <h3>Нэвтэрхий толь хоосон байна</h3>
+            <p>Одоогоор нийтлэл нэмэгдээгүй байна. Удирдлага контентоо оруулахад энд автоматаар харагдана.</p>
+          </div>
+        `;
+        return;
+      }
+
+      mainEl.innerHTML = `
+        <h2 class="ma-list-title">${activeEraFilter ? escHtml(activeEraFilter) : 'Нийтлэлийн жагсаалт'}</h2>
+        <div class="ma-card-grid">
+          ${filtered.map(a => `
+            <a href="#article/${encodeURIComponent(a.slug)}" class="ma-card">
+              <div class="ma-card-title">${escHtml(a.title)}</div>
+              <div class="ma-card-meta">
+                ${a.era ? `<span class="era-badge">${escHtml(a.era)}</span>` : ''}
+                ${a.year !== null && a.year !== undefined && a.year !== '' ? `<span class="year-badge">${formatYear(a.year)}</span>` : ''}
+              </div>
+            </a>
+          `).join('')}
+        </div>
+      `;
+      return;
+    }
+
+    // Render full article
+    const processedBody = processWikiLinks(article.body || '');
+    const refsLines = (article.references || '').split('\n').map(s => s.trim()).filter(Boolean);
+
+    mainEl.innerHTML = `
+      <header class="article-header">
+        <h1 class="article-title">${escHtml(article.title)}</h1>
+        <div class="article-meta">
+          ${article.era ? `<span class="era-badge">${escHtml(article.era)}</span>` : ''}
+          ${article.year !== null && article.year !== undefined && article.year !== '' ? `<span class="year-badge">${formatYear(article.year)}</span>` : ''}
+          <span>Зохиогч: ${escHtml(article.author || 'Админ')}</span>
+          <span>Шинэчилсэн: ${escHtml(article.updatedAt || '—')}</span>
+        </div>
+      </header>
+      <div class="article-body" id="rendered-article-body">${processedBody}</div>
+      ${refsLines.length ? `
+        <section class="references-box" id="sec-references">
+          <h2>Эх сурвалж</h2>
+          <ol>${refsLines.map(r => `<li>${escHtml(r)}</li>`).join('')}</ol>
+        </section>
+      ` : ''}
+    `;
+
+    // Image fallback placeholder on broken inline images
+    mainEl.querySelectorAll('img').forEach(img => {
+      img.onerror = () => {
+        img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="100%" height="100%" fill="#f2f3f5"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="13">Зураг ачаалагдсангүй</text></svg>'
+        );
+      };
+    });
+
+    // Auto-generate Table of Contents from h2/h3
+    const headings = mainEl.querySelectorAll('#rendered-article-body h2, #rendered-article-body h3');
+    if (!headings.length && !refsLines.length) {
+      tocList.innerHTML = `<li style="font-size:12px;color:var(--text-muted);padding:4px 8px;">Гарчиг алга</li>`;
+    } else {
+      const tocItems = [];
+      headings.forEach((h, i) => {
+        const hid = `toc-sec-${i}`;
+        h.id = hid;
+        tocItems.push(`<li><a class="sidebar-link ${h.tagName === 'H3' ? 'toc-h3' : ''}" data-scroll="${hid}">${escHtml(h.textContent)}</a></li>`);
+      });
+      if (refsLines.length) tocItems.push(`<li><a class="sidebar-link" data-scroll="sec-references">Эх сурвалж</a></li>`);
+      tocList.innerHTML = tocItems.join('');
+      tocList.querySelectorAll('[data-scroll]').forEach(link => {
+        link.onclick = () => {
+          const target = document.getElementById(link.dataset.scroll);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+      });
+    }
+
+    // Right Infobox
+    const prevArt = db.articles.find(a => a.id === article.prevId);
+    const nextArt = db.articles.find(a => a.id === article.nextId);
+    const kvRows = Array.isArray(article.kvRows) ? article.kvRows.filter(r => r.k || r.v) : [];
+
+    infoEl.style.display = 'block';
+    infoEl.innerHTML = `
+      <div class="infobox-header">${escHtml(article.title)}</div>
+      ${article.verticalScript ? `
+        <div class="infobox-vertical-wrap">
+          <div class="vertical-mongol">${escHtml(article.verticalScript)}</div>
+        </div>
+      ` : ''}
+      ${(article.flagUrl || article.emblemUrl) ? `
+        <div class="infobox-symbols">
+          ${article.flagUrl ? `<div><img src="${escHtml(article.flagUrl)}" alt="Төрийн далбаа"><span>Төрийн далбаа</span></div>` : ''}
+          ${article.emblemUrl ? `<div><img src="${escHtml(article.emblemUrl)}" alt="Төрийн сүлд"><span>Төрийн сүлд</span></div>` : ''}
+        </div>` : ''}
+      ${article.infoboxImage ? `
+        <div class="infobox-img-wrap">
+          <img src="${escHtml(article.infoboxImage)}" alt="${escHtml(article.title)}">
+          ${article.infoboxCaption ? `<div class="infobox-caption">${escHtml(article.infoboxCaption)}</div>` : ''}
+        </div>
+      ` : ''}
+      <table class="infobox-table">
+        ${article.era ? `<tr><th>Түүхэн үе</th><td>${escHtml(article.era)}</td></tr>` : ''}
+        ${article.year !== null && article.year !== undefined && article.year !== '' ? `<tr><th>Он цаг</th><td>${formatYear(article.year)}</td></tr>` : ''}
+        ${kvRows.map(r => `<tr><th>${escHtml(r.k)}</th><td>${escHtml(r.v)}</td></tr>`).join('')}
+      </table>
+      ${(prevArt || nextArt) ? `
+        <div class="infobox-nav">
+          <button class="btn" ${prevArt ? `onclick="location.hash='#article/${encodeURIComponent(prevArt.slug)}'"` : 'disabled'}>
+            ← ${prevArt ? escHtml(prevArt.title.slice(0, 14)) : 'Өмнөх'}
+          </button>
+          <button class="btn" ${nextArt ? `onclick="location.hash='#article/${encodeURIComponent(nextArt.slug)}'"` : 'disabled'}>
+            ${nextArt ? escHtml(nextArt.title.slice(0, 14)) : 'Дараагийн'} →
+          </button>
+        </div>
+      ` : ''}
+    `;
+  }
+
+  // =========================================================================
+  // 8. TIMELINE VIEW (Chronological BCE/CE via C++ Wasm)
+  // =========================================================================
+  function renderTimeline() {
+    const wrap = document.getElementById('timeline-content');
+    const sorted = Engine.sortTimeline(db.articles);
+    if (!sorted.length) {
+      wrap.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">⏳</div>
+          <h3>Он цагийн хэлхээс хоосон байна</h3>
+          <p>Он цаг оноосон нийтлэлүүд энд МЭӨ → МЭ дарааллаар харагдана.</p>
+        </div>
+      `;
+      return;
+    }
+    wrap.innerHTML = `<div class="timeline-spine">` + sorted.map(item => {
+      const a = db.articles.find(x => x.id === item.id);
+      if (!a) return '';
+      const excerpt = stripHtml(a.body || '').slice(0, 160);
+      return `
+        <div class="timeline-card" onclick="location.hash='#article/${encodeURIComponent(a.slug)}'">
+          <div class="timeline-card-head">
+            <span class="timeline-year">${formatYear(a.year)}</span>
+            ${a.era ? `<span class="era-badge">${escHtml(a.era)}</span>` : ''}
+          </div>
+          <h3>${escHtml(a.title)}</h3>
+          ${excerpt ? `<p class="timeline-excerpt">${escHtml(excerpt)}...</p>` : ''}
+        </div>
+      `;
+    }).join('') + `</div>`;
+  }
+
+  // =========================================================================
+  // 9. HISTORICAL MAP VIEW (Leaflet + CartoDB Positron)
+  // =========================================================================
+  function initMainMap() {
+    if (!mainMap) {
+      mainMap = L.map('history-map').setView([46.8625, 103.8467], 5);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19
+      }).addTo(mainMap);
+      mainMarkersLayer = L.layerGroup().addTo(mainMap);
+    }
+    mainMarkersLayer.clearLayers();
+    for (const p of db.pins) {
+      if (Number.isNaN(Number(p.lat)) || Number.isNaN(Number(p.lng))) continue;
+      const html = `
+        <div class="popup-card">
+          ${p.image ? `<img src="${escHtml(p.image)}" alt="${escHtml(p.title)}">` : ''}
+          <h4>${escHtml(p.title)}</h4>
+          ${p.summary ? `<p>${escHtml(p.summary)}</p>` : ''}
+          ${p.articleSlug ? `<a class="btn btn-sm btn-primary" style="color:#fff;display:inline-block;text-decoration:none;" href="#article/${encodeURIComponent(p.articleSlug)}">Дэлгэрэнгүй унших</a>` : ''}
+        </div>
+      `;
+      L.marker([Number(p.lat), Number(p.lng)]).bindPopup(html).addTo(mainMarkersLayer);
+    }
+  }
+
+  // =========================================================================
+  // 10. COMMUNITY CHAT VIEW (Discord-Style + XSS Safe + Image Previews)
+  // =========================================================================
+  function formatMessageText(raw) {
+    const safe = escHtml(raw);
+    const imgUrls = [];
+    const linked = safe.replace(/(https?:\/\/[^\s<]+)/g, (url) => {
+      if (/\.(jpg|jpeg|png|webp|gif)(\?[^\s<]*)?$/i.test(url)) {
+        imgUrls.push(url);
+      }
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
+    });
+    const imgs = imgUrls.map(u => `<img class="chat-msg-img" src="${u}" alt="Зурвасын зураг" loading="lazy">`).join('');
+    return linked + imgs;
+  }
+
+  function renderChat() {
+    const chList = document.getElementById('channel-list');
+    const feed = document.getElementById('chat-feed');
+    const memList = document.getElementById('member-list');
+    const titleEl = document.getElementById('active-channel-title');
+    const descEl = document.getElementById('active-channel-desc');
+    const input = document.getElementById('chat-input');
+
+    if (!db.channels.length) {
+      chList.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:4px;">Суваг үүсээгүй байна.</div>`;
+      titleEl.textContent = '# Хэлэлцүүлэг';
+      descEl.textContent = '';
+      feed.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">💬</div>
+          <h3>Хэлэлцүүлгийн суваг хоосон байна</h3>
+          <p>Удирдлага суваг нээсний дараа хэрэглэгчид энд харилцах боломжтой.</p>
+        </div>
+      `;
+      input.disabled = true;
+      input.placeholder = 'Суваг байхгүй байна...';
+    } else {
+      if (!activeChannelId || !db.channels.find(c => c.id === activeChannelId)) {
+        activeChannelId = db.channels[0].id;
+      }
+      const ch = db.channels.find(c => c.id === activeChannelId);
+      chList.innerHTML = db.channels.map(c => `
+        <div class="channel-item ${c.id === activeChannelId ? 'active' : ''}" data-chid="${escHtml(c.id)}">
+          <span>#</span><span>${escHtml(c.name)}</span>
+        </div>
+      `).join('');
+      chList.querySelectorAll('.channel-item').forEach(el => {
+        el.onclick = () => { activeChannelId = el.dataset.chid; renderChat(); };
+      });
+
+      titleEl.textContent = `# ${ch.name}`;
+      descEl.textContent = ch.description || '';
+
+      const msgs = db.messages.filter(m => m.channelId === activeChannelId);
+      if (!msgs.length) {
+        feed.innerHTML = `<div class="empty-state" style="margin-top:24px;"><p>Энэ сувагт зурвас хараахан алга.</p></div>`;
+      } else {
+        feed.innerHTML = msgs.map(m => `
+          <div class="chat-msg">
+            <span class="avatar avatar-lg" style="background:${escHtml(m.color || '#3366cc')}">${escHtml(initials(m.username))}</span>
+            <div class="chat-msg-body">
+              <div class="chat-msg-meta">
+                <span class="chat-msg-user">${escHtml(m.username)}</span>
+                <span class="role-badge role-${escHtml(m.role)}">${escHtml(m.role)}</span>
+                <span class="chat-msg-time">${escHtml((m.createdAt || '').slice(0, 16).replace('T', ' '))}</span>
+                ${isAdmin() ? `<button type="button" class="btn btn-sm" data-delmsg="${escHtml(m.id)}" style="margin-left:auto;color:var(--danger);padding:1px 6px;">Устгах</button>` : ''}
+              </div>
+              <div class="chat-msg-text">${formatMessageText(m.text)}</div>
+            </div>
+          </div>
+        `).join('');
+        feed.querySelectorAll('[data-delmsg]').forEach(b => {
+          b.onclick = async () => { await deleteDocById('messages', b.dataset.delmsg); renderChat(); };
+        });
+        feed.scrollTop = feed.scrollHeight;
+      }
+
+      if (!currentUser) {
+        input.disabled = true;
+        input.placeholder = 'Зурвас илгээхийн тулд нэвтэрнэ үү...';
+      } else if (currentUser.banned || currentUser.muted) {
+        input.disabled = true;
+        input.placeholder = 'Таны бичих эрх хязгаарлагдсан байна.';
+      } else {
+        input.disabled = false;
+        input.placeholder = `#${ch.name} руу зурвас бичих...`;
+      }
+    }
+
+    // Right Member List grouped by Role
+    if (!db.users.length) {
+      memList.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">Бүртгэлтэй гишүүн алга.</div>`;
+    } else {
+      memList.innerHTML = ROLES.map(role => {
+        const group = db.users.filter(u => (u.role || 'Гишүүн') === role);
+        if (!group.length) return '';
+        return `
+          <div class="member-group-title">${escHtml(role)} — ${group.length}</div>
+          ${group.map(u => `
+            <div class="member-row">
+              <span class="avatar" style="background:${escHtml(u.color || '#3366cc')}">${escHtml(initials(u.username))}</span>
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(u.username)}</span>
+            </div>
+          `).join('')}
+        `;
+      }).join('');
+    }
+  }
+
+  function renderAll() {
+    renderAuthArea();
+    renderEncyclopedia();
+    renderTimeline();
+    if (mainMap) initMainMap();
+    renderChat();
+  }
+
+  // =========================================================================
+  // 11. GLOBAL LIVE SEARCH (Powered by C++ Wasm / JS Engine)
+  // =========================================================================
+  const searchInput = document.getElementById('global-search');
+  const searchBox = document.getElementById('search-results');
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim();
+    if (!q) { searchBox.classList.remove('open'); return; }
+    const hits = Engine.search(db.articles, q).slice(0, 8);
+    if (!hits.length) {
+      searchBox.innerHTML = `<div style="padding:10px 12px;font-size:12.5px;color:var(--text-muted);">Илэрц олдсонгүй.</div>`;
+    } else {
+      searchBox.innerHTML = hits.map(h => {
+        const a = db.articles.find(x => x.id === h.id);
+        if (!a) return '';
+        return `
+          <div class="search-item" data-slug="${escHtml(a.slug)}">
+            <div class="search-item-title">${escHtml(a.title)}</div>
+            <div class="search-item-meta">
+              ${a.era ? `<span>${escHtml(a.era)}</span>` : ''}
+              ${a.year !== null && a.year !== undefined && a.year !== '' ? `<span>${formatYear(a.year)}</span>` : ''}
+              <span>Оноо: ${h.score}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      searchBox.querySelectorAll('.search-item').forEach(el => {
+        el.onclick = () => {
+          searchBox.classList.remove('open');
+          searchInput.value = '';
+          location.hash = `#article/${encodeURIComponent(el.dataset.slug)}`;
+        };
+      });
+    }
+    searchBox.classList.add('open');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-wrap')) searchBox.classList.remove('open');
+  });
+
+  // =========================================================================
+  // 12. 100% HIDDEN ADMIN SYSTEM (Ctrl+Shift+A OR Triple-Click Footer)
+  // =========================================================================
+  function triggerHiddenAdmin() {
+    if (isAdmin()) {
+      openAdminDashboard();
+    } else {
+      document.getElementById('admin-email').value = '';
+      document.getElementById('admin-password').value = '';
+      document.getElementById('admin-login-err').textContent = '';
+      openModal('modal-admin-login');
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+      e.preventDefault();
+      triggerHiddenAdmin();
+    }
+  });
+
+  let footerClicks = 0, footerTimer = null;
+  document.getElementById('footer-copy').addEventListener('click', () => {
+    footerClicks++;
+    clearTimeout(footerTimer);
+    if (footerClicks >= 3) {
+      footerClicks = 0;
+      triggerHiddenAdmin();
+    } else {
+      footerTimer = setTimeout(() => { footerClicks = 0; }, 600);
+    }
+  });
+
+  document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('admin-email').value.trim().toLowerCase();
+    const pass = document.getElementById('admin-password').value;
+    const errEl = document.getElementById('admin-login-err');
+    errEl.textContent = '';
+
+    try {
+      if (activeMode === 'firebase' && fb) {
+        const cred = await fb.authMod.signInWithEmailAndPassword(fb.auth, email, pass);
+        if (cred.user.email !== ADMIN_EMAIL) throw new Error('unauthorized');
+        currentUser = {
+          id: cred.user.uid, email, username: 'Админ', role: 'Админ', color: '#9b1c1c', bio: ''
+        };
+      } else if (activeMode === 'cpp') {
+        const pwHash = await sha256Hex(pass);
+        const user = await apiFetch('/users/login', {
+          method: 'POST', body: JSON.stringify({ email, passwordHash: pwHash })
+        });
+        if (user.role !== 'Админ') throw new Error('unauthorized');
+        currentUser = user;
+      } else {
+        const pwHash = await sha256Hex(pass);
+        if (email !== ADMIN_EMAIL || pwHash !== ADMIN_PASSWORD_HASH) {
+          throw new Error('invalid');
+        }
+        currentUser = {
+          id: 'admin-root',
+          username: 'Админ',
+          email: ADMIN_EMAIL,
+          role: 'Админ',
+          color: '#9b1c1c',
+          bio: 'MongolArchive ерөнхий удирдагч'
+        };
+      }
+      saveSession();
+      renderAll();
+      closeModal('modal-admin-login');
+      openAdminDashboard();
+      toast('Админ эрх баталгаажлаа.');
+    } catch (_) {
+      errEl.textContent = 'Имэйл эсвэл нууц үг буруу байна.';
+    }
+  });
+
+  // =========================================================================
+  // 13. ADMIN DASHBOARD LOGIC (6 Complete Tabs)
+  // =========================================================================
+  function openAdminDashboard() {
+    if (!isAdmin()) return;
+    populateAdminSelects();
+    renderAdminTables();
+    openModal('modal-admin');
+  }
+
+  document.querySelectorAll('.admin-tab').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.admin-pane').forEach(p => p.classList.toggle('active', p.id === `apane-${btn.dataset.atab}`));
+      if (btn.dataset.atab === 'pins') setTimeout(initPickerMap, 100);
+    };
+  });
+
+  function populateAdminSelects() {
+    const eraSel = document.getElementById('af-era');
+    eraSel.innerHTML = `<option value="">— Сонгох —</option>` +
+      db.eras.map(e => `<option value="${escHtml(e.name)}">${escHtml(e.name)}</option>`).join('');
+
+    const artOpts = `<option value="">— Сонгохгүй —</option>` +
+      db.articles.map(a => `<option value="${escHtml(a.id)}">${escHtml(a.title)}</option>`).join('');
+    document.getElementById('af-prev').innerHTML = artOpts;
+    document.getElementById('af-next').innerHTML = artOpts;
+
+    const pinArtSel = document.getElementById('pf-article');
+    pinArtSel.innerHTML = `<option value="">— Сонгохгүй —</option>` +
+      db.articles.map(a => `<option value="${escHtml(a.slug)}">${escHtml(a.title)}</option>`).join('');
+  }
+
+  function addKvRow(k = '', v = '') {
+    const wrap = document.getElementById('kv-builder');
+    const row = document.createElement('div');
+    row.className = 'kv-row';
+    row.innerHTML = `
+      <input type="text" class="form-control kv-k" placeholder="Түлхүүр (ж: Нийслэл)" value="${escHtml(k)}">
+      <input type="text" class="form-control kv-v" placeholder="Утга (ж: Хархорум)" value="${escHtml(v)}">
+      <button type="button" class="btn btn-sm" style="color:var(--danger);">✕</button>
+    `;
+    row.querySelector('button').onclick = () => row.remove();
+    wrap.appendChild(row);
+  }
+
+  document.getElementById('btn-add-kv').onclick = () => addKvRow();
+
+  function resetArticleForm() {
+    document.getElementById('admin-article-form').reset();
+    document.getElementById('af-id').value = '';
+    document.getElementById('kv-builder').innerHTML = '';
+    document.getElementById('af-preview').style.display = 'none';
+    document.getElementById('af-body').style.display = 'block';
+  }
+  document.getElementById('btn-art-new').onclick = resetArticleForm;
+
+  // Formatting Toolbar
+  document.querySelectorAll('[data-fmt]').forEach(btn => {
+    btn.onclick = () => {
+      const ta = document.getElementById('af-body');
+      const f = btn.dataset.fmt;
+      const start = ta.selectionStart, end = ta.selectionEnd;
+      const sel = ta.value.slice(start, end) || 'Текст';
+      const snippets = {
+        h2: `<h2>${sel}</h2>\n`,
+        h3: `<h3>${sel}</h3>\n`,
+        b: `<strong>${sel}</strong>`,
+        i: `<em>${sel}</em>`,
+        ul: `<ul>\n  <li>${sel}</li>\n</ul>\n`,
+        quote: `<blockquote>${sel}</blockquote>\n`,
+        img: `<figure>\n  <img src="https://..." alt="${sel}">\n  <figcaption>${sel}</figcaption>\n</figure>\n`,
+        wiki: `[[${sel}]]`,
+        ref: `[1]`
+      };
+      ta.setRangeText(snippets[f] || '', start, end, 'end');
+      ta.focus();
+    };
+  });
+
+  // Live Preview Toggle
+  document.getElementById('btn-toggle-preview').onclick = () => {
+    const ta = document.getElementById('af-body');
+    const pv = document.getElementById('af-preview');
+    if (pv.style.display === 'none') {
+      pv.innerHTML = processWikiLinks(ta.value);
+      pv.style.display = 'block';
+      ta.style.display = 'none';
+    } else {
+      pv.style.display = 'none';
+      ta.style.display = 'block';
+    }
+  };
+
+  document.getElementById('admin-article-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('af-id').value || uid('art');
+    const title = document.getElementById('af-title').value.trim();
+    const yearRaw = document.getElementById('af-year').value.trim();
+    const kvRows = Array.from(document.querySelectorAll('#kv-builder .kv-row')).map(r => ({
+      k: r.querySelector('.kv-k').value.trim(),
+      v: r.querySelector('.kv-v').value.trim()
+    })).filter(r => r.k || r.v);
+
+    const art = {
+      id,
+      slug: Engine.slugify(title),
+      title,
+      era: document.getElementById('af-era').value,
+      year: yearRaw === '' ? null : Number(yearRaw),
+      verticalScript: document.getElementById('af-vertical').value.trim(),
+      infoboxImage: document.getElementById('af-img').value.trim(),
+      infoboxCaption: document.getElementById('af-img-cap').value.trim(),
+      flagUrl: (document.getElementById('af-flag')?.value || '').trim(),
+      emblemUrl: (document.getElementById('af-emblem')?.value || '').trim(),
+      prevId: document.getElementById('af-prev').value,
+      nextId: document.getElementById('af-next').value,
+      kvRows,
+      body: document.getElementById('af-body').value,
+      references: document.getElementById('af-refs').value,
+      author: currentUser.username || 'Админ',
+      updatedAt: new Date().toISOString().slice(0, 10)
+    };
+    await persistDoc('articles', art);
+    resetArticleForm();
+    populateAdminSelects();
+    renderAdminTables();
+    renderAll();
+    toast('Нийтлэл хадгалагдлаа.');
+  });
+
+  // Era Form
+  document.getElementById('admin-era-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const era = {
+      id: document.getElementById('ef-id').value || uid('era'),
+      name: document.getElementById('ef-name').value.trim(),
+      order: Number(document.getElementById('ef-order').value || 0)
+    };
+    await persistDoc('eras', era);
+    e.target.reset();
+    document.getElementById('ef-id').value = '';
+    populateAdminSelects();
+    renderAdminTables();
+    renderEncyclopedia();
+    toast('Түүхэн үе хадгалагдлаа.');
+  });
+
+  // Interactive Leaflet Coordinate Picker
+  function initPickerMap() {
+    if (!pickerMap) {
+      pickerMap = L.map('picker-map').setView([46.8625, 103.8467], 5);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(pickerMap);
+      pickerMap.on('click', (ev) => {
+        const lat = ev.latlng.lat.toFixed(5);
+        const lng = ev.latlng.lng.toFixed(5);
+        document.getElementById('pf-lat').value = lat;
+        document.getElementById('pf-lng').value = lng;
+        if (pickerMarker) pickerMarker.setLatLng(ev.latlng);
+        else pickerMarker = L.marker(ev.latlng).addTo(pickerMap);
+      });
+    }
+    pickerMap.invalidateSize();
+  }
+
+  document.getElementById('admin-pin-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pin = {
+      id: document.getElementById('pf-id').value || uid('pin'),
+      title: document.getElementById('pf-title').value.trim(),
+      articleSlug: document.getElementById('pf-article').value,
+      lat: Number(document.getElementById('pf-lat').value),
+      lng: Number(document.getElementById('pf-lng').value),
+      image: document.getElementById('pf-img').value.trim(),
+      summary: document.getElementById('pf-summary').value.trim()
+    };
+    await persistDoc('pins', pin);
+    e.target.reset();
+    document.getElementById('pf-id').value = '';
+    renderAdminTables();
+    if (mainMap) initMainMap();
+    toast('Газрын зургийн цэг хадгалагдлаа.');
+  });
+
+  // Channel Form
+  document.getElementById('admin-channel-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const ch = {
+      id: uid('ch'),
+      name: document.getElementById('cf-name').value.trim().toLowerCase().replace(/\s+/g, '-'),
+      description: document.getElementById('cf-desc').value.trim(),
+      locked: false
+    };
+    await persistDoc('channels', ch);
+    e.target.reset();
+    renderAdminTables();
+    renderChat();
+    toast('Суваг үүслээ.');
+  });
+
+  // Backup Export / Import
+  document.getElementById('btn-export-json').onclick = () => {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `mongolarchive-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  document.getElementById('input-import-json').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        db = { ...emptyDB(), ...parsed };
+        if (activeMode === 'local') saveLocal();
+        renderAll();
+        populateAdminSelects();
+        renderAdminTables();
+        toast('Нөөцлөлт амжилттай сэргээгдлээ.');
+      } catch (_) {
+        toast('JSON файл буруу байна.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  function renderAdminTables() {
+    // Articles table
+    document.getElementById('admin-articles-table').innerHTML = `
+      <tr><th>Гарчиг</th><th>Түүхэн үе</th><th>Он</th><th>Үйлдэл</th></tr>
+      ${db.articles.map(a => `
+        <tr>
+          <td>${escHtml(a.title)}</td>
+          <td>${escHtml(a.era || '—')}</td>
+          <td>${formatYear(a.year) || '—'}</td>
+          <td>
+            <button type="button" class="btn btn-sm" data-eart="${escHtml(a.id)}">Засах</button>
+            <button type="button" class="btn btn-sm" style="color:var(--danger);" data-dart="${escHtml(a.id)}">Устгах</button>
+          </td>
+        </tr>
+      `).join('')}
+    `;
+    document.querySelectorAll('[data-eart]').forEach(b => {
+      b.onclick = () => {
+        const a = db.articles.find(x => x.id === b.dataset.eart);
+        if (!a) return;
+        document.getElementById('af-id').value = a.id;
+        document.getElementById('af-title').value = a.title || '';
+        document.getElementById('af-era').value = a.era || '';
+        document.getElementById('af-year').value = a.year ?? '';
+        document.getElementById('af-vertical').value = a.verticalScript || '';
+        document.getElementById('af-img').value = a.infoboxImage || '';
+        document.getElementById('af-img-cap').value = a.infoboxCaption || '';
+        if (document.getElementById('af-flag')) document.getElementById('af-flag').value = a.flagUrl || '';
+        if (document.getElementById('af-emblem')) document.getElementById('af-emblem').value = a.emblemUrl || '';
+        document.getElementById('af-prev').value = a.prevId || '';
+        document.getElementById('af-next').value = a.nextId || '';
+        document.getElementById('af-body').value = a.body || '';
+        document.getElementById('af-refs').value = a.references || '';
+        document.getElementById('kv-builder').innerHTML = '';
+        (a.kvRows || []).forEach(r => addKvRow(r.k, r.v));
+      };
+    });
+    document.querySelectorAll('[data-dart]').forEach(b => {
+      b.onclick = async () => { await deleteDocById('articles', b.dataset.dart); populateAdminSelects(); renderAdminTables(); renderAll(); };
+    });
+
+    // Eras table
+    document.getElementById('admin-eras-table').innerHTML = `
+      <tr><th>Нэр</th><th>Дараалал</th><th>Үйлдэл</th></tr>
+      ${db.eras.map(e => `
+        <tr>
+          <td>${escHtml(e.name)}</td>
+          <td>${e.order || 0}</td>
+          <td>
+            <button type="button" class="btn btn-sm" data-eera="${escHtml(e.id)}">Засах</button>
+            <button type="button" class="btn btn-sm" style="color:var(--danger);" data-dera="${escHtml(e.id)}">Устгах</button>
+          </td>
+        </tr>
+      `).join('')}
+    `;
+    document.querySelectorAll('[data-eera]').forEach(b => {
+      b.onclick = () => {
+        const er = db.eras.find(x => x.id === b.dataset.eera);
+        document.getElementById('ef-id').value = er.id;
+        document.getElementById('ef-name').value = er.name;
+        document.getElementById('ef-order').value = er.order || 0;
+      };
+    });
+    document.querySelectorAll('[data-dera]').forEach(b => {
+      b.onclick = async () => { await deleteDocById('eras', b.dataset.dera); populateAdminSelects(); renderAdminTables(); renderEncyclopedia(); };
+    });
+
+    // Pins table
+    document.getElementById('admin-pins-table').innerHTML = `
+      <tr><th>Газар</th><th>Координат</th><th>Үйлдэл</th></tr>
+      ${db.pins.map(p => `
+        <tr>
+          <td>${escHtml(p.title)}</td>
+          <td>${Number(p.lat).toFixed(4)}, ${Number(p.lng).toFixed(4)}</td>
+          <td>
+            <button type="button" class="btn btn-sm" data-epin="${escHtml(p.id)}">Засах</button>
+            <button type="button" class="btn btn-sm" style="color:var(--danger);" data-dpin="${escHtml(p.id)}">Устгах</button>
+          </td>
+        </tr>
+      `).join('')}
+    `;
+    document.querySelectorAll('[data-epin]').forEach(b => {
+      b.onclick = () => {
+        const p = db.pins.find(x => x.id === b.dataset.epin);
+        document.getElementById('pf-id').value = p.id;
+        document.getElementById('pf-title').value = p.title;
+        document.getElementById('pf-article').value = p.articleSlug || '';
+        document.getElementById('pf-lat').value = p.lat;
+        document.getElementById('pf-lng').value = p.lng;
+        document.getElementById('pf-img').value = p.image || '';
+        document.getElementById('pf-summary').value = p.summary || '';
+      };
+    });
+    document.querySelectorAll('[data-dpin]').forEach(b => {
+      b.onclick = async () => { await deleteDocById('pins', b.dataset.dpin); renderAdminTables(); if (mainMap) initMainMap(); };
+    });
+
+    // Channels & Messages tables
+    document.getElementById('admin-channels-table').innerHTML = `
+      <tr><th>Суваг</th><th>Тайлбар</th><th>Үйлдэл</th></tr>
+      ${db.channels.map(c => `
+        <tr>
+          <td>#${escHtml(c.name)}</td>
+          <td>${escHtml(c.description || '')}</td>
+          <td><button type="button" class="btn btn-sm" style="color:var(--danger);" data-dch="${escHtml(c.id)}">Устгах</button></td>
+        </tr>
+      `).join('')}
+    `;
+    document.querySelectorAll('[data-dch]').forEach(b => {
+      b.onclick = async () => { await deleteDocById('channels', b.dataset.dch); renderAdminTables(); renderChat(); };
+    });
+
+    document.getElementById('admin-messages-table').innerHTML = `
+      <tr><th>Хэрэглэгч</th><th>Зурвас</th><th>Үйлдэл</th></tr>
+      ${db.messages.slice(-20).reverse().map(m => `
+        <tr>
+          <td>${escHtml(m.username)}</td>
+          <td>${escHtml((m.text || '').slice(0, 60))}</td>
+          <td><button type="button" class="btn btn-sm" style="color:var(--danger);" data-dm="${escHtml(m.id)}">Устгах</button></td>
+        </tr>
+      `).join('')}
+    `;
+    document.querySelectorAll('[data-dm]').forEach(b => {
+      b.onclick = async () => { await deleteDocById('messages', b.dataset.dm); renderAdminTables(); renderChat(); };
+    });
+
+    // Users & Roles table
+    document.getElementById('admin-users-table').innerHTML = `
+      <tr><th>Хэрэглэгч</th><th>Цол</th><th>Төлөв</th><th>Үйлдэл</th></tr>
+      ${db.users.map(u => `
+        <tr>
+          <td>${escHtml(u.username)} <span style="font-size:11px;color:var(--text-muted);">(${escHtml(u.email)})</span></td>
+          <td>
+            <select class="form-control" style="padding:3px 6px;font-size:12px;" data-urole="${escHtml(u.id)}">
+              ${ROLES.map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${r}</option>`).join('')}
+            </select>
+          </td>
+          <td>${u.banned ? 'Ban' : u.muted ? 'Mute' : 'Идэвхтэй'}</td>
+          <td>
+            <button type="button" class="btn btn-sm" data-umute="${escHtml(u.id)}">${u.muted ? 'Unmute' : 'Mute'}</button>
+            <button type="button" class="btn btn-sm" style="color:var(--danger);" data-uban="${escHtml(u.id)}">${u.banned ? 'Unban' : 'Ban'}</button>
+          </td>
+        </tr>
+      `).join('')}
+    `;
+    document.querySelectorAll('[data-urole]').forEach(sel => {
+      sel.onchange = async () => {
+        const u = db.users.find(x => x.id === sel.dataset.urole);
+        if (!u) return;
+        u.role = sel.value;
+        await persistDoc('users', u);
+        renderChat();
+        toast('Цол шинэчлэгдлээ.');
+      };
+    });
+    document.querySelectorAll('[data-umute]').forEach(b => {
+      b.onclick = async () => {
+        const u = db.users.find(x => x.id === b.dataset.umute);
+        u.muted = !u.muted;
+        await persistDoc('users', u);
+        renderAdminTables();
+        renderChat();
+      };
+    });
+    document.querySelectorAll('[data-uban]').forEach(b => {
+      b.onclick = async () => {
+        const u = db.users.find(x => x.id === b.dataset.uban);
+        u.banned = !u.banned;
+        await persistDoc('users', u);
+        renderAdminTables();
+        renderChat();
+      };
+    });
+  }
+
+  // =========================================================================
+  // 14. EVENT LISTENERS (User Auth, Chat, Profile, Navigation)
+  // =========================================================================
+  document.getElementById('btn-mode-login').onclick = () => showAuthModal('login');
+  document.getElementById('btn-mode-register').onclick = () => showAuthModal('register');
+
+  document.getElementById('auth-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('auth-email').value.trim().toLowerCase();
+    const pass = document.getElementById('auth-password').value;
+    const username = document.getElementById('auth-username').value.trim();
+    const errEl = document.getElementById('auth-error');
+    errEl.textContent = '';
+
+    try {
+      const pwHash = await sha256Hex(pass);
+      if (authMode === 'register') {
+        if (!username) { errEl.textContent = 'Нэрээ оруулна уу.'; return; }
+        let userId = uid('usr');
+        if (activeMode === 'firebase' && fb) {
+          const cred = await fb.authMod.createUserWithEmailAndPassword(fb.auth, email, pass);
+          userId = cred.user.uid;
+        }
+        const newUser = {
+          id: userId, username, email, passwordHash: activeMode === 'firebase' ? '' : pwHash,
+          role: 'Гишүүн', color: '#3366cc', bio: '', muted: false, banned: false
+        };
+        await persistDoc('users', newUser);
+        currentUser = { ...newUser };
+        delete currentUser.passwordHash;
+      } else {
+        if (activeMode === 'firebase' && fb) {
+          const cred = await fb.authMod.signInWithEmailAndPassword(fb.auth, email, pass);
+          const existing = db.users.find(u => u.id === cred.user.uid);
+          currentUser = existing || { id: cred.user.uid, email, username: email.split('@')[0], role: email === ADMIN_EMAIL ? 'Админ' : 'Гишүүн', color: '#3366cc', bio: '' };
+        } else if (activeMode === 'cpp') {
+          currentUser = await apiFetch('/users/login', { method: 'POST', body: JSON.stringify({ email, passwordHash: pwHash }) });
+        } else {
+          const u = db.users.find(x => x.email === email && x.passwordHash === pwHash);
+          if (!u) { errEl.textContent = 'Имэйл эсвэл нууц үг буруу байна.'; return; }
+          currentUser = { ...u };
+          delete currentUser.passwordHash;
+        }
+      }
+      saveSession();
+      closeModal('modal-auth');
+      renderAll();
+      toast('Тавтай морил, ' + currentUser.username + '!');
+    } catch (err) {
+      errEl.textContent = 'Алдаа гарлаа. Мэдээллээ шалгана уу.';
+    }
+  });
+
+  document.getElementById('profile-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!currentUser) return;
+    currentUser.color = document.getElementById('prof-color').value;
+    currentUser.bio = document.getElementById('prof-bio').value.trim();
+    const u = db.users.find(x => x.id === currentUser.id);
+    if (u) {
+      u.color = currentUser.color;
+      u.bio = currentUser.bio;
+      await persistDoc('users', u);
+    }
+    saveSession();
+    closeModal('modal-profile');
+    renderAll();
+    toast('Профайл шинэчлэгдлээ.');
+  });
+
+  document.getElementById('btn-logout').onclick = async () => {
+    if (activeMode === 'firebase' && fb) await fb.authMod.signOut(fb.auth);
+    currentUser = null;
+    saveSession();
+    closeModal('modal-profile');
+    renderAll();
+  };
+
+  document.getElementById('chat-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!currentUser || currentUser.muted || currentUser.banned || !activeChannelId) return;
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    const msg = {
+      id: uid('msg'),
+      channelId: activeChannelId,
+      userId: currentUser.id,
+      username: currentUser.username,
+      role: currentUser.role || 'Гишүүн',
+      color: currentUser.color || '#3366cc',
+      text,
+      createdAt: new Date().toISOString()
+    };
+    input.value = '';
+    await persistDoc('messages', msg);
+    renderChat();
+  });
+
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.onclick = () => switchView(btn.dataset.view);
+  });
+
+  document.getElementById('brand-home').onclick = () => {
+    activeEraFilter = null;
+    activeArticleSlug = null;
+    switchView('encyclopedia');
+  };
+
+  document.getElementById('btn-hamburger').onclick = () => {
+    const active = document.querySelector('.view-section.active')?.id;
+    if (active === 'view-encyclopedia') document.getElementById('wiki-sidebar').classList.toggle('drawer-open');
+    else if (active === 'view-chat') document.getElementById('chat-sidebar').classList.toggle('drawer-open');
+    else document.getElementById('nav-tabs').classList.toggle('mobile-open');
+  };
+
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.onclick = () => closeModal(btn.dataset.close);
+  });
+
+  window.addEventListener('hashchange', handleHash);
+
+  // Нийтлэлийн карт / WikiLink дээр дарахад hash ижил байсан ч шууд нээх
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#article/"]');
+    if (!link) return;
+    const raw = (link.getAttribute('href') || '').slice(9);
+    if (!raw) return;
+    e.preventDefault();
+    activeArticleSlug = decodeURIComponent(raw);
+    if (location.hash !== `#article/${raw}`) location.hash = `#article/${raw}`;
+    switchView('encyclopedia', false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Boot Application
+  (async () => {
+    await Engine.init();
+    await initStorage();
+    renderAll();
+    handleHash();
+  })();
+})();
+</script>
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+<button class="btn-top" id="btn-top" aria-label="Дээш">↑</button>
+
+<script>
+  (() => {
+  // 1. Dark Mode Toggle (saved in localStorage)
+  const authArea = document.getElementById('auth-area');
+  const themeBtn = document.createElement('button');
+  themeBtn.type = 'button';
+  themeBtn.className = 'theme-toggle';
+  themeBtn.title = 'Гэрэл / Харанхуй горим';
+  const applyTheme = (t) => {
+    document.documentElement.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('mongolarchive_theme', t);
+  };
+  applyTheme(localStorage.getItem('mongolarchive_theme') || 'light');
+  themeBtn.onclick = () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  };
+  authArea?.parentNode?.insertBefore(themeBtn, authArea);
+
+  // 2. Mobile Drawer Backdrop (tap outside to close)
+  const backdrop = document.getElementById('drawer-backdrop');
+  const closeDrawers = () => {
+    document.getElementById('wiki-sidebar')?.classList.remove('drawer-open');
+    document.getElementById('chat-sidebar')?.classList.remove('drawer-open');
+    backdrop?.classList.remove('open');
+  };
+  document.getElementById('btn-hamburger')?.addEventListener('click', () => {
+    setTimeout(() => {
+      const open =
+        document.getElementById('wiki-sidebar')?.classList.contains('drawer-open') ||
+        document.getElementById('chat-sidebar')?.classList.contains('drawer-open');
+      backdrop?.classList.toggle('open', !!open);
+    }, 0);
+  });
+  backdrop?.addEventListener('click', closeDrawers);
+  document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', closeDrawers));
+
+  // 3. Mobile Hidden Admin Trigger: Triple-tap the M logo
+  let logoTaps = 0, logoTimer = null;
+  document.querySelector('.brand-mark')?.addEventListener('click', (e) => {
+    logoTaps++;
+    clearTimeout(logoTimer);
+    if (logoTaps >= 3) {
+      e.stopPropagation();
+      logoTaps = 0;
+      document.dispatchEvent(new KeyboardEvent('keydown', { ctrlKey: true, shiftKey: true, key: 'A' }));
+    } else {
+      logoTimer = setTimeout(() => { logoTaps = 0; }, 550);
+    }
+  });
+
+  // 4. Image Lightbox (click/tap any article, infobox, or chat image)
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest('.article-body img, .infobox-img-wrap img, .chat-msg-img');
+    if (img && img.src) {
+      lbImg.src = img.src;
+      lb.classList.add('open');
+    }
+  });
+  lb?.addEventListener('click', () => lb.classList.remove('open'));
+
+  // 5. Keyboard Shortcuts ('/' focus search, 'Escape' close modals/lightbox)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) {
+      e.preventDefault();
+      document.getElementById('global-search')?.focus();
+    }
+    if (e.key === 'Escape') {
+      lb?.classList.remove('open');
+      closeDrawers();
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+    }
+  });
+
+  // 6. Back-to-Top Button
+  const btnTop = document.getElementById('btn-top');
+  window.addEventListener('scroll', () => {
+    btnTop?.classList.toggle('show', window.scrollY > 320);
+  }, { passive: true });
+  btnTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // 7. Dynamic Browser Tab Title on Hash Navigation
+  const updateTitle = () => {
+    const h1 = document.querySelector('#article-main .article-title');
+    document.title = h1 && location.hash.startsWith('#article/') && location.hash.length > 9
+      ? `${h1.textContent} — MongolArchive`
+      : 'MongolArchive — Монголын Түүхийн Нэвтэрхий Толь';
+  };
+  window.addEventListener('hashchange', () => setTimeout(updateTitle, 60));
+})();
+// 8. Mobile Chat Members Drawer Button (👥)
+  const chatHeader = document.querySelector('.chat-header');
+  const membersDrawer = document.getElementById('chat-members');
+  if (chatHeader && membersDrawer && !document.getElementById('btn-members-toggle')) {
+    const mBtn = document.createElement('button');
+    mBtn.type = 'button';
+    mBtn.id = 'btn-members-toggle';
+    mBtn.className = 'btn-members-toggle';
+    mBtn.textContent = '👥';
+    mBtn.title = 'Гишүүд';
+    mBtn.onclick = () => {
+      const opening = !membersDrawer.classList.contains('drawer-open');
+      closeDrawers();
+      membersDrawer.classList.toggle('drawer-open', opening);
+      backdrop?.classList.toggle('open', opening);
+    };
+    chatHeader.appendChild(mBtn);
+  }
+  const _origClose = closeDrawers;
+  backdrop?.addEventListener('click', () => membersDrawer?.classList.remove('drawer-open'));
+
+  // 9. Touch Swipe Gestures (Edge-swipe right opens drawer, swipe left closes)
+  let touchStartX = 0, touchStartY = 0;
+  document.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (window.innerWidth > 768) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+    if (dy > 55) return; // ignore vertical scrolling
+    const activeView = document.querySelector('.view-section.active')?.id;
+
+    // Swipe right from left edge -> open drawer
+    if (touchStartX < 36 && dx > 65) {
+      if (activeView === 'view-encyclopedia') {
+        document.getElementById('wiki-sidebar')?.classList.add('drawer-open');
+        backdrop?.classList.add('open');
+      } else if (activeView === 'view-chat') {
+        document.getElementById('chat-sidebar')?.classList.add('drawer-open');
+        backdrop?.classList.add('open');
+      }
+    }
+    // Swipe left -> close left drawer
+    if (dx < -65) {
+      _origClose();
+    }
+    // Swipe right -> close right members drawer
+    if (dx > 65 && membersDrawer?.classList.contains('drawer-open')) {
+      membersDrawer.classList.remove('drawer-open');
+      backdrop?.classList.remove('open');
+    }
+  }, { passive: true });
+
+  // 10. Subtle Haptic Feedback on Bottom Nav Taps (supported phones)
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      if (navigator.vibrate) navigator.vibrate(10);
+    });
+  });
+</script>
+
+<script>
+(function() {
+  function printArticleAsPdf() {
+    const root = document.documentElement;
+    const prevTheme = root.getAttribute('data-theme');
+    if (prevTheme === 'dark') root.setAttribute('data-theme', 'light');
+    const restore = () => {
+      if (prevTheme) root.setAttribute('data-theme', prevTheme);
+      window.removeEventListener('afterprint', restore);
+    };
+    window.addEventListener('afterprint', restore);
+    setTimeout(() => window.print(), 60);
+  }
+  function attachPdfButton() {
+    const box = document.getElementById('article-infobox');
+    if (!box || box.style.display === 'none' || !box.innerHTML.trim()) return;
+    if (box.querySelector('.pdf-print-btn')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pdf-print-btn';
+    btn.innerHTML = 'PDF / Хэвлэх';
+    btn.addEventListener('click', printArticleAsPdf);
+    box.appendChild(btn);
+  }
+  const observer = new MutationObserver(attachPdfButton);
+  document.addEventListener('DOMContentLoaded', () => {
+    const box = document.getElementById('article-infobox');
+    if (box) observer.observe(box, { childList: true, attributes: true, attributeFilter: ['style'] });
+    attachPdfButton();
+  });
+})();
+</script>
+
+
+<script>
+(function() {
+  function escAttr(v) {
+    return String(v || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function setGalleryStatus(msg, isErr) {
+    let el = document.getElementById('af-gallery-status');
+    if (!el) {
+      const box = document.getElementById('af-gallery-builder');
+      if (!box) return;
+      el = document.createElement('div');
+      el.id = 'af-gallery-status';
+      el.style.cssText = 'font-size:12px;margin-top:6px;font-weight:600;';
+      box.appendChild(el);
+    }
+    el.style.color = isErr ? '#dc2626' : '#16a34a';
+    el.textContent = msg;
+  }
+  function addGalleryRow(url, cap) {
+    const rows = document.getElementById('af-gallery-rows');
+    if (!rows) return;
+    const row = document.createElement('div');
+    row.className = 'gallery-builder-row';
+    row.innerHTML =
+      '<div><label>Зургийн URL (https://...)</label><input type="url" class="gb-url" placeholder="https://upload.wikimedia.org/..." value="' + escAttr(url) + '"></div>' +
+      '<div><label>Зургийн тайлбар</label><input type="text" class="gb-cap" placeholder="Тайлбар бичих..." value="' + escAttr(cap) + '"></div>' +
+      '<button type="button" class="gb-del" title="Устгах" style="padding:7px 10px;cursor:pointer;">x</button>';
+    row.querySelector('.gb-del').addEventListener('click', function() { row.remove(); });
+    rows.appendChild(row);
+  }
+  function findBodyTextarea() {
+    return document.getElementById('af-body');
+  }
+  function insertGalleryHtml() {
+    const rows = Array.from(document.querySelectorAll('#af-gallery-rows .gallery-builder-row'));
+    const items = rows.map(function(r) {
+      return {
+        url: r.querySelector('.gb-url').value.trim().replace(/(upload\.wikimedia\.org\/[^?]+)\?.*$/i, '$1'),
+        cap: r.querySelector('.gb-cap').value.trim()
+      };
+    }).filter(function(it) { return it.url; });
+
+    if (!items.length) {
+      setGalleryStatus('Эхлээд дор хаяж нэг зургийн URL оруулна уу.', true);
+      return;
+    }
+    var bad = items.find(function(it) { return !/^https?:\/\//i.test(it.url); });
+    if (bad) {
+      setGalleryStatus('Алдаа: Зургийн URL нь заавал https://...-ээр эхлэх ёстой! (Тайлбар талбартай андуурагдсан байна)', true);
+      return;
+    }
+
+    const NL = String.fromCharCode(10);
+    const figures = items.map(function(it) {
+      return '  <figure>' + NL +
+        '    <img src="' + escAttr(it.url) + '" alt="' + escAttr(it.cap) + '">' + NL +
+        (it.cap ? '    <figcaption>' + escAttr(it.cap) + '</figcaption>' + NL : '') +
+        '  </figure>';
+    }).join(NL);
+
+    const ta = findBodyTextarea();
+    if (!ta) {
+      setGalleryStatus('Нийтлэлийн агуулгын талбар олдсонгүй.', true);
+      return;
+    }
+
+    const marker = '<div class="article-gallery">';
+    const startIdx = ta.value.indexOf(marker);
+    if (startIdx !== -1) {
+      const closeIdx = ta.value.indexOf('</div>', startIdx + marker.length);
+      if (closeIdx !== -1) {
+        ta.value = ta.value.slice(0, closeIdx) + figures + NL + ta.value.slice(closeIdx);
+      } else {
+        ta.value = ta.value + NL + figures + NL + '</div>' + NL;
+      }
+    } else {
+      ta.value = ta.value + NL + '<h2>Зургийн цомог</h2>' + NL + '<div class="article-gallery">' + NL + figures + NL + '</div>' + NL;
+    }
+
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+    ta.dispatchEvent(new Event('change', { bubbles: true }));
+
+    const total = (ta.value.match(/<figure>/g) || []).length;
+    setGalleryStatus('Амжилттай! Нийт ' + total + ' зураг цомогт орлоо (хадгалах товчоо дараарай).', false);
+    if (typeof toast === 'function') toast('Нийт ' + total + ' зураг цомогт орлоо.');
+
+    document.getElementById('af-gallery-rows').innerHTML = '';
+    addGalleryRow('', '');
+  }
+  function initGallery() {
+    const addBtn = document.getElementById('af-gallery-add-btn');
+    const insBtn = document.getElementById('af-gallery-insert-btn');
+    if (addBtn && !addBtn.dataset.bound) {
+      addBtn.dataset.bound = '1';
+      addBtn.addEventListener('click', function() { addGalleryRow('', ''); });
+    }
+    if (insBtn && !insBtn.dataset.bound) {
+      insBtn.dataset.bound = '1';
+      insBtn.addEventListener('click', insertGalleryHtml);
+    }
+    if (document.getElementById('af-gallery-rows') && !document.querySelector('#af-gallery-rows .gallery-builder-row')) {
+      addGalleryRow('', '');
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGallery);
+  } else {
+    initGallery();
+  }
+})();
+</script>
+
+
+<script>
+(function() {
+  var dragRow = null;
+  function clearIndicators(container) {
+    Array.from(container.children).forEach(function(el) {
+      el.classList.remove('kv-drop-above', 'kv-drop-below');
+    });
+  }
+  function decorateRow(row, container) {
+    if (row.dataset.dndReady) return;
+    row.dataset.dndReady = '1';
+    row.setAttribute('draggable', 'true');
+
+    var handle = document.createElement('span');
+    handle.className = 'kv-drag-handle';
+    handle.title = 'Дээш доош чирж зөөх';
+    handle.textContent = '⋮⋮';
+
+    var upBtn = document.createElement('button');
+    upBtn.type = 'button';
+    upBtn.className = 'kv-move-btn';
+    upBtn.title = 'Дээш';
+    upBtn.textContent = '↑';
+    upBtn.addEventListener('click', function() {
+      var prev = row.previousElementSibling;
+      if (prev) container.insertBefore(row, prev);
+    });
+
+    var downBtn = document.createElement('button');
+    downBtn.type = 'button';
+    downBtn.className = 'kv-move-btn';
+    downBtn.title = 'Доош';
+    downBtn.textContent = '↓';
+    downBtn.addEventListener('click', function() {
+      var next = row.nextElementSibling;
+      if (next) container.insertBefore(next, row);
+    });
+
+    row.insertBefore(handle, row.firstChild);
+    row.appendChild(upBtn);
+    row.appendChild(downBtn);
+
+    row.addEventListener('dragstart', function(e) {
+      dragRow = row;
+      row.classList.add('kv-dragging');
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', '');
+      }
+    });
+    row.addEventListener('dragend', function() {
+      row.classList.remove('kv-dragging');
+      clearIndicators(container);
+      dragRow = null;
+    });
+    row.addEventListener('dragover', function(e) {
+      if (!dragRow || dragRow === row) return;
+      e.preventDefault();
+      var rect = row.getBoundingClientRect();
+      var isBelow = (e.clientY - rect.top) > rect.height / 2;
+      clearIndicators(container);
+      row.classList.add(isBelow ? 'kv-drop-below' : 'kv-drop-above');
+    });
+    row.addEventListener('drop', function(e) {
+      if (!dragRow || dragRow === row) return;
+      e.preventDefault();
+      var rect = row.getBoundingClientRect();
+      var isBelow = (e.clientY - rect.top) > rect.height / 2;
+      clearIndicators(container);
+      if (isBelow) {
+        container.insertBefore(dragRow, row.nextElementSibling);
+      } else {
+        container.insertBefore(dragRow, row);
+      }
+    });
+  }
+  function scanKv() {
+    var container = document.getElementById('kv-builder');
+    if (!container) return;
+    Array.from(container.children).forEach(function(row) {
+      decorateRow(row, container);
+    });
+  }
+  function initKvDnd() {
+    var container = document.getElementById('kv-builder');
+    if (!container) return;
+    scanKv();
+    var obs = new MutationObserver(scanKv);
+    obs.observe(container, { childList: true });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initKvDnd);
+  } else {
+    initKvDnd();
+  }
+})();
+</script>
+
+<div id="google_translate_element" style="display:none;"></div>
+<script>
+function googleTranslateElementInit() {
+  if (typeof google !== 'undefined' && google.translate) {
+    new google.translate.TranslateElement({
+      pageLanguage: 'mn',
+      includedLanguages: 'en,zh-CN,ru,kk,sk,hu',
+      autoDisplay: false
+    }, 'google_translate_element');
+  }
+}
+(function() {
+  var langs = [
+    { code: 'mn', gt: '', label: 'MN - Монгол' },
+    { code: 'en', gt: 'en', label: 'EN - English' },
+    { code: 'zh', gt: 'zh-CN', label: 'ZH - 中文' },
+    { code: 'ru', gt: 'ru', label: 'RU - Русский' },
+    { code: 'kk', gt: 'kk', label: 'KK - Қазақша' },
+    { code: 'sk', gt: 'sk', label: 'SK - Slovenčina' },
+    { code: 'hu', gt: 'hu', label: 'HU - Magyar' }
+  ];
+
+  function getLang() {
+    var v = localStorage.getItem('ma_lang') || 'mn';
+    return langs.some(function(l) { return l.code === v; }) ? v : 'mn';
+  }
+
+  function setGoogTransCookie(gtCode) {
+    var host = location.hostname;
+    if (!gtCode) {
+      document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      document.cookie = 'googtrans=; path=/; domain=' + host + '; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      document.cookie = 'googtrans=; path=/; domain=.' + host + '; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    } else {
+      document.cookie = 'googtrans=/mn/' + gtCode + '; path=/';
+      document.cookie = 'googtrans=/mn/' + gtCode + '; path=/; domain=' + host;
+    }
+  }
+
+  function triggerGoogleTranslate(gtCode, attempt) {
+    attempt = attempt || 0;
+    var combo = document.querySelector('.goog-te-combo');
+    if (combo) {
+      combo.value = gtCode;
+      combo.dispatchEvent(new Event('change'));
+      return;
+    }
+    if (attempt < 25) {
+      setTimeout(function() { triggerGoogleTranslate(gtCode, attempt + 1); }, 250);
+    }
+  }
+
+  function applyLang(langCode, userTriggered) {
+    var entry = langs.find(function(l) { return l.code === langCode; }) || langs[0];
+    localStorage.setItem('ma_lang', entry.code);
+
+    var sel = document.getElementById('ma-lang-select');
+    if (sel && sel.value !== entry.code) sel.value = entry.code;
+
+    if (entry.code === 'mn') {
+      setGoogTransCookie('');
+      if (userTriggered) {
+        location.reload();
+      }
+      return;
+    }
+
+    setGoogTransCookie(entry.gt);
+    triggerGoogleTranslate(entry.gt, 0);
+  }
+
+  function loadGoogleTranslateScript() {
+    if (document.getElementById('ma-gt-script')) return;
+    var sc = document.createElement('script');
+    sc.id = 'ma-gt-script';
+    sc.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    sc.async = true;
+    document.head.appendChild(sc);
+  }
+
+  function initLang() {
+    if (document.getElementById('ma-lang-wrap')) return;
+
+    var wrap = document.createElement('div');
+    wrap.id = 'ma-lang-wrap';
+    wrap.className = 'lang-toggle-wrap notranslate';
+    wrap.setAttribute('translate', 'no');
+
+    var sel = document.createElement('select');
+    sel.id = 'ma-lang-select';
+    sel.className = 'notranslate';
+    sel.setAttribute('translate', 'no');
+    sel.title = 'Language / Хэл сонгох';
+
+    langs.forEach(function(l) {
+      var opt = document.createElement('option');
+      opt.value = l.code;
+      opt.textContent = l.label;
+      opt.className = 'notranslate';
+      sel.appendChild(opt);
+    });
+
+    sel.addEventListener('change', function() {
+      applyLang(sel.value, true);
+    });
+
+    wrap.appendChild(sel);
+    document.body.appendChild(wrap);
+
+    // Protect brand logo/pills from awkward translation
+    document.querySelectorAll('.brand, .engine-pill, .status-pill').forEach(function(el) {
+      el.classList.add('notranslate');
+      el.setAttribute('translate', 'no');
+    });
+
+    var current = getLang();
+    sel.value = current;
+    loadGoogleTranslateScript();
+    if (current !== 'mn') {
+      applyLang(current, false);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLang);
+  } else {
+    initLang();
+  }
+})();
+</script>
+
+<script>
+(function() {
+  var pendingMedia = null;
+  var nsfwRegex = /(18\+|\bnsfw\b|\bporn\b|\bxxx\b|\bsex\b|\bnude\b|\bnudes\b|\bhentai\b|onlyfans|pornhub|xvideos|xnxx|xhamster|redtube|порно|секс|нүцгэн|садар|самуун|завхай)/i;
+
+  function getYouTubeEmbed(url) {
+    if (!url) return null;
+    var m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{6,})/i);
+    return m ? 'https://www.youtube.com/embed/' + m[1] : null;
+  }
+
+  function compressImage(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var img = new Image();
+      img.onload = function() {
+        var maxW = 920;
+        var w = img.width, h = img.height;
+        if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+        var canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        cb(canvas.toDataURL('image/jpeg', 0.76));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function showPreview(label) {
+    var chip = document.getElementById('insta-preview-chip');
+    if (!chip) return;
+    chip.style.display = 'flex';
+    chip.querySelector('span').textContent = label;
+  }
+
+  function clearPending() {
+    pendingMedia = null;
+    var chip = document.getElementById('insta-preview-chip');
+    var urlInp = document.getElementById('insta-media-url');
+    if (chip) chip.style.display = 'none';
+    if (urlInp) { urlInp.value = ''; urlInp.style.display = 'none'; }
+  }
+
+  function mountComposerToolbar() {
+    var form = document.getElementById('chat-form');
+    if (!form || document.getElementById('insta-composer-wrap')) return;
+
+    var wrap = document.createElement('div');
+    wrap.id = 'insta-composer-wrap';
+    wrap.className = 'insta-composer-wrap';
+    wrap.innerHTML =
+      '<div class="insta-toolbar">' +
+        '<button type="button" class="insta-tool-btn" id="insta-btn-img">Зураг</button>' +
+        '<button type="button" class="insta-tool-btn" id="insta-btn-vid">Бичлэг (URL)</button>' +
+        '<button type="button" class="insta-tool-btn" id="insta-btn-file">Файл</button>' +
+        '<input type="file" id="insta-file-input" style="display:none;">' +
+      '</div>' +
+      '<input type="url" id="insta-media-url" class="insta-url-input" placeholder="Зураг / MP4 / YouTube бичлэгийн URL оруулах...">' +
+      '<div class="insta-preview-chip" id="insta-preview-chip"><span></span><button type="button" id="insta-clear-media">x</button></div>';
+
+    form.parentNode.insertBefore(wrap, form);
+
+    var fileInput = document.getElementById('insta-file-input');
+    var urlInput = document.getElementById('insta-media-url');
+
+    document.getElementById('insta-btn-img').addEventListener('click', function() {
+      fileInput.accept = 'image/*';
+      fileInput.click();
+    });
+    document.getElementById('insta-btn-vid').addEventListener('click', function() {
+      urlInput.style.display = urlInput.style.display === 'block' ? 'none' : 'block';
+      urlInput.focus();
+    });
+    document.getElementById('insta-btn-file').addEventListener('click', function() {
+      fileInput.accept = '.pdf,.doc,.docx,.txt,.zip,.ppt,.pptx,.xls,.xlsx,video/mp4,video/webm';
+      fileInput.click();
+    });
+    document.getElementById('insta-clear-media').addEventListener('click', clearPending);
+
+    fileInput.addEventListener('change', function() {
+      var file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (nsfwRegex.test(file.name)) {
+        fileInput.value = '';
+        return;
+      }
+      if (file.type.indexOf('image/') === 0) {
+        compressImage(file, function(dataUrl) {
+          pendingMedia = { url: dataUrl, type: 'image', name: file.name };
+          showPreview('Зураг бэлэн: ' + file.name);
+        });
+      } else if (file.size > 650000) {
+        alert('Файл 650KB-аас том байна. Том бичлэг/файлыг Google Drive эсвэл YouTube URL-аар оруулна уу.');
+      } else {
+        var r = new FileReader();
+        r.onload = function(ev) {
+          var t = file.type.indexOf('video/') === 0 ? 'video' : 'file';
+          pendingMedia = { url: ev.target.result, type: t, name: file.name };
+          showPreview((t === 'video' ? 'Бичлэг бэлэн: ' : 'Файл бэлэн: ') + file.name);
+        };
+        r.readAsDataURL(file);
+      }
+      fileInput.value = '';
+    });
+
+    form.addEventListener('submit', async function(e) {
+      var urlVal = (urlInput.value || '').trim();
+      var input = document.getElementById('chat-input');
+      var text = (input ? input.value : '').trim();
+      var fname = pendingMedia ? (pendingMedia.name || '') : '';
+      if (nsfwRegex.test(text + ' ' + urlVal + ' ' + fname)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        clearPending();
+        if (urlInput) urlInput.value = '';
+        return;
+      }
+      if (!pendingMedia && !urlVal) return;
+
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (typeof currentUser === 'undefined' || !currentUser || currentUser.muted || currentUser.banned || !activeChannelId) return;
+
+      var media = pendingMedia;
+      if (!media && urlVal) {
+        var yt = getYouTubeEmbed(urlVal);
+        if (yt) media = { url: yt, type: 'youtube', name: 'YouTube' };
+        else if (/\.(mp4|webm|mov)(\?|$)/i.test(urlVal)) media = { url: urlVal, type: 'video', name: 'Video' };
+        else media = { url: urlVal, type: 'image', name: 'Image' };
+      }
+
+      var msg = {
+        id: typeof uid === 'function' ? uid('msg') : ('msg_' + Date.now()),
+        channelId: activeChannelId,
+        userId: currentUser.id,
+        username: currentUser.username,
+        role: currentUser.role || 'Гишүүн',
+        color: currentUser.color || '#0a84ff',
+        text: text,
+        mediaUrl: media ? media.url : '',
+        mediaType: media ? media.type : '',
+        fileName: media ? media.name : '',
+        isNsfw: false,
+        createdAt: new Date().toISOString()
+      };
+
+      if (input) input.value = '';
+      clearPending();
+      if (typeof persistDoc === 'function') { try { await persistDoc('messages', msg); } catch (err) { console.error(err); alert('Зураг/зурвас илгээхэд алдаа гарлаа: ' + (err && err.message ? err.message : err)); return; } }
+      if (typeof renderChat === 'function') renderChat();
+    }, true);
+  }
+
+  function enhanceFeed() {
+    var feed = document.getElementById('chat-feed');
+    if (!feed || typeof db === 'undefined' || !db.messages || typeof activeChannelId === 'undefined') return;
+    var msgs = db.messages.filter(function(m) {
+      return m.channelId === activeChannelId && !m.isNsfw && !nsfwRegex.test((m.text || '') + ' ' + (m.fileName || '') + ' ' + ((m.mediaUrl && m.mediaUrl.indexOf('data:') !== 0) ? m.mediaUrl : ''));
+    });
+    if (!msgs.length) return;
+
+    var likesMap = {};
+    try { likesMap = JSON.parse(localStorage.getItem('ma_insta_likes') || '{}'); } catch (_) {}
+
+    feed.innerHTML = msgs.slice().reverse().map(function(m) {
+      var letter = (m.username || '?').charAt(0).toUpperCase();
+      var timeStr = (m.createdAt || '').slice(0, 16).replace('T', ' ');
+      var liked = !!likesMap[m.id];
+
+      var mediaHtml = '';
+      if (m.mediaUrl) {
+        if (m.mediaType === 'youtube') {
+          mediaHtml = '<div class="insta-media"><iframe src="' + m.mediaUrl + '" allowfullscreen style="aspect-ratio:16/9;"></iframe></div>';
+        } else if (m.mediaType === 'video') {
+          mediaHtml = '<div class="insta-media"><video src="' + m.mediaUrl + '" controls playsinline></video></div>';
+        } else if (m.mediaType === 'file') {
+          mediaHtml = '<div class="insta-file"><span>Файл: ' + String(m.fileName || 'Файл').replace(/</g,'&lt;') + '</span>' +
+            '<a href="' + m.mediaUrl + '" download="' + String(m.fileName || 'file').replace(/"/g,'') + '">Татах</a></div>';
+        } else {
+          mediaHtml = '<div class="insta-media"><img src="' + m.mediaUrl + '" alt="Community photo" loading="lazy"></div>';
+        }
+      }
+
+      var delBtn = (typeof currentUser !== 'undefined' && currentUser && (currentUser.isAdmin || currentUser.id === m.userId))
+        ? '<button type="button" class="insta-del-btn" data-mid="' + m.id + '" style="border:none;background:transparent;color:#ff453a;font-size:12px;cursor:pointer;font-weight:600;">Устгах</button>'
+        : '';
+
+      return '<article class="insta-card">' +
+        '<div class="insta-head">' +
+          '<div class="insta-author">' +
+            '<span class="insta-avatar" style="background:' + (m.color || '#0a84ff') + '">' + letter + '</span>' +
+            '<div>' +
+              '<div class="insta-name">' + String(m.username || 'Хэрэглэгч').replace(/</g,'&lt;') +
+                '<span class="insta-role">' + String(m.role || 'Гишүүн').replace(/</g,'&lt;') + '</span>' +
+              '</div>' +
+              '<div class="insta-time">' + timeStr + '</div>' +
+            '</div>' +
+          '</div>' +
+          delBtn +
+        '</div>' +
+        mediaHtml +
+        (m.text ? '<div class="insta-caption">' + String(m.text).replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</div>' : '') +
+        '<div class="insta-actions">' +
+          '<button type="button" class="insta-like-btn' + (liked ? ' liked' : '') + '" data-lid="' + m.id + '">' +
+            (liked ? '❤️ Таалагдсан' : '🤍 Таалагдах') +
+          '</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+
+    feed.querySelectorAll('.insta-like-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var id = btn.dataset.lid;
+        likesMap[id] = !likesMap[id];
+        localStorage.setItem('ma_insta_likes', JSON.stringify(likesMap));
+        btn.classList.toggle('liked', !!likesMap[id]);
+        btn.textContent = likesMap[id] ? '❤️ Таалагдсан' : '🤍 Таалагдах';
+      });
+    });
+    feed.querySelectorAll('.insta-del-btn').forEach(function(btn) {
+      btn.addEventListener('click', async function() {
+        var id = btn.dataset.mid;
+        if (!confirm('Энэ постыг устгах уу?')) return;
+        if (typeof deleteDocById === 'function') await deleteDocById('messages', id);
+        if (typeof renderChat === 'function') renderChat();
+      });
+    });
+  }
+
+  function hookRenderChat() {
+    mountComposerToolbar();
+    if (typeof window.renderChat === 'function' && !window.renderChat._instaHooked) {
+      var orig = window.renderChat;
+      var wrapped = function() {
+        orig.apply(this, arguments);
+        mountComposerToolbar();
+        enhanceFeed();
+      };
+      wrapped._instaHooked = true;
+      window.renderChat = wrapped;
+    }
+    enhanceFeed();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hookRenderChat);
+  else hookRenderChat();
+  setTimeout(hookRenderChat, 600);
+})();
+</script>
+
+<script id="lg-refract-engine">
+(() => {
+  // Scroll edge fade on sticky glass toolbar
+  const onScroll = () => {
+    document.body.classList.toggle('lg-scrolled', window.scrollY > 8);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Skip live SVG backdrop refraction if user prefers reduced transparency
+  const reduceTrans = window.matchMedia && window.matchMedia('(prefers-reduced-transparency: reduce)').matches;
+  if (reduceTrans) return;
+
+  // Feature check: Chromium supports url() SVG filters in backdrop-filter
+  const isChromium = /Chrome|Chromium|Edg|OPR|Brave/.test(navigator.userAgent) && !/Firefox/.test(navigator.userAgent);
+  if (!isChromium) return;
+
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const defsWrap = document.createElementNS(svgNS, 'svg');
+  defsWrap.setAttribute('aria-hidden', 'true');
+  defsWrap.style.cssText = 'position:fixed;width:0;height:0;pointer-events:none;overflow:hidden;';
+  const defs = document.createElementNS(svgNS, 'defs');
+  defsWrap.appendChild(defs);
+  document.body.appendChild(defsWrap);
+
+  let seq = 0;
+  const makeDisplacementMap = (w, h, r, bezel) => {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext('2d');
+    const img = ctx.createImageData(w, h);
+    const d = img.data;
+    const hw = w / 2, hh = h / 2;
+    const rad = Math.min(r, hw, hh);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        // Signed distance inside rounded rectangle
+        const qx = Math.abs(x - hw) - (hw - rad);
+        const qy = Math.abs(y - hh) - (hh - rad);
+        const ox = Math.max(qx, 0);
+        const oy = Math.max(qy, 0);
+        const distOutside = Math.hypot(ox, oy) + Math.min(Math.max(qx, qy), 0) - rad;
+        const distIn = -distOutside;
+        let dx = 0, dy = 0;
+        if (distIn >= 0 && distIn < bezel) {
+          const t = 1 - distIn / bezel;
+          const curve = t * t * (3 - 2 * t); // smoothstep lens curve
+          let nx = x - hw, ny = y - hh;
+          if (qx > 0 && qy > 0) { nx = Math.sign(x - hw) * ox; ny = Math.sign(y - hh) * oy; }
+          else if (qx > qy) { nx = Math.sign(x - hw); ny = 0; }
+          else { nx = 0; ny = Math.sign(y - hh); }
+          const len = Math.hypot(nx, ny) || 1;
+          dx = -(nx / len) * curve;
+          dy = -(ny / len) * curve;
+        }
+        const idx = (y * w + x) * 4;
+        d[idx] = Math.round(128 + dx * 127);
+        d[idx + 1] = Math.round(128 + dy * 127);
+        d[idx + 2] = 128;
+        d[idx + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c.toDataURL('image/png');
+  };
+
+  const attachRefract = (el, strength, bezel, blurPx) => {
+    if (!el || el.dataset.lgRefractInit) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width < 40 || rect.height < 28) return;
+    const w = Math.min(Math.round(rect.width), 360);
+    const h = Math.min(Math.round(rect.height), 140);
+    const r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 18;
+    const scaledR = Math.min(r * (w / rect.width), h / 2);
+    const id = 'lg-rf-' + (++seq);
+    const mapUrl = makeDisplacementMap(w, h, scaledR, bezel);
+
+    const filter = document.createElementNS(svgNS, 'filter');
+    filter.setAttribute('id', id);
+    filter.setAttribute('x', '0%');
+    filter.setAttribute('y', '0%');
+    filter.setAttribute('width', '100%');
+    filter.setAttribute('height', '100%');
+    filter.setAttribute('color-interpolation-filters', 'sRGB');
+
+    const feImg = document.createElementNS(svgNS, 'feImage');
+    feImg.setAttribute('href', mapUrl);
+    feImg.setAttribute('result', 'map');
+    feImg.setAttribute('preserveAspectRatio', 'none');
+
+    const feDisp = document.createElementNS(svgNS, 'feDisplacementMap');
+    feDisp.setAttribute('in', 'SourceGraphic');
+    feDisp.setAttribute('in2', 'map');
+    feDisp.setAttribute('scale', String(strength));
+    feDisp.setAttribute('xChannelSelector', 'R');
+    feDisp.setAttribute('yChannelSelector', 'G');
+
+    filter.appendChild(feImg);
+    filter.appendChild(feDisp);
+    defs.appendChild(filter);
+
+    el.setAttribute('data-lg-refract', '1');
+    el.dataset.lgRefractInit = '1';
+    el.style.setProperty('--lg-refract-filter', `url(#${id}) saturate(190%) blur(${blurPx}px)`);
+    el.classList.add('lg-refract-on');
+  };
+
+  const init = () => {
+    const isMobile = window.innerWidth <= 768;
+    if (isMobile) {
+      attachRefract(document.querySelector('.nav-tabs'), 22, 20, 8);
+    } else {
+      attachRefract(document.querySelector('.topbar'), 16, 16, 9);
+      attachRefract(document.querySelector('.wiki-sidebar'), 18, 18, 9);
+    }
+    attachRefract(document.querySelector('.lang-toggle-wrap'), 18, 18, 8);
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(init, 250));
+  } else {
+    setTimeout(init, 250);
+  }
+})();
+</script>
+<script id="ma-embed-lang-in-topbar">
+(function() {
+  function moveLang() {
+    var topbar = document.querySelector('.topbar');
+    var lang = document.querySelector('.lang-toggle-wrap');
+    if (!topbar || !lang || topbar.contains(lang)) return;
+    var anchor = topbar.querySelector('#auth-area') || topbar.querySelector('.auth-area');
+    if (anchor) {
+      topbar.insertBefore(lang, anchor);
+    } else {
+      topbar.appendChild(lang);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', moveLang);
+  } else {
+    moveLang();
+  }
+  setTimeout(moveLang, 300);
+})();
+</script>
+<script id="ma-fast-translate">
+(function() {
+  function attach() {
+    var sel = document.querySelector('.lang-toggle-wrap select');
+    if (!sel || sel.dataset.maFastBound) return;
+    sel.dataset.maFastBound = '1';
+
+    sel.addEventListener('change', function() {
+      var val = (sel.value || '').toLowerCase();
+      // Instant native return to Mongolian without waiting on Google Translate
+      if (val === 'mn' || val === 'auto' || !val) {
+        document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+        document.cookie = 'googtrans=; path=/; domain=' + location.hostname + '; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+        var gt = document.querySelector('.goog-te-combo');
+        if (gt) {
+          gt.value = 'mn';
+          gt.dispatchEvent(new Event('change'));
+        }
+        return;
+      }
+      // Subtle visual feedback during translation round-trip
+      var main = document.querySelector('.wiki-content');
+      if (main) {
+        main.style.transition = 'opacity 0.15s ease';
+        main.style.opacity = '0.72';
+        setTimeout(function() { main.style.opacity = '1'; }, 450);
+      }
+    }, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach);
+  } else {
+    attach();
+  }
+  setTimeout(attach, 400);
+})();
+</script>
+
+
+<script id="ma-translate-skeleton">
+(function() {
+  var quietTimer = null;
+  var maxTimer = null;
+  var observer = null;
+  var active = false;
+
+  function ensureCurtain() {
+    var el = document.getElementById('ma-translate-curtain');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'ma-translate-curtain';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML =
+      '<div class="ma-boot-top">' +
+        '<div class="ma-skel-bar" style="width:28px;height:28px;border-radius:8px;"></div>' +
+        '<div class="ma-skel-bar" style="width:120px;height:16px;"></div>' +
+        '<div class="ma-skel-bar" style="width:180px;height:32px;border-radius:999px;"></div>' +
+        '<div class="ma-skel-bar" style="width:260px;height:32px;border-radius:999px;margin-left:auto;"></div>' +
+      '</div>' +
+      '<div class="ma-boot-grid">' +
+        '<div class="ma-boot-card ma-boot-side">' +
+          '<div class="ma-skel-bar" style="width:55%;height:14px;"></div>' +
+          '<div class="ma-skel-bar ma-skel-w92"></div>' +
+          '<div class="ma-skel-bar ma-skel-w84"></div>' +
+          '<div class="ma-skel-bar ma-skel-w100"></div>' +
+          '<div class="ma-skel-bar ma-skel-w68"></div>' +
+          '<div class="ma-skel-bar ma-skel-w92"></div>' +
+        '</div>' +
+        '<div class="ma-boot-card">' +
+          '<div class="ma-skel-bar ma-skel-title"></div>' +
+          '<div class="ma-skel-pills">' +
+            '<div class="ma-skel-bar ma-skel-pill"></div>' +
+            '<div class="ma-skel-bar ma-skel-pill" style="width:68px;"></div>' +
+          '</div>' +
+          '<div class="ma-skel-bar ma-skel-w100"></div>' +
+          '<div class="ma-skel-bar ma-skel-w92"></div>' +
+          '<div class="ma-skel-bar ma-skel-w84"></div>' +
+          '<div class="ma-skel-bar ma-skel-sub"></div>' +
+          '<div class="ma-skel-bar ma-skel-w100"></div>' +
+          '<div class="ma-skel-bar ma-skel-w92"></div>' +
+          '<div class="ma-skel-bar ma-skel-w68"></div>' +
+        '</div>' +
+        '<div class="ma-boot-card ma-boot-info">' +
+          '<div class="ma-skel-bar" style="width:72%;height:20px;margin:0 auto;"></div>' +
+          '<div class="ma-skel-bar ma-skel-img"></div>' +
+          '<div class="ma-skel-bar ma-skel-w100"></div>' +
+          '<div class="ma-skel-bar ma-skel-w84"></div>' +
+          '<div class="ma-skel-bar ma-skel-w92"></div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(el);
+    return el;
+  }
+
+  function revealAll() {
+    if (!active) return;
+    active = false;
+    if (quietTimer) { clearTimeout(quietTimer); quietTimer = null; }
+    if (maxTimer) { clearTimeout(maxTimer); maxTimer = null; }
+    if (observer) { observer.disconnect(); observer = null; }
+    // Single frame reveal: topbar + sidebar + article + infobox appear together
+    requestAnimationFrame(function() {
+      document.documentElement.classList.remove('ma-atomic-translating');
+    });
+  }
+
+  function startAtomicTranslate() {
+    ensureCurtain();
+    if (quietTimer) clearTimeout(quietTimer);
+    if (maxTimer) clearTimeout(maxTimer);
+    if (observer) observer.disconnect();
+    active = true;
+    document.documentElement.classList.add('ma-atomic-translating');
+
+    // Observe the entire body so we wait until BOTH bars AND article stop changing
+    if (window.MutationObserver) {
+      observer = new MutationObserver(function(mutations) {
+        var relevant = mutations.some(function(m) {
+          var t = m.target;
+          return !(t && t.closest && t.closest('#ma-translate-curtain'));
+        });
+        if (!relevant) return;
+        if (quietTimer) clearTimeout(quietTimer);
+        quietTimer = setTimeout(revealAll, 450);
+      });
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+
+    // Hard safety cap so the curtain can never get stuck
+    maxTimer = setTimeout(revealAll, 2400);
+  }
+
+  function attach() {
+    var sel = document.querySelector('.lang-toggle-wrap select');
+    if (!sel || sel.dataset.maAtomicBound) return;
+    sel.dataset.maAtomicBound = '1';
+    sel.addEventListener('change', function() {
+      startAtomicTranslate();
+    }, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach);
+  } else {
+    attach();
+  }
+  setTimeout(attach, 450);
+})();
+</script>
+<script id="ma-chat-img-fix">
+(function() {
+  function safeCompress(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      var img = new Image();
+      img.onload = function() {
+        try {
+          var maxW = 900, maxH = 900;
+          var w = img.width, h = img.height;
+          if (w > maxW || h > maxH) {
+            var ratio = Math.min(maxW / w, maxH / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          var canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var out = canvas.toDataURL('image/jpeg', 0.72);
+          // Re-compress harder if still close to Firestore 1MB limit
+          if (out.length > 750000) out = canvas.toDataURL('image/jpeg', 0.5);
+          if (out.length > 900000) {
+            alert('Зураг хэтэрхий том байна. Жижиг зураг сонгоно уу.');
+            return;
+          }
+          cb(out);
+        } catch (err) {
+          alert('Зураг боловсруулахад алдаа гарлаа.');
+        }
+      };
+      img.onerror = function() {
+        alert('Энэ зургийн форматыг уншиж чадсангүй (JPG/PNG ашиглана уу).');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Override global compressImage if defined so existing toolbar uses safe version
+  window.compressImage = safeCompress;
+
+  // Ensure #chat-input is never blocking image-only sends
+  function unlockInput() {
+    var inp = document.getElementById('chat-input');
+    if (inp) inp.removeAttribute('required');
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', unlockInput);
+  } else {
+    unlockInput();
+  }
+})();
+</script>
+<script id="ma-perf-and-motion">
+(function() {
+  function optimizeImages(root) {
+    if (!root) return;
+    var imgs = root.querySelectorAll('img:not([loading])');
+    imgs.forEach(function(img) {
+      img.setAttribute('loading', 'lazy');
+      img.setAttribute('decoding', 'async');
+    });
+  }
+
+  function init() {
+    optimizeImages(document);
+    if (window.MutationObserver) {
+      var obs = new MutationObserver(function(muts) {
+        muts.forEach(function(m) {
+          m.addedNodes.forEach(function(n) {
+            if (n.nodeType === 1) {
+              if (n.tagName === 'IMG') {
+                n.setAttribute('loading', 'lazy');
+                n.setAttribute('decoding', 'async');
+              } else if (n.querySelectorAll) {
+                optimizeImages(n);
+              }
+            }
+          });
+        });
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+
+    // Trigger smooth tab-switch fade only AFTER initial load
+    document.addEventListener('click', function(e) {
+      var tab = e.target && e.target.closest ? e.target.closest('.nav-tab') : null;
+      if (!tab) return;
+      document.body.classList.remove('ma-tab-switched');
+      void document.body.offsetWidth;
+      document.body.classList.add('ma-tab-switched');
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+<script id="ma-lcp-priority">
+(function() {
+  function boostLcp() {
+    var hero = document.querySelector('.infobox-img-wrap img');
+    if (hero) {
+      hero.setAttribute('loading', 'eager');
+      hero.setAttribute('fetchpriority', 'high');
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(boostLcp, 150); });
+  } else {
+    setTimeout(boostLcp, 150);
+  }
+})();
+</script>
+</body>
+</html>
