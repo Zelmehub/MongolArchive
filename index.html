@@ -2200,6 +2200,78 @@ body.lg-scrolled .topbar {
   gap: 6px;
   flex-shrink: 0;
 }
+.ma-pin-media {
+  position: relative;
+  width: 100%;
+  height: 130px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, rgba(155, 28, 28, 0.14), rgba(51, 102, 204, 0.18));
+}
+.ma-pin-media img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  object-position: center 12%;
+  border-radius: 8px;
+  display: block;
+}
+.ma-pin-placeholder {
+  width: 100%;
+  height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(155, 28, 28, 0.16), rgba(30, 58, 138, 0.2));
+  color: var(--text);
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.ma-pin-placeholder svg {
+  width: 26px;
+  height: 26px;
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+.ma-pin-placeholder span {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.ma-admin-pin-thumb {
+  width: 56px;
+  height: 40px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(155, 28, 28, 0.14), rgba(51, 102, 204, 0.18));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 2px;
+  box-sizing: border-box;
+}
+.ma-admin-pin-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  display: block;
+}
 .ma-filter-search {
   height: 34px;
   min-width: 190px;
@@ -2689,29 +2761,77 @@ body.lg-scrolled .topbar {
   const STORAGE_KEY = 'mongolarchive_db_v1';
   const SESSION_KEY = 'mongolarchive_session_v1';
 
-  // 20 Historically Accurate Default Map Pins (Eurasia & Mongolia) with Wikimedia Commons Thumbnails
+  // 20 Historically Accurate Default Map Pins (Eurasia & Mongolia) resolved via Wikipedia REST API
+  const LEGACY_BROKEN_PIN_URLS = new Set([
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Erdene_Zuu_Monastery_Karakorum.jpg/640px-Erdene_Zuu_Monastery_Karakorum.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Genghis_Khan_monument_at_Deluun_Boldog.jpg/640px-Genghis_Khan_monument_at_Deluun_Boldog.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Ordu-Baliq_ruins.jpg/640px-Ordu-Baliq_ruins.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Orkhon_Valley_Mongolia.jpg/640px-Orkhon_Valley_Mongolia.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Forbidden_City_Beijing_Shenwumen_Gate.jpg/640px-Forbidden_City_Beijing_Shenwumen_Gate.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Site_of_Xanadu.jpg/640px-Site_of_Xanadu.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Sarai_Batu_reconstruction.jpg/640px-Sarai_Batu_reconstruction.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Volga_river_near_Volgograd.jpg/640px-Volga_river_near_Volgograd.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Bolgar_settlement_Tatarstan.jpg/640px-Bolgar_settlement_Tatarstan.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Bakhchisaray_Palace.jpg/640px-Bakhchisaray_Palace.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Maragheh_observatory.jpg/640px-Maragheh_observatory.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Blue_Mosque_Tabriz.jpg/640px-Blue_Mosque_Tabriz.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Soltaniyeh_Dome.jpg/640px-Soltaniyeh_Dome.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Ili_River_valley.jpg/640px-Ili_River_valley.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Registan_Square_Samarkand.jpg/640px-Registan_Square_Samarkand.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Po-i-Kalyan_Bukhara.jpg/640px-Po-i-Kalyan_Bukhara.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Citadel_of_Herat.jpg/640px-Citadel_of_Herat.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Taj_Mahal%2C_Agra%2C_India_edit3.jpg/640px-Taj_Mahal%2C_Agra%2C_India_edit3.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Delhi_fort.jpg/640px-Delhi_fort.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Gandan_Monastery_Ulaanbaatar.jpg/640px-Gandan_Monastery_Ulaanbaatar.jpg'
+  ]);
+
   const DEFAULT_MAP_PINS = [
-    { id: 'seed-pin-1', name: 'Хархорум (Karakorum)', title: 'Хархорум (Karakorum)', lat: 47.1975, lng: 102.8236, description: 'Их Монгол Улсын нийслэл, Өгөөдэй хааны байгуулсан эзэнт гүрний улс төр, худалдааны төв.', summary: 'Их Монгол Улсын нийслэл, Өгөөдэй хааны байгуулсан эзэнт гүрний улс төр, худалдааны төв.', articleSlug: 'ikh-mongol-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Erdene_Zuu_Monastery_Karakorum.jpg/640px-Erdene_Zuu_Monastery_Karakorum.jpg' },
-    { id: 'seed-pin-2', name: 'Аварга орд', title: 'Аварга орд', lat: 47.1167, lng: 109.1667, description: 'Чингис хааны анхны их орд өргөө, 1206 оны Их Хуралдай болсон түүхэн газар (Хэнтий аймаг).', summary: 'Чингис хааны анхны их орд өргөө, 1206 оны Их Хуралдай болсон түүхэн газар (Хэнтий аймаг).', articleSlug: 'ikh-mongol-uls', category: 'site', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Genghis_Khan_monument_at_Deluun_Boldog.jpg/640px-Genghis_Khan_monument_at_Deluun_Boldog.jpg' },
-    { id: 'seed-pin-3', name: 'Орду-Балык (Хар балгас)', title: 'Орду-Балык (Хар балгас)', lat: 47.4314, lng: 102.6606, description: 'Уйгурын хаант улсын нийслэл, Орхоны хөндий дэх дундад зууны томоохон хот суурин.', summary: 'Уйгурын хаант улсын нийслэл, Орхоны хөндий дэх дундад зууны томоохон хот суурин.', articleSlug: 'uiguryin-khaant-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Ordu-Baliq_ruins.jpg/640px-Ordu-Baliq_ruins.jpg' },
-    { id: 'seed-pin-4', name: 'Луут хот (Лунчэн)', title: 'Луут хот (Лунчэн)', lat: 47.8833, lng: 101.4500, description: 'Хүннү гүрний хаадын их тахилга, хуралдай хийдэг байсан түүхэн төв (Архангай).', summary: 'Хүннү гүрний хаадын их тахилга, хуралдай хийдэг байсан түүхэн төв (Архангай).', articleSlug: '', category: 'site', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Orkhon_Valley_Mongolia.jpg/640px-Orkhon_Valley_Mongolia.jpg' },
-    { id: 'seed-pin-5', name: 'Дайду (Ханбалык / Бээжин)', title: 'Дайду (Ханбалык / Бээжин)', lat: 39.9042, lng: 116.4074, description: 'Хубилай хааны байгуулсан Их Юань гүрний өвлийн нийслэл.', summary: 'Хубилай хааны байгуулсан Их Юань гүрний өвлийн нийслэл.', articleSlug: 'yuan-guren', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Forbidden_City_Beijing_Shenwumen_Gate.jpg/640px-Forbidden_City_Beijing_Shenwumen_Gate.jpg' },
-    { id: 'seed-pin-6', name: 'Шанду (Дээд нийслэл)', title: 'Шанду (Дээд нийслэл)', lat: 42.3597, lng: 116.1789, description: 'Юань гүрний зуны нийслэл, Марко Поло Хубилай хаантай уулзсан түүхэн хот.', summary: 'Юань гүрний зуны нийслэл, Марко Поло Хубилай хаантай уулзсан түүхэн хот.', articleSlug: 'yuan-guren', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Site_of_Xanadu.jpg/640px-Site_of_Xanadu.jpg' },
-    { id: 'seed-pin-7', name: 'Сарай-Бат (Хуучин Сарай)', title: 'Сарай-Бат (Хуучин Сарай)', lat: 47.1833, lng: 47.4667, description: 'Бат хааны 1242 онд Ижил мөрний адагт байгуулсан Алтан Ордны улсын анхны нийслэл.', summary: 'Бат хааны 1242 онд Ижил мөрний адагт байгуулсан Алтан Ордны улсын анхны нийслэл.', articleSlug: 'altan-ordny-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Sarai_Batu_reconstruction.jpg/640px-Sarai_Batu_reconstruction.jpg' },
-    { id: 'seed-pin-8', name: 'Сарай-Берке (Шинэ Сарай)', title: 'Сарай-Берке (Шинэ Сарай)', lat: 48.6667, lng: 45.3500, description: 'Берке хааны байгуулж, Өзбек хааны үед Алтан Ордны улсын цэцэглэн хөгжсөн нийслэл болсон хот.', summary: 'Берке хааны байгуулж, Өзбек хааны үед Алтан Ордны улсын цэцэглэн хөгжсөн нийслэл болсон хот.', articleSlug: 'altan-ordny-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Volga_river_near_Volgograd.jpg/640px-Volga_river_near_Volgograd.jpg' },
-    { id: 'seed-pin-9', name: 'Болгар хот', title: 'Болгар хот', lat: 54.9833, lng: 49.0500, description: 'Ижил мөрний Булгарын төв, Алтан Ордны улсын умард худалдаа, зоос цутгах чухал хот.', summary: 'Ижил мөрний Булгарын төв, Алтан Ордны улсын умард худалдаа, зоос цутгах чухал хот.', articleSlug: 'altan-ordny-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Bolgar_settlement_Tatarstan.jpg/640px-Bolgar_settlement_Tatarstan.jpg' },
-    { id: 'seed-pin-10', name: 'Бахчисарай', title: 'Бахчисарай', lat: 44.7528, lng: 33.8608, description: 'Алтан Ордны залгамж Крымийн ханлигийн нийслэл, Хансарай ордны өлгий.', summary: 'Алтан Ордны залгамж Крымийн ханлигийн нийслэл, Хансарай ордны өлгий.', articleSlug: 'altan-ordny-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Bakhchisaray_Palace.jpg/640px-Bakhchisaray_Palace.jpg' },
-    { id: 'seed-pin-11', name: 'Марага', title: 'Марага', lat: 37.3919, lng: 46.2392, description: 'Хүлэгү хааны байгуулсан Ил Хаант Улсын анхны нийслэл, Насир ад-Дин ат-Тусийн одон орны оргил.', summary: 'Хүлэгү хааны байгуулсан Ил Хаант Улсын анхны нийслэл, Насир ад-Дин ат-Тусийн одон орны оргил.', articleSlug: 'il-khaant-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Maragheh_observatory.jpg/640px-Maragheh_observatory.jpg' },
-    { id: 'seed-pin-12', name: 'Табриз', title: 'Табриз', lat: 38.0962, lng: 46.2738, description: 'Ил Хаант Улсын худалдаа, соёл, уран барилгын гол нийслэл хот.', summary: 'Ил Хаант Улсын худалдаа, соёл, уран барилгын гол нийслэл хот.', articleSlug: 'il-khaant-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Blue_Mosque_Tabriz.jpg/640px-Blue_Mosque_Tabriz.jpg' },
-    { id: 'seed-pin-13', name: 'Солтание', title: 'Солтание', lat: 36.4344, lng: 48.7947, description: 'Өлзийт хааны байгуулсан Ил Хаант Улсын сүүлчийн нийслэл, алдарт Өлзийт хааны бунхан оршдог газар.', summary: 'Өлзийт хааны байгуулсан Ил Хаант Улсын сүүлчийн нийслэл, алдарт Өлзийт хааны бунхан оршдог газар.', articleSlug: 'il-khaant-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Soltaniyeh_Dome.jpg/640px-Soltaniyeh_Dome.jpg' },
-    { id: 'seed-pin-14', name: 'Алмалык', title: 'Алмалык', lat: 44.2333, lng: 80.5333, description: 'Ил мөрний хөндий дэх Цагадайн улс болон Моголистаны анхны нийслэл хот.', summary: 'Ил мөрний хөндий дэх Цагадайн улс болон Моголистаны анхны нийслэл хот.', articleSlug: 'tsagada-in-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Ili_River_valley.jpg/640px-Ili_River_valley.jpg' },
-    { id: 'seed-pin-15', name: 'Самарканд', title: 'Самарканд', lat: 39.6542, lng: 66.9597, description: 'Мавераннахрын сувд, Доголон Төмөрийн эзэнт гүрний нийслэл, Улугбекийн одон орны ордонтой хот.', summary: 'Мавераннахрын сувд, Доголон Төмөрийн эзэнт гүрний нийслэл, Улугбекийн одон орны ордонтой хот.', articleSlug: 'tomoriin-ezent-guren', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Registan_Square_Samarkand.jpg/640px-Registan_Square_Samarkand.jpg' },
-    { id: 'seed-pin-16', name: 'Бухар', title: 'Бухар', lat: 39.7747, lng: 64.4286, description: 'Мавераннахр дахь Торгоны замын эртний соёл, шашин, эрдэм ухааны төв хот.', summary: 'Мавераннахр дахь Торгоны замын эртний соёл, шашин, эрдэм ухааны төв хот.', articleSlug: 'maverannahr', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Po-i-Kalyan_Bukhara.jpg/640px-Po-i-Kalyan_Bukhara.jpg' },
-    { id: 'seed-pin-17', name: 'Херат', title: 'Херат', lat: 34.3529, lng: 62.2040, description: 'Шахрух хааны үед Төмөрийн эзэнт гүрний нийслэл болж, уран зураг яруу найраг цэцэглэсэн хот.', summary: 'Шахрух хааны үед Төмөрийн эзэнт гүрний нийслэл болж, уран зураг яруу найраг цэцэглэсэн хот.', articleSlug: 'tomoriin-ezent-guren', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Citadel_of_Herat.jpg/640px-Citadel_of_Herat.jpg' },
-    { id: 'seed-pin-18', name: 'Агра', title: 'Агра', lat: 27.1767, lng: 78.0081, description: 'Бабур хааны байгуулсан Их Моголын эзэнт гүрний нийслэл, Таж Махал цогцолбор орших хот.', summary: 'Бабур хааны байгуулсан Их Моголын эзэнт гүрний нийслэл, Таж Махал цогцолбор орших хот.', articleSlug: 'ikh-mogolyn-ezent-guren', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Taj_Mahal%2C_Agra%2C_India_edit3.jpg/640px-Taj_Mahal%2C_Agra%2C_India_edit3.jpg' },
-    { id: 'seed-pin-19', name: 'Хуучин Дели (Шахжаханабад)', title: 'Хуучин Дели (Шахжаханабад)', lat: 28.6562, lng: 77.2410, description: 'Шах Жахан хааны байгуулсан Их Моголын эзэнт гүрний сүр жавхлант нийслэл, Улаан цайз.', summary: 'Шах Жахан хааны байгуулсан Их Моголын эзэнт гүрний сүр жавхлант нийслэл, Улаан цайз.', articleSlug: 'ikh-mogolyn-ezent-guren', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Delhi_fort.jpg/640px-Delhi_fort.jpg' },
-    { id: 'seed-pin-20', name: 'Их Хүрээ (Улаанбаатар)', title: 'Их Хүрээ (Улаанбаатар)', lat: 47.9188, lng: 106.9176, description: 'Өндөр гэгээн Занабазарын өргөөнөөс эхтэй Халх Монголын шашин, соёл, улс төрийн төв.', summary: 'Өндөр гэгээн Занабазарын өргөөнөөс эхтэй Халх Монголын шашин, соёл, улс төрийн төв.', articleSlug: 'uls-toriin-butraliin-ue', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Gandan_Monastery_Ulaanbaatar.jpg/640px-Gandan_Monastery_Ulaanbaatar.jpg' }
+    { id: 'seed-pin-1', name: 'Хархорум (Karakorum)', title: 'Хархорум (Karakorum)', lat: 47.1975, lng: 102.8236, description: 'Их Монгол Улсын нийслэл, Өгөөдэй хааны байгуулсан эзэнт гүрний улс төр, худалдааны төв.', summary: 'Их Монгол Улсын нийслэл, Өгөөдэй хааны байгуулсан эзэнт гүрний улс төр, худалдааны төв.', articleSlug: 'ikh-mongol-uls', category: 'city', wikiTopic: 'Karakorum', image: '' },
+    { id: 'seed-pin-2', name: 'Аварга орд', title: 'Аварга орд', lat: 47.1167, lng: 109.1667, description: 'Чингис хааны анхны их орд өргөө, 1206 оны Их Хуралдай болсон түүхэн газар (Хэнтий аймаг).', summary: 'Чингис хааны анхны их орд өргөө, 1206 оны Их Хуралдай болсон түүхэн газар (Хэнтий аймаг).', articleSlug: 'ikh-mongol-uls', category: 'site', wikiTopic: 'Genghis_Khan_Equestrian_Statue', image: '' },
+    { id: 'seed-pin-3', name: 'Орду-Балык (Хар балгас)', title: 'Орду-Балык (Хар балгас)', lat: 47.4314, lng: 102.6606, description: 'Уйгурын хаант улсын нийслэл, Орхоны хөндий дэх дундад зууны томоохон хот суурин.', summary: 'Уйгурын хаант улсын нийслэл, Орхоны хөндий дэх дундад зууны томоохон хот суурин.', articleSlug: 'uiguryin-khaant-uls', category: 'city', wikiTopic: 'Ordu-Baliq', image: '' },
+    { id: 'seed-pin-4', name: 'Луут хот (Лунчэн)', title: 'Луут хот (Лунчэн)', lat: 47.8833, lng: 101.4500, description: 'Хүннү гүрний хаадын их тахилга, хуралдай хийдэг байсан түүхэн төв (Архангай).', summary: 'Хүннү гүрний хаадын их тахилга, хуралдай хийдэг байсан түүхэн төв (Архангай).', articleSlug: '', category: 'site', wikiTopic: 'Orkhon_Valley', image: '' },
+    { id: 'seed-pin-5', name: 'Дайду (Ханбалык / Бээжин)', title: 'Дайду (Ханбалык / Бээжин)', lat: 39.9042, lng: 116.4074, description: 'Хубилай хааны байгуулсан Их Юань гүрний өвлийн нийслэл.', summary: 'Хубилай хааны байгуулсан Их Юань гүрний өвлийн нийслэл.', articleSlug: 'yuan-guren', category: 'city', wikiTopic: 'Forbidden_City', image: '' },
+    { id: 'seed-pin-6', name: 'Шанду (Дээд нийслэл)', title: 'Шанду (Дээд нийслэл)', lat: 42.3597, lng: 116.1789, description: 'Юань гүрний зуны нийслэл, Марко Поло Хубилай хаантай уулзсан түүхэн хот.', summary: 'Юань гүрний зуны нийслэл, Марко Поло Хубилай хаантай уулзсан түүхэн хот.', articleSlug: 'yuan-guren', category: 'city', wikiTopic: 'Xanadu', image: '' },
+    { id: 'seed-pin-7', name: 'Сарай-Бат (Хуучин Сарай)', title: 'Сарай-Бат (Хуучин Сарай)', lat: 47.1833, lng: 47.4667, description: 'Бат хааны 1242 онд Ижил мөрний адагт байгуулсан Алтан Ордны улсын анхны нийслэл.', summary: 'Бат хааны 1242 онд Ижил мөрний адагт байгуулсан Алтан Ордны улсын анхны нийслэл.', articleSlug: 'altan-ordny-uls', category: 'city', wikiTopic: 'Sarai_(city)', image: '' },
+    { id: 'seed-pin-8', name: 'Сарай-Берке (Шинэ Сарай)', title: 'Сарай-Берке (Шинэ Сарай)', lat: 48.6667, lng: 45.3500, description: 'Берке хааны байгуулж, Өзбек хааны үед Алтан Ордны улсын цэцэглэн хөгжсөн нийслэл болсон хот.', summary: 'Берке хааны байгуулж, Өзбек хааны үед Алтан Ордны улсын цэцэглэн хөгжсөн нийслэл болсон хот.', articleSlug: 'altan-ordny-uls', category: 'city', wikiTopic: 'Volga_River', image: '' },
+    { id: 'seed-pin-9', name: 'Болгар хот', title: 'Болгар хот', lat: 54.9833, lng: 49.0500, description: 'Ижил мөрний Булгарын төв, Алтан Ордны улсын умард худалдаа, зоос цутгах чухал хот.', summary: 'Ижил мөрний Булгарын төв, Алтан Ордны улсын умард худалдаа, зоос цутгах чухал хот.', articleSlug: 'altan-ordny-uls', category: 'city', wikiTopic: 'Bolgar', image: '' },
+    { id: 'seed-pin-10', name: 'Бахчисарай', title: 'Бахчисарай', lat: 44.7528, lng: 33.8608, description: 'Алтан Ордны залгамж Крымийн ханлигийн нийслэл, Хансарай ордны өлгий.', summary: 'Алтан Ордны залгамж Крымийн ханлигийн нийслэл, Хансарай ордны өлгий.', articleSlug: 'altan-ordny-uls', category: 'city', wikiTopic: 'Bakhchisaray_Palace', image: '' },
+    { id: 'seed-pin-11', name: 'Марага', title: 'Марага', lat: 37.3919, lng: 46.2392, description: 'Хүлэгү хааны байгуулсан Ил Хаант Улсын анхны нийслэл, Насир ад-Дин ат-Тусийн одон орны оргил.', summary: 'Хүлэгү хааны байгуулсан Ил Хаант Улсын анхны нийслэл, Насир ад-Дин ат-Тусийн одон орны оргил.', articleSlug: 'il-khaant-uls', category: 'city', wikiTopic: 'Maragheh_observatory', image: '' },
+    { id: 'seed-pin-12', name: 'Табриз', title: 'Табриз', lat: 38.0962, lng: 46.2738, description: 'Ил Хаант Улсын худалдаа, соёл, уран барилгын гол нийслэл хот.', summary: 'Ил Хаант Улсын худалдаа, соёл, уран барилгын гол нийслэл хот.', articleSlug: 'il-khaant-uls', category: 'city', wikiTopic: 'Blue_Mosque,_Tabriz', image: '' },
+    { id: 'seed-pin-13', name: 'Солтание', title: 'Солтание', lat: 36.4344, lng: 48.7947, description: 'Өлзийт хааны байгуулсан Ил Хаант Улсын сүүлчийн нийслэл, алдарт Өлзийт хааны бунхан оршдог газар.', summary: 'Өлзийт хааны байгуулсан Ил Хаант Улсын сүүлчийн нийслэл, алдарт Өлзийт хааны бунхан оршдог газар.', articleSlug: 'il-khaant-uls', category: 'city', wikiTopic: 'Dome_of_Soltaniyeh', image: '' },
+    { id: 'seed-pin-14', name: 'Алмалык', title: 'Алмалык', lat: 44.2333, lng: 80.5333, description: 'Ил мөрний хөндий дэх Цагадайн улс болон Моголистаны анхны нийслэл хот.', summary: 'Ил мөрний хөндий дэх Цагадайн улс болон Моголистаны анхны нийслэл хот.', articleSlug: 'tsagada-in-uls', category: 'city', wikiTopic: 'Ili_River', image: '' },
+    { id: 'seed-pin-15', name: 'Самарканд', title: 'Самарканд', lat: 39.6542, lng: 66.9597, description: 'Мавераннахрын сувд, Доголон Төмөрийн эзэнт гүрний нийслэл, Улугбекийн одон орны ордонтой хот.', summary: 'Мавераннахрын сувд, Доголон Төмөрийн эзэнт гүрний нийслэл, Улугбекийн одон орны ордонтой хот.', articleSlug: 'tomoriin-ezent-guren', category: 'city', wikiTopic: 'Registan', image: '' },
+    { id: 'seed-pin-16', name: 'Бухар', title: 'Бухар', lat: 39.7747, lng: 64.4286, description: 'Мавераннахр дахь Торгоны замын эртний соёл, шашин, эрдэм ухааны төв хот.', summary: 'Мавераннахр дахь Торгоны замын эртний соёл, шашин, эрдэм ухааны төв хот.', articleSlug: 'maverannahr', category: 'city', wikiTopic: 'Po-i-Kalyan', image: '' },
+    { id: 'seed-pin-17', name: 'Херат', title: 'Херат', lat: 34.3529, lng: 62.2040, description: 'Шахрух хааны үед Төмөрийн эзэнт гүрний нийслэл болж, уран зураг яруу найраг цэцэглэсэн хот.', summary: 'Шахрух хааны үед Төмөрийн эзэнт гүрний нийслэл болж, уран зураг яруу найраг цэцэглэсэн хот.', articleSlug: 'tomoriin-ezent-guren', category: 'city', wikiTopic: 'Herat_Citadel', image: '' },
+    { id: 'seed-pin-18', name: 'Агра', title: 'Агра', lat: 27.1767, lng: 78.0081, description: 'Бабур хааны байгуулсан Их Моголын эзэнт гүрний нийслэл, Таж Махал цогцолбор орших хот.', summary: 'Бабур хааны байгуулсан Их Моголын эзэнт гүрний нийслэл, Таж Махал цогцолбор орших хот.', articleSlug: 'ikh-mogolyn-ezent-guren', category: 'city', wikiTopic: 'Taj_Mahal', image: '' },
+    { id: 'seed-pin-19', name: 'Хуучин Дели (Шахжаханабад)', title: 'Хуучин Дели (Шахжаханабад)', lat: 28.6562, lng: 77.2410, description: 'Шах Жахан хааны байгуулсан Их Моголын эзэнт гүрний сүр жавхлант нийслэл, Улаан цайз.', summary: 'Шах Жахан хааны байгуулсан Их Моголын эзэнт гүрний сүр жавхлант нийслэл, Улаан цайз.', articleSlug: 'ikh-mogolyn-ezent-guren', category: 'city', wikiTopic: 'Red_Fort', image: '' },
+    { id: 'seed-pin-20', name: 'Их Хүрээ (Улаанбаатар)', title: 'Их Хүрээ (Улаанбаатар)', lat: 47.9188, lng: 106.9176, description: 'Өндөр гэгээн Занабазарын өргөөнөөс эхтэй Халх Монголын шашин, соёл, улс төрийн төв.', summary: 'Өндөр гэгээн Занабазарын өргөөнөөс эхтэй Халх Монголын шашин, соёл, улс төрийн төв.', articleSlug: 'uls-toriin-butraliin-ue', category: 'city', wikiTopic: 'Gandantegchinlen_Monastery', image: '' }
   ];
+
+  const wikiImageInFlight = new Map();
+  const wikiImageFailedUrls = new Set();
+
+  function getPinWikiTopic(pin) {
+    if (!pin) return '';
+    if (pin.wikiTopic) return String(pin.wikiTopic).trim();
+    const matched = DEFAULT_MAP_PINS.find(s => areSameMapLocation(s, pin));
+    return matched ? matched.wikiTopic : '';
+  }
+
+  function sanitizePinImageUrl(url) {
+    const clean = String(url || '').trim();
+    if (!clean) return '';
+    if (LEGACY_BROKEN_PIN_URLS.has(clean)) return '';
+    return clean;
+  }
+
+  function buildPinPlaceholderHTML(pinName, compact = false) {
+    const safeName = escHtml(pinName || 'Түүхэн газар');
+    if (compact) {
+      return `<span title="${safeName}" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:2px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.75;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>`;
+    }
+    return `<div class="ma-pin-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>${safeName}</span></div>`;
+  }
 
   function normalizePinName(raw) {
     return String(raw || '')
@@ -2734,7 +2854,7 @@ body.lg-scrolled .topbar {
 
   function pinQualityScore(p) {
     let score = 0;
-    if (String(p.image || p.img || '').trim()) score += 4;
+    if (sanitizePinImageUrl(p.image || p.img)) score += 4;
     if (String(p.articleSlug || '').trim()) score += 2;
     if (String(p.description || p.summary || '').trim().length > 20) score += 1;
     if (p.id && !String(p.id).startsWith('seed-pin-')) score += 0.5;
@@ -2746,9 +2866,10 @@ body.lg-scrolled .topbar {
     const other = pick === secondary ? primary : secondary;
     const name = pick.name || pick.title || other.name || other.title || '';
     const desc = pick.description || pick.summary || other.description || other.summary || '';
-    const img = String(pick.image || pick.img || other.image || other.img || '').trim();
+    const img = sanitizePinImageUrl(pick.image || pick.img) || sanitizePinImageUrl(other.image || other.img);
     const slug = String(pick.articleSlug || other.articleSlug || '').trim();
     const cat = pick.category || other.category || 'site';
+    const topic = pick.wikiTopic || other.wikiTopic || '';
     return {
       ...other,
       ...pick,
@@ -2758,7 +2879,8 @@ body.lg-scrolled .topbar {
       summary: desc,
       image: img,
       articleSlug: slug,
-      category: cat
+      category: cat,
+      wikiTopic: topic
     };
   }
 
@@ -2767,15 +2889,18 @@ body.lg-scrolled .topbar {
     let changed = false;
     for (const item of (Array.isArray(rawPins) ? rawPins : [])) {
       if (!item || typeof item !== 'object') { changed = true; continue; }
-      const idx = list.findIndex(existing => areSameMapLocation(existing, item));
+      const rawImg = String(item.image || item.img || '').trim();
+      const cleanImg = sanitizePinImageUrl(rawImg);
+      if (rawImg && !cleanImg) changed = true;
+      const normalized = { ...item, image: cleanImg };
+      const idx = list.findIndex(existing => areSameMapLocation(existing, normalized));
       if (idx >= 0) {
-        list[idx] = combinePinPair(list[idx], item);
+        list[idx] = combinePinPair(list[idx], normalized);
         changed = true;
       } else {
-        const name = item.name || item.title || '';
-        const desc = item.description || item.summary || '';
-        const img = String(item.image || item.img || '').trim();
-        list.push({ ...item, name, title: name, description: desc, summary: desc, image: img });
+        const name = normalized.name || normalized.title || '';
+        const desc = normalized.description || normalized.summary || '';
+        list.push({ ...normalized, name, title: name, description: desc, summary: desc, image: cleanImg });
       }
     }
     return { list, changed };
@@ -2789,8 +2914,12 @@ body.lg-scrolled .topbar {
       const idx = list.findIndex(p => areSameMapLocation(p, seed));
       if (idx >= 0) {
         const cur = list[idx];
-        if (!cur.image && seed.image) {
-          cur.image = seed.image;
+        if (cur.image && LEGACY_BROKEN_PIN_URLS.has(cur.image)) {
+          cur.image = '';
+          changed = true;
+        }
+        if (!cur.wikiTopic && seed.wikiTopic) {
+          cur.wikiTopic = seed.wikiTopic;
           changed = true;
         }
         if (!cur.articleSlug && seed.articleSlug) {
@@ -2813,6 +2942,109 @@ body.lg-scrolled .topbar {
     }
     return { list, added: changed, changed };
   }
+
+  async function fetchWikiThumbnail(wikiTopic) {
+    if (!wikiTopic) return '';
+    try {
+      const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiTopic)}`, {
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!res.ok) return '';
+      const data = await res.json();
+      return (data && data.thumbnail && data.thumbnail.source)
+        || (data && data.originalimage && data.originalimage.source)
+        || '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function persistResolvedPinImage(pinId, url) {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const cached = raw ? JSON.parse(raw) : { ...emptyDB() };
+      const pins = Array.isArray(cached.pins) ? cached.pins : db.pins.map(p => ({ ...p }));
+      let updated = false;
+      for (const p of pins) {
+        if (p.id === pinId) {
+          p.image = url;
+          updated = true;
+        }
+      }
+      if (!updated) {
+        const cur = db.pins.find(x => x.id === pinId);
+        if (cur) pins.push({ ...cur, image: url });
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...cached, pins }));
+    } catch (_) {}
+  }
+
+  function updatePinMediaInDOM(pinId, url, pinName) {
+    const safeUrl = escHtml(url);
+    const safeName = escHtml(pinName || '');
+    const safeId = escHtml(pinId);
+    document.querySelectorAll(`.ma-pin-media[data-pin-media="${CSS.escape ? CSS.escape(pinId) : pinId}"]`).forEach(el => {
+      el.innerHTML = `<img src="${safeUrl}" alt="${safeName}" loading="lazy" onerror="window.__maPinImgError(this,'${safeId}')">`;
+    });
+    document.querySelectorAll(`.ma-admin-pin-thumb[data-admin-pin-thumb="${CSS.escape ? CSS.escape(pinId) : pinId}"]`).forEach(el => {
+      el.innerHTML = `<img src="${safeUrl}" alt="${safeName}" loading="lazy" onerror="window.__maPinImgError(this,'${safeId}',true)">`;
+    });
+  }
+
+  async function resolvePinImage(pin, opts = {}) {
+    if (!pin) return '';
+    const force = !!opts.force;
+    const topic = getPinWikiTopic(pin);
+    if (!topic) return '';
+    const currentUrl = sanitizePinImageUrl(pin.image || pin.img);
+    if (!force && currentUrl && !wikiImageFailedUrls.has(currentUrl)) return currentUrl;
+    if (wikiImageInFlight.has(pin.id)) return wikiImageInFlight.get(pin.id);
+
+    const promise = (async () => {
+      const fetched = await fetchWikiThumbnail(topic);
+      wikiImageInFlight.delete(pin.id);
+      if (!fetched || wikiImageFailedUrls.has(fetched)) return '';
+      pin.image = fetched;
+      const inDb = db.pins.find(x => x.id === pin.id);
+      if (inDb) inDb.image = fetched;
+      persistResolvedPinImage(pin.id, fetched);
+      updatePinMediaInDOM(pin.id, fetched, pin.name || pin.title);
+      return fetched;
+    })();
+    wikiImageInFlight.set(pin.id, promise);
+    return promise;
+  }
+
+  let resolveAllPinsRunning = false;
+  async function resolveAllMapPinImages() {
+    if (resolveAllPinsRunning) return;
+    resolveAllPinsRunning = true;
+    try {
+      const targets = db.pins.filter(p => {
+        const cur = sanitizePinImageUrl(p.image || p.img);
+        return getPinWikiTopic(p) && (!cur || wikiImageFailedUrls.has(cur));
+      });
+      const batchSize = 5;
+      for (let i = 0; i < targets.length; i += batchSize) {
+        await Promise.all(targets.slice(i, i + batchSize).map(p => resolvePinImage(p)));
+      }
+    } finally {
+      resolveAllPinsRunning = false;
+    }
+  }
+
+  window.__maPinImgError = (imgEl, pinId, compact = false) => {
+    const failedSrc = imgEl.getAttribute('src') || '';
+    if (failedSrc) wikiImageFailedUrls.add(failedSrc);
+    const pin = db.pins.find(x => x.id === pinId);
+    const name = pin ? (pin.name || pin.title || '') : (imgEl.getAttribute('alt') || '');
+    const wrap = imgEl.parentNode;
+    if (wrap) wrap.innerHTML = buildPinPlaceholderHTML(name, compact);
+    if (pin) {
+      pin.image = '';
+      resolvePinImage(pin, { force: true });
+    }
+  };
 
   // Clean Slate Empty DB (seeded with 20 default map pins)
   const emptyDB = () => ({
@@ -4007,20 +4239,29 @@ body.lg-scrolled .topbar {
       visibleCoords.push([lat, lng]);
       const pinName = p.name || p.title || '';
       const pinDesc = p.description || p.summary || '';
+      const safeId = escHtml(p.id);
       const linkedArt = p.articleSlug ? db.articles.find(a => a.slug === p.articleSlug) : null;
       const eraLabel = p.era || (linkedArt ? linkedArt.era : '');
-      const thumbUrl = p.image || p.img || (linkedArt ? getArticleThumb(linkedArt) : '');
+      const cleanPinImg = sanitizePinImageUrl(p.image || p.img);
+      const thumbUrl = (cleanPinImg && !wikiImageFailedUrls.has(cleanPinImg)) ? cleanPinImg : (linkedArt ? getArticleThumb(linkedArt) : '');
+      const mediaInner = thumbUrl
+        ? `<img src="${escHtml(thumbUrl)}" alt="${escHtml(pinName)}" loading="lazy" onerror="window.__maPinImgError(this,'${safeId}')">`
+        : buildPinPlaceholderHTML(pinName);
       const summaryText = cleanExcerpt(pinDesc || (linkedArt ? linkedArt.body : ''), 150);
       const html = `
         <div class="popup-card">
-          ${thumbUrl ? `<img src="${escHtml(thumbUrl)}" alt="${escHtml(pinName)}" loading="lazy" style="width:100%;height:130px;object-fit:cover;object-position:center 12%;border-radius:8px;" onerror="this.style.display='none'">` : ''}
+          <div class="ma-pin-media" data-pin-media="${safeId}">${mediaInner}</div>
           <h4>${escHtml(pinName)}</h4>
           ${eraLabel ? `<div style="margin:2px 0 6px;"><span class="era-badge">${escHtml(eraLabel)}</span></div>` : ''}
           ${summaryText ? `<p>${escHtml(summaryText)}</p>` : ''}
           ${linkedArt ? `<a class="btn btn-sm btn-primary" style="color:#fff;display:inline-flex;align-items:center;text-decoration:none;margin-top:6px;" href="#/article/${encodeURIComponent(linkedArt.slug)}">Нийтлэл унших →</a>` : ''}
         </div>
       `;
-      L.marker([lat, lng]).bindPopup(html).addTo(mainMarkersLayer);
+      const marker = L.marker([lat, lng]).bindPopup(html).addTo(mainMarkersLayer);
+      marker.on('popupopen', () => {
+        const cur = sanitizePinImageUrl(p.image || p.img);
+        if (!cur || wikiImageFailedUrls.has(cur)) resolvePinImage(p);
+      });
     }
     setTimeout(() => {
       if (!mainMap) return;
@@ -4315,7 +4556,10 @@ body.lg-scrolled .topbar {
     btn.onclick = () => {
       document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b === btn));
       document.querySelectorAll('.admin-pane').forEach(p => p.classList.toggle('active', p.id === `apane-${btn.dataset.atab}`));
-      if (btn.dataset.atab === 'pins') setTimeout(initPickerMap, 100);
+      if (btn.dataset.atab === 'pins') {
+        setTimeout(initPickerMap, 100);
+        resolveAllMapPinImages();
+      }
     };
   });
 
@@ -4641,17 +4885,25 @@ body.lg-scrolled .topbar {
 
     // Pins table
     document.getElementById('admin-pins-table').innerHTML = `
-      <tr><th>Газар</th><th>Координат</th><th>Үйлдэл</th></tr>
-      ${db.pins.map(p => `
+      <tr><th>Зураг</th><th>Газар</th><th>Координат</th><th>Үйлдэл</th></tr>
+      ${db.pins.map(p => {
+        const pinName = p.name || p.title || '';
+        const pinImg = sanitizePinImageUrl(p.image || p.img);
+        const safeId = escHtml(p.id);
+        const thumbHtml = pinImg && !wikiImageFailedUrls.has(pinImg)
+          ? `<img src="${escHtml(pinImg)}" alt="${escHtml(pinName)}" loading="lazy" onerror="window.__maPinImgError(this,'${safeId}',true)">`
+          : buildPinPlaceholderHTML(pinName, true);
+        return `
         <tr>
-          <td>${escHtml(p.name || p.title)}</td>
+          <td><div class="ma-admin-pin-thumb" data-admin-pin-thumb="${safeId}">${thumbHtml}</div></td>
+          <td>${escHtml(pinName)}</td>
           <td>${Number(p.lat).toFixed(4)}, ${Number(p.lng).toFixed(4)}</td>
           <td>
-            <button type="button" class="btn btn-sm" data-epin="${escHtml(p.id)}">Засах</button>
-            <button type="button" class="btn btn-sm" style="color:var(--danger);" data-dpin="${escHtml(p.id)}">Устгах</button>
+            <button type="button" class="btn btn-sm" data-epin="${safeId}">Засах</button>
+            <button type="button" class="btn btn-sm" style="color:var(--danger);" data-dpin="${safeId}">Устгах</button>
           </td>
-        </tr>
-      `).join('')}
+        </tr>`;
+      }).join('')}
     `;
     document.querySelectorAll('[data-epin]').forEach(b => {
       b.onclick = () => {
@@ -4889,6 +5141,7 @@ body.lg-scrolled .topbar {
     await initStorage();
     renderAll();
     handleHash();
+    resolveAllMapPinImages();
   })();
 })();
 </script>
