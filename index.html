@@ -5103,20 +5103,6 @@ body.lg-scrolled .topbar {
     })
   );
 
-  // Register any new/upgraded wiki titles into ARTICLE_WIKI_MAP / ARTICLE_WIKI_CAPTIONS
-  for (const up of LONG_FORM_ARTICLE_UPGRADES) {
-    if (up.wikiTitle && typeof ARTICLE_WIKI_MAP === 'object' && ARTICLE_WIKI_MAP) {
-      if (!ARTICLE_WIKI_MAP[up.slug]) {
-        ARTICLE_WIKI_MAP[up.slug] = [up.wikiTitle];
-      } else if (!ARTICLE_WIKI_MAP[up.slug].includes(up.wikiTitle)) {
-        ARTICLE_WIKI_MAP[up.slug].unshift(up.wikiTitle);
-      }
-    }
-    if (up.infoboxCaption && typeof ARTICLE_WIKI_CAPTIONS === 'object' && ARTICLE_WIKI_CAPTIONS && !ARTICLE_WIKI_CAPTIONS[up.slug]) {
-      ARTICLE_WIKI_CAPTIONS[up.slug] = up.infoboxCaption;
-    }
-  }
-
   function migrateAndMergeArticles(existingList) {
     const list = Array.isArray(existingList) ? existingList.map(a => ({ ...a })) : [];
     let changed = false;
@@ -5893,10 +5879,14 @@ body.lg-scrolled .topbar {
     'ikh-mogolyn-ezent-guren': 'Их Моголын эзэнт гүрний газар нутаг',
     'sakha-yakut': 'Саха (Якут) улсын газар нутаг'
   };
-  // Auto-register Batch 1 article Wikipedia titles & captions into ARTICLE_WIKI_MAP
-  for (const seed of BATCH_1_ARTICLES) {
-    if (seed.wikiTitle && !ARTICLE_WIKI_MAP[seed.slug]) {
-      ARTICLE_WIKI_MAP[seed.slug] = [seed.wikiTitle];
+  // Auto-register Batch 1 & upgraded article Wikipedia titles & captions into ARTICLE_WIKI_MAP
+  for (const seed of [...BATCH_1_ARTICLES, ...LONG_FORM_ARTICLE_UPGRADES]) {
+    if (seed.wikiTitle) {
+      if (!ARTICLE_WIKI_MAP[seed.slug]) {
+        ARTICLE_WIKI_MAP[seed.slug] = [seed.wikiTitle];
+      } else if (!ARTICLE_WIKI_MAP[seed.slug].includes(seed.wikiTitle)) {
+        ARTICLE_WIKI_MAP[seed.slug].unshift(seed.wikiTitle);
+      }
     }
     if (seed.infoboxCaption && !ARTICLE_WIKI_CAPTIONS[seed.slug]) {
       ARTICLE_WIKI_CAPTIONS[seed.slug] = seed.infoboxCaption;
