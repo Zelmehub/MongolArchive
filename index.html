@@ -234,6 +234,8 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
   font-family: var(--font);
   font-size: 15px;
   line-height: 1.55;
@@ -333,7 +335,7 @@ button:active:not(:disabled),
   transition: opacity 0.28s var(--ease-apple);
   pointer-events: none;
 }
-#ma-boot-loader.done { opacity: 0; }
+#ma-boot-loader.done { opacity: 0; visibility: hidden; }
 .ma-boot-top {
   height: var(--nav-h);
   max-width: 1440px;
@@ -1165,8 +1167,95 @@ body.lg-scrolled .topbar {
 .empty-state { text-align: center; padding: 48px 20px; color: var(--text-muted); }
 .empty-icon { font-size: 38px; margin-bottom: 10px; opacity: 0.7; }
 
-.drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 940; display: none; }
+.drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); z-index: 940; display: none; }
 .drawer-backdrop.open { display: block; }
+
+/* Back-to-Top Floating Glass Button */
+.btn-top {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0.5px solid var(--separator);
+  background: var(--lg-tint);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-rim-top);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.92);
+  transition: opacity 0.2s var(--ease-apple), transform 0.2s var(--ease-apple);
+  z-index: 930;
+}
+.btn-top.show { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+.btn-top:hover { background: var(--surface); color: var(--primary); }
+
+/* Mobile Chat Members Toggle Button */
+.btn-members-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: 0.5px solid var(--separator);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Admin KV & Gallery Builder Rows */
+.kv-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 1fr auto;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.kv-drag-handle {
+  cursor: grab;
+  color: var(--text-muted);
+  text-align: center;
+  user-select: none;
+}
+.kv-k, .kv-v, .gb-url, .gb-cap {
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 0.5px solid var(--separator-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  min-width: 0;
+}
+.kv-move-btn, .gb-del {
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  border: 0.5px solid var(--separator);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 12px;
+}
+.gallery-builder-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+  align-items: center;
+}
+.insta-composer-wrap { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.ma-tab-switched .view-section.active { animation: lgTabFade 0.2s var(--ease-apple); }
+@keyframes lgTabFade { from { opacity: 0.85; } to { opacity: 1; } }
 
 .footer, .ma-inner-footer { text-align: center; padding: 20px 16px; font-size: 12.5px; color: var(--text-muted); border-top: 0.5px solid var(--separator); margin-top: auto; }
 .ma-inner-footer { margin-top: 32px; padding-top: 16px; }
@@ -1185,57 +1274,135 @@ body { top: 0 !important; }
 }
 
 @media (max-width: 768px) {
-  .hamburger { display: inline-flex; width: 42px; height: 42px; }
-  .brand span, .status-pills { display: none; }
-  .topbar { padding: 0 10px; gap: 8px; }
-  .search-wrap { min-width: 0; }
-  .search-input { font-size: 15px; height: 38px; }
+  .hamburger { display: inline-flex; width: 42px; height: 42px; flex-shrink: 0; }
+  .brand span, .status-pills, .lang-toggle-wrap { display: none; }
+  .topbar { padding: 0 10px; gap: 6px; height: var(--nav-h); }
+  .search-wrap { min-width: 0; flex: 1; }
+  .search-input { font-size: 16px; height: 38px; padding-left: 32px; }
+  .theme-toggle { width: 38px; height: 38px; }
+  .auth-area .btn { min-height: 36px; padding: 6px 10px; font-size: 12.5px; }
+  .user-chip { padding: 2px 8px 2px 3px; max-width: 130px; overflow: hidden; }
+  .user-chip .role-badge { display: none; }
 
+  /* Floating Liquid Glass Bottom Tab Bar */
   .nav-tabs {
     position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    left: 10px;
+    right: 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
     margin: 0;
     z-index: 980;
-    height: 58px;
+    height: 62px;
     justify-content: space-around;
-    padding: 5px;
+    padding: 4px;
+    border-radius: 22px;
     background: var(--lg-tint);
     backdrop-filter: saturate(180%) blur(28px);
     -webkit-backdrop-filter: saturate(180%) blur(28px);
-    box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-rim-top);
+    box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-rim-top), inset 0 -0.5px 0 var(--lg-rim-bottom);
     border: 0.5px solid var(--separator);
   }
-  .nav-tab { flex: 1; min-height: 44px; font-size: 12px; padding: 6px 4px; display: inline-flex; align-items: center; justify-content: center; }
+  .nav-tab {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    font-size: 10.5px;
+    line-height: 1.15;
+    padding: 4px 3px;
+    white-space: normal;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+  }
 
-  .app-main { padding-bottom: calc(var(--bottom-nav-h) + 20px + env(safe-area-inset-bottom, 0px)); }
-  .wiki-layout { grid-template-columns: 1fr; padding: 12px 12px 24px; gap: 14px; }
-  .wiki-content { padding: 20px 18px; border-radius: var(--radius); }
+  .app-main { padding-bottom: calc(var(--bottom-nav-h) + 28px + env(safe-area-inset-bottom, 0px)); }
+  .wiki-layout { grid-template-columns: 1fr; padding: 12px 10px 24px; gap: 14px; }
+  .wiki-content { padding: 18px 16px; border-radius: var(--radius); }
+  .article-title { font-size: 24px; }
+  .article-body { font-size: 15.5px; line-height: 1.68; }
+  .article-body table, .admin-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .article-gallery { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .wiki-infobox { position: static; max-height: none; border-radius: var(--radius); }
+  .infobox-nav button { min-height: 44px; }
+  .pdf-print-btn { min-height: 44px; }
+  .ma-card-grid { grid-template-columns: 1fr; gap: 10px; }
+  .ma-card { padding: 14px 16px; min-height: 52px; }
+
+  /* Slide-in Left Drawers */
   .wiki-sidebar, .chat-sidebar {
     position: fixed;
     top: var(--nav-h);
     left: 0;
-    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
-    width: 270px;
+    bottom: calc(var(--bottom-nav-h) + 12px + env(safe-area-inset-bottom, 0px));
+    width: min(280px, 82vw);
     max-height: none;
     border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
     z-index: 955;
     transform: translateX(-105%);
     transition: transform 0.24s var(--ease-apple);
+    -webkit-overflow-scrolling: touch;
   }
   .wiki-sidebar.drawer-open, .chat-sidebar.drawer-open { transform: translateX(0); }
-  .map-container { padding: 12px 12px 20px; }
+  .sidebar-link { min-height: 42px; }
+
+  /* Slide-in Right Chat Members Drawer */
+  .btn-members-toggle { display: inline-flex; }
+  .chat-members {
+    display: block;
+    position: fixed;
+    top: var(--nav-h);
+    right: 0;
+    bottom: calc(var(--bottom-nav-h) + 12px + env(safe-area-inset-bottom, 0px));
+    width: min(260px, 80vw);
+    max-height: none;
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    z-index: 955;
+    transform: translateX(105%);
+    transition: transform 0.24s var(--ease-apple);
+    -webkit-overflow-scrolling: touch;
+  }
+  .chat-members.drawer-open { transform: translateX(0); }
+
+  .timeline-container { padding: 16px 12px 32px; }
+  .timeline-spine { padding-left: 22px; }
+  .timeline-card { padding: 14px 16px; border-radius: var(--radius); }
+  .timeline-card::before { left: -21px; top: 20px; width: 10px; height: 10px; }
+
+  .map-container { padding: 10px 10px 20px; }
   #history-map {
-    height: calc(100dvh - var(--nav-h) - var(--bottom-nav-h) - 110px);
+    height: calc(100dvh - var(--nav-h) - var(--bottom-nav-h) - 120px);
     min-height: 360px;
     border-radius: var(--radius);
   }
-  .chat-layout { grid-template-columns: 1fr; padding: 10px; }
-  .chat-main { max-height: calc(100vh - var(--nav-h) - var(--bottom-nav-h) - 28px); }
+
+  .chat-layout { grid-template-columns: 1fr; padding: 8px; gap: 8px; min-height: calc(100dvh - var(--nav-h) - var(--bottom-nav-h) - 24px); }
+  .chat-main { max-height: calc(100dvh - var(--nav-h) - var(--bottom-nav-h) - 28px); border-radius: var(--radius); }
+  .chat-header { padding: 10px 12px; gap: 8px; }
+  .chat-header h3 { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chat-feed { padding: 12px; }
+  .chat-composer { padding: 10px 12px; }
+  .chat-msg-img { max-width: 100%; }
+
+  /* Native iOS-style Bottom Sheet Modals on Mobile */
+  .modal-backdrop { padding: 0; align-items: flex-end; }
+  .modal, .modal-xl { max-width: 100%; width: 100%; max-height: 92dvh; border-radius: 22px 22px 0 0; }
+  .modal-body { padding: 16px; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .kv-row { grid-template-columns: 24px 1fr; }
+  .gallery-builder-row { grid-template-columns: 1fr; }
+
+  .toast { bottom: calc(var(--bottom-nav-h) + 22px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 24px); text-align: center; }
+  .btn-top { right: 14px; bottom: calc(var(--bottom-nav-h) + 22px + env(safe-area-inset-bottom, 0px)); width: 42px; height: 42px; }
   .ma-boot-grid { grid-template-columns: 1fr; }
   .ma-boot-side, .ma-boot-info { display: none; }
-  .lang-toggle-wrap { display: none; }
+}
+
+@media (max-width: 480px) {
+  .btn-label { display: none; }
+  .nav-tab { font-size: 10px; }
+  .search-input { font-size: 16px; }
+  .auth-area .btn { padding: 6px 9px; font-size: 12px; }
 }
 
 /* ---------- 12. Reduced Motion ---------- */
@@ -3235,6 +3402,7 @@ body { top: 0 !important; }
   const closeDrawers = () => {
     document.getElementById('wiki-sidebar')?.classList.remove('drawer-open');
     document.getElementById('chat-sidebar')?.classList.remove('drawer-open');
+    document.getElementById('chat-members')?.classList.remove('drawer-open');
     backdrop?.classList.remove('open');
   };
   document.getElementById('btn-hamburger')?.addEventListener('click', () => {
@@ -3302,8 +3470,8 @@ body { top: 0 !important; }
       : 'MongolArchive - Монголын Түүхийн Нэвтэрхий Толь';
   };
   window.addEventListener('hashchange', () => setTimeout(updateTitle, 60));
-})();
-// 8. Mobile Chat Members Drawer Button (👥)
+
+  // 8. Mobile Chat Members Drawer Button (👥)
   const chatHeader = document.querySelector('.chat-header');
   const membersDrawer = document.getElementById('chat-members');
   if (chatHeader && membersDrawer && !document.getElementById('btn-members-toggle')) {
@@ -3313,6 +3481,7 @@ body { top: 0 !important; }
     mBtn.className = 'btn-members-toggle';
     mBtn.textContent = '👥';
     mBtn.title = 'Гишүүд';
+    mBtn.setAttribute('aria-label', 'Гишүүдийн жагсаалт');
     mBtn.onclick = () => {
       const opening = !membersDrawer.classList.contains('drawer-open');
       closeDrawers();
@@ -3322,7 +3491,6 @@ body { top: 0 !important; }
     chatHeader.appendChild(mBtn);
   }
   const _origClose = closeDrawers;
-  backdrop?.addEventListener('click', () => membersDrawer?.classList.remove('drawer-open'));
 
   // 9. Touch Swipe Gestures (Edge-swipe right opens drawer, swipe left closes)
   let touchStartX = 0, touchStartY = 0;
@@ -3365,6 +3533,7 @@ body { top: 0 !important; }
       if (navigator.vibrate) navigator.vibrate(10);
     });
   });
+})();
 </script>
 
 <script>
