@@ -3297,48 +3297,26 @@ GITHUB PAGES DEPLOYMENT:
       .footer { display: none !important; }
     }
 
-/* === MONGOLARCHIVE: UNIFIED APPLE DESIGN SYSTEM (macOS + iOS) === */
+/* === MONGOLARCHIVE: CYBER 2027 OBSIDIAN GREEN === */
 :root {
-  --ap-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Noto Sans Mongolian", system-ui, sans-serif;
-  --ap-bg: #f5f5f7;
-  --ap-surface: #ffffff;
-  --ap-surface-2: #fafafa;
-  --ap-chrome: rgba(255, 255, 255, 0.78);
-  --ap-label: #1d1d1f;
-  --ap-secondary: #6e6e73;
-  --ap-tertiary: #86868b;
-  --ap-sep: rgba(0, 0, 0, 0.09);
-  --ap-sep-strong: rgba(0, 0, 0, 0.14);
-  --ap-fill: rgba(120, 120, 128, 0.10);
-  --ap-fill-hover: rgba(120, 120, 128, 0.16);
-  --ap-accent: #0071e3;
-  --ap-accent-soft: rgba(0, 113, 227, 0.10);
-  --ap-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 16px rgba(0, 0, 0, 0.035), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
-  --ap-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.04), 0 10px 26px rgba(0, 0, 0, 0.07), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
-  --ap-shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.09), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
-  --ap-radius: 16px;
+  --cy-font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans Mongolian", system-ui, sans-serif;
+  --cy-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", ui-monospace, monospace;
+  --cy-bg: #050806;
+  --cy-surface: #0b110d;
+  --cy-surface-2: #101913;
+  --cy-chrome: rgba(5, 8, 6, 0.84);
+  --cy-text: #e6f4ec;
+  --cy-muted: #7d998a;
+  --cy-green: #00ff88;
+  --cy-green-2: #34d399;
+  --cy-green-soft: rgba(0, 255, 136, 0.11);
+  --cy-green-glow: 0 0 18px rgba(0, 255, 136, 0.22);
+  --cy-border: rgba(0, 255, 136, 0.15);
+  --cy-border-strong: rgba(0, 255, 136, 0.38);
+  --cy-radius: 12px;
 }
 
-[data-theme="dark"], body.dark, html.dark {
-  --ap-bg: #000000;
-  --ap-surface: #1c1c1e;
-  --ap-surface-2: #242426;
-  --ap-chrome: rgba(28, 28, 30, 0.78);
-  --ap-label: #f5f5f7;
-  --ap-secondary: #a1a1a6;
-  --ap-tertiary: #8e8e93;
-  --ap-sep: rgba(255, 255, 255, 0.10);
-  --ap-sep-strong: rgba(255, 255, 255, 0.16);
-  --ap-fill: rgba(120, 120, 128, 0.24);
-  --ap-fill-hover: rgba(120, 120, 128, 0.34);
-  --ap-accent: #0a84ff;
-  --ap-accent-soft: rgba(10, 132, 255, 0.18);
-  --ap-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
-  --ap-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.4), 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
-  --ap-shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
-}
-
-/* Skeleton-ийг бүрэн нуух */
+/* Skeleton бүрэн нуух */
 #ma-boot-loader {
   display: none !important;
   opacity: 0 !important;
@@ -3346,25 +3324,24 @@ GITHUB PAGES DEPLOYMENT:
   pointer-events: none !important;
 }
 
-/* Суурь цэвэрлэгээ + fixed эцэг эвдрэлгүй байх */
 html, body {
-  font-family: var(--ap-font) !important;
-  background: var(--ap-bg) !important;
-  background-image: none !important;
-  color: var(--ap-label) !important;
+  font-family: var(--cy-font) !important;
+  background-color: var(--cy-bg) !important;
+  background-image:
+    radial-gradient(900px 420px at 50% -10%, rgba(0, 255, 136, 0.08), transparent 65%),
+    radial-gradient(rgba(0, 255, 136, 0.055) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 22px 22px !important;
+  background-attachment: fixed !important;
+  color: var(--cy-text) !important;
   margin: 0 !important;
   padding: 0 !important;
   height: auto !important;
   min-height: 100vh !important;
   -webkit-font-smoothing: antialiased !important;
-  -moz-osx-font-smoothing: grayscale !important;
   contain: none !important;
   transform: none !important;
-  animation: none !important;
 }
-body::before, body::after, .lg-aurora, .aurora-bg {
-  display: none !important;
-}
+body::before, body::after, .lg-aurora, .aurora-bg { display: none !important; }
 main, .main, #app, .app, .app-shell, .content-wrap {
   padding-top: 0 !important;
   margin-top: 0 !important;
@@ -3372,42 +3349,43 @@ main, .main, #app, .app, .app-shell, .content-wrap {
   transform: none !important;
 }
 
-/* --- CHROME: Нэгдмэл 52px Apple Toolbar --- */
+/* --- TOPBAR --- */
 .topbar {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
   right: 0 !important;
-  height: 52px !important;
+  height: 54px !important;
   padding: 0 20px !important;
   margin: 0 !important;
   display: flex !important;
   align-items: center !important;
-  background: var(--ap-chrome) !important;
-  backdrop-filter: saturate(180%) blur(28px) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
+  background: var(--cy-chrome) !important;
+  backdrop-filter: saturate(160%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(160%) blur(20px) !important;
   border: none !important;
-  border-bottom: 0.5px solid var(--ap-sep-strong) !important;
+  border-bottom: 1px solid var(--cy-border) !important;
   border-radius: 0 !important;
-  box-shadow: none !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45) !important;
   overflow: visible !important;
   z-index: 1000 !important;
 }
 .topbar::before, .topbar::after { display: none !important; }
 
 .brand, .brand-name {
-  font-family: var(--ap-font) !important;
-  font-weight: 600 !important;
+  font-family: var(--cy-font) !important;
+  font-weight: 700 !important;
   font-size: 16px !important;
-  letter-spacing: -0.02em !important;
-  color: var(--ap-label) !important;
+  letter-spacing: 0.01em !important;
+  color: #ffffff !important;
 }
 .brand-mark {
-  border-radius: 8px !important;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.12) !important;
+  border-radius: 7px !important;
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.35) !important;
+  border: 1px solid var(--cy-border-strong) !important;
 }
 
-/* Хайлт: алдаагүй, үсрэхгүй 32px Spotlight талбар */
+/* Хайлт */
 .search-wrap {
   position: relative !important;
   display: flex !important;
@@ -3419,28 +3397,29 @@ main, .main, #app, .app, .app-shell, .content-wrap {
   height: 32px !important;
   line-height: 32px !important;
   padding: 0 12px 0 32px !important;
-  margin: 0 !important;
-  font-family: var(--ap-font) !important;
+  font-family: var(--cy-font) !important;
   font-size: 13px !important;
-  color: var(--ap-label) !important;
-  background: var(--ap-fill) !important;
-  border: 1px solid transparent !important;
-  border-radius: 9px !important;
+  color: var(--cy-text) !important;
+  background: rgba(16, 25, 19, 0.9) !important;
+  border: 1px solid var(--cy-border) !important;
+  border-radius: 8px !important;
   box-shadow: none !important;
   outline: none !important;
-  box-sizing: border-box !important;
-  transition: background 0.14s ease, border-color 0.14s ease !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+.search-input::placeholder, #global-search::placeholder {
+  color: var(--cy-muted) !important;
 }
 .search-input:focus, #global-search:focus {
-  background: var(--ap-surface) !important;
-  border-color: var(--ap-accent) !important;
-  box-shadow: 0 0 0 3px var(--ap-accent-soft) !important;
+  border-color: var(--cy-green) !important;
+  box-shadow: 0 0 0 2px var(--cy-green-soft), var(--cy-green-glow) !important;
 }
 .search-wrap svg, .search-wrap .search-icon {
   position: absolute !important;
   left: 10px !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
+  color: var(--cy-green) !important;
   pointer-events: none !important;
 }
 #search-results {
@@ -3449,48 +3428,45 @@ main, .main, #app, .app, .app-shell, .content-wrap {
   left: 0 !important;
   right: 0 !important;
   min-width: 280px !important;
-  max-height: 60vh !important;
-  overflow-y: auto !important;
-  background: var(--ap-surface) !important;
-  color: var(--ap-label) !important;
-  border: none !important;
-  border-radius: 12px !important;
-  box-shadow: 0 14px 36px rgba(0,0,0,0.14), 0 0 0 0.5px var(--ap-sep-strong) !important;
+  background: var(--cy-surface) !important;
+  color: var(--cy-text) !important;
+  border: 1px solid var(--cy-border-strong) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), var(--cy-green-glow) !important;
   z-index: 2500 !important;
 }
 
-/* Segmented Control Tabs */
+/* Табууд */
 .nav-tabs {
-  background: var(--ap-fill) !important;
+  background: rgba(16, 25, 19, 0.85) !important;
+  border: 1px solid var(--cy-border) !important;
+  border-radius: 8px !important;
   padding: 3px !important;
-  border-radius: 9px !important;
-  border: none !important;
-  box-shadow: none !important;
   gap: 2px !important;
+  box-shadow: none !important;
 }
 .nav-tab {
-  font-family: var(--ap-font) !important;
+  font-family: var(--cy-font) !important;
   font-size: 12.5px !important;
   font-weight: 500 !important;
-  color: var(--ap-secondary) !important;
+  color: var(--cy-muted) !important;
   background: transparent !important;
   border: none !important;
-  border-radius: 7px !important;
+  border-radius: 6px !important;
   padding: 5px 12px !important;
-  box-shadow: none !important;
   white-space: nowrap !important;
-  transition: background 0.18s cubic-bezier(0.32, 0.72, 0, 1), color 0.14s ease, transform 0.1s ease !important;
+  box-shadow: none !important;
+  transition: color 0.14s ease, background 0.14s ease !important;
 }
-.nav-tab:hover { color: var(--ap-label) !important; }
+.nav-tab:hover { color: #ffffff !important; }
 .nav-tab.active {
-  background: var(--ap-surface) !important;
-  color: var(--ap-label) !important;
+  background: var(--cy-green-soft) !important;
+  color: var(--cy-green) !important;
   font-weight: 600 !important;
-  box-shadow: var(--ap-shadow-thumb) !important;
+  box-shadow: inset 0 0 0 1px var(--cy-border-strong) !important;
 }
-.nav-tab:active, button:active { transform: scale(0.96) !important; }
 
-/* Товчнууд & Auth: нэг жигд 32px */
+/* Auth товчнууд: ижил хэмжээтэй 32px */
 .auth-area, #auth-area {
   display: inline-flex !important;
   align-items: center !important;
@@ -3502,63 +3478,66 @@ main, .main, #app, .app, .app-shell, .content-wrap {
   align-items: center !important;
   justify-content: center !important;
   height: 32px !important;
-  min-width: 94px !important;
+  min-width: 96px !important;
   padding: 0 12px !important;
-  font-family: var(--ap-font) !important;
+  font-family: var(--cy-font) !important;
   font-size: 12.5px !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   border-radius: 8px !important;
-  border: none !important;
-  box-shadow: none !important;
   white-space: nowrap !important;
   cursor: pointer !important;
-  transition: background 0.14s ease, opacity 0.14s ease, transform 0.1s ease !important;
+  transition: all 0.15s ease !important;
 }
 .auth-area button:first-child, #auth-area button:first-child {
-  background: var(--ap-fill) !important;
-  color: var(--ap-label) !important;
+  background: var(--cy-surface-2) !important;
+  color: var(--cy-text) !important;
+  border: 1px solid var(--cy-border) !important;
 }
 .auth-area button:first-child:hover, #auth-area button:first-child:hover {
-  background: var(--ap-fill-hover) !important;
+  border-color: var(--cy-border-strong) !important;
+  color: var(--cy-green) !important;
 }
 .auth-area button:last-child, #auth-area button:last-child {
-  background: var(--ap-accent) !important;
-  color: #ffffff !important;
+  background: var(--cy-green) !important;
+  color: #031109 !important;
+  border: 1px solid var(--cy-green) !important;
+  box-shadow: 0 0 14px rgba(0, 255, 136, 0.28) !important;
 }
 .auth-area button:last-child:hover, #auth-area button:last-child:hover {
-  opacity: 0.90 !important;
+  background: #34ff9f !important;
+  box-shadow: 0 0 22px rgba(0, 255, 136, 0.45) !important;
 }
 .auth-area button:only-child, #auth-area button:only-child {
-  background: var(--ap-fill) !important;
-  color: var(--ap-label) !important;
+  background: var(--cy-surface-2) !important;
+  color: var(--cy-green) !important;
+  border: 1px solid var(--cy-border-strong) !important;
   min-width: auto !important;
+  box-shadow: none !important;
 }
 
 .hamburger, .theme-toggle, .lang-toggle-wrap select {
   height: 32px !important;
-  background: var(--ap-fill) !important;
-  color: var(--ap-label) !important;
-  border: none !important;
+  background: var(--cy-surface-2) !important;
+  color: var(--cy-text) !important;
+  border: 1px solid var(--cy-border) !important;
   border-radius: 8px !important;
   box-shadow: none !important;
-  font-family: var(--ap-font) !important;
   font-size: 12.5px !important;
-  font-weight: 500 !important;
 }
 .lang-toggle-wrap select { padding: 0 10px !important; }
 .status-pills .pill, #pill-engine, #pill-storage {
-  background: var(--ap-fill) !important;
-  color: var(--ap-secondary) !important;
-  border: none !important;
-  border-radius: 999px !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
+  font-family: var(--cy-mono) !important;
+  background: var(--cy-green-soft) !important;
+  color: var(--cy-green) !important;
+  border: 1px solid var(--cy-border) !important;
+  border-radius: 6px !important;
+  font-size: 10.5px !important;
   box-shadow: none !important;
 }
 
-/* --- VIEW SWITCHING (display-г JS өөрөө удирдана) --- */
+/* --- VIEW SWITCHING --- */
 #view-encyclopedia {
-  padding: 68px 0 20px 0 !important;
+  padding: 70px 0 20px 0 !important;
   margin: 0 !important;
   background: transparent !important;
 }
@@ -3568,13 +3547,12 @@ main, .main, #app, .app, .app-shell, .content-wrap {
   display: none !important;
 }
 
-/* --- DESKTOP: ЯГ ТЭГШ ХЭМТЭЙ 3 БАГАНА (68px дээр, 20px доор, 20px зай) --- */
+/* --- DESKTOP: ТЭГШ ХЭМТЭЙ 3 БАГАНА --- */
 @media (min-width: 1025px) {
   .wiki-layout {
     display: block !important;
     grid-template-columns: none !important;
     width: 100% !important;
-    max-width: none !important;
     padding: 0 !important;
     margin: 0 !important;
     contain: none !important;
@@ -3584,39 +3562,27 @@ main, .main, #app, .app, .app-shell, .content-wrap {
   .wiki-sidebar,
   .wiki-infobox {
     position: fixed !important;
-    top: 68px !important;
+    top: 70px !important;
     bottom: 20px !important;
     width: 268px !important;
-    max-height: calc(100vh - 88px) !important;
-    height: auto !important;
+    max-height: calc(100vh - 90px) !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
-    background: var(--ap-surface) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: none !important;
-    border-radius: var(--ap-radius) !important;
-    box-shadow: var(--ap-shadow-card) !important;
+    background: var(--cy-surface) !important;
+    border: 1px solid var(--cy-border) !important;
+    border-radius: var(--cy-radius) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
     box-sizing: border-box !important;
     z-index: 40 !important;
     scrollbar-width: thin;
+    scrollbar-color: rgba(0, 255, 136, 0.3) transparent;
   }
-  .wiki-sidebar {
-    left: 20px !important;
-    right: auto !important;
-    padding: 14px 12px 18px !important;
-  }
-  .wiki-infobox {
-    right: 20px !important;
-    left: auto !important;
-    padding: 0 0 12px 0 !important;
-  }
+  .wiki-sidebar { left: 20px !important; right: auto !important; padding: 14px 12px 18px !important; }
+  .wiki-infobox { right: 20px !important; left: auto !important; padding: 0 0 12px 0 !important; }
   .wiki-infobox[hidden],
   .wiki-infobox:empty,
   .wiki-infobox[style*="display: none"],
-  .wiki-infobox[style*="display:none"] {
-    display: none !important;
-  }
+  .wiki-infobox[style*="display:none"] { display: none !important; }
 
   .wiki-content, .article-card {
     display: flex !important;
@@ -3624,18 +3590,15 @@ main, .main, #app, .app, .app-shell, .content-wrap {
     width: calc(100% - 616px) !important;
     max-width: none !important;
     margin: 0 308px !important;
-    min-height: calc(100vh - 88px) !important;
+    min-height: calc(100vh - 90px) !important;
     padding: 32px 38px 24px !important;
-    background: var(--ap-surface) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: none !important;
-    border-radius: var(--ap-radius) !important;
-    box-shadow: var(--ap-shadow-card) !important;
+    background: var(--cy-surface) !important;
+    border: 1px solid var(--cy-border) !important;
+    border-radius: var(--cy-radius) !important;
+    box-shadow: 0 10px 36px rgba(0, 0, 0, 0.50) !important;
     box-sizing: border-box !important;
   }
 
-  /* Infobox нуугдсан бол (Нийтлэлийн жагсаалт) голын карт баруун тийш жигд тэлнэ */
   .wiki-layout:has(.wiki-infobox[style*="display: none"]) .wiki-content,
   .wiki-layout:has(.wiki-infobox[style*="display:none"]) .wiki-content,
   .wiki-layout:has(.wiki-infobox:empty) .wiki-content,
@@ -3648,134 +3611,126 @@ main, .main, #app, .app, .app-shell, .content-wrap {
 
 @media (min-width: 1025px) and (max-width: 1240px) {
   .wiki-sidebar, .wiki-infobox { width: 232px !important; }
-  .wiki-content, .article-card {
-    width: calc(100% - 544px) !important;
-    margin: 0 272px !important;
-    padding: 26px 28px 22px !important;
-  }
+  .wiki-content, .article-card { width: calc(100% - 544px) !important; margin: 0 272px !important; padding: 26px 28px 22px !important; }
   .wiki-layout:has(.wiki-infobox[style*="display: none"]) .wiki-content,
   .wiki-layout:has(.wiki-infobox[style*="display:none"]) .wiki-content,
   .wiki-layout:has(.wiki-infobox:empty) .wiki-content,
-  .wiki-layout:has(.wiki-infobox[hidden]) .wiki-content {
-    width: calc(100% - 292px) !important;
-    margin-left: 272px !important;
-    margin-right: 20px !important;
-  }
+  .wiki-layout:has(.wiki-infobox[hidden]) .wiki-content { width: calc(100% - 292px) !important; margin-left: 272px !important; margin-right: 20px !important; }
 }
 
-/* --- Sidebar --- */
+/* --- SIDEBAR --- */
 .sidebar-title {
-  font-size: 12px !important;
+  font-family: var(--cy-mono) !important;
+  font-size: 11px !important;
   font-weight: 600 !important;
-  text-transform: none !important;
-  letter-spacing: 0 !important;
-  color: var(--ap-tertiary) !important;
-  padding: 10px 10px 4px !important;
-  border: none !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: var(--cy-green) !important;
+  padding: 10px 10px 6px !important;
+  border-bottom: 1px solid var(--cy-border) !important;
+  margin-bottom: 6px !important;
 }
 .sidebar-link {
   font-size: 13px !important;
-  font-weight: 400 !important;
-  color: var(--ap-label) !important;
-  border-radius: 8px !important;
+  color: var(--cy-text) !important;
+  border-radius: 7px !important;
   padding: 6px 10px !important;
   margin: 1px 0 !important;
   background: transparent !important;
-  border: none !important;
-  transition: background 0.12s ease !important;
+  border: 1px solid transparent !important;
+  transition: all 0.12s ease !important;
 }
-.sidebar-link:hover { background: var(--ap-fill) !important; }
+.sidebar-link:hover {
+  background: var(--cy-surface-2) !important;
+  border-color: var(--cy-border) !important;
+}
 .sidebar-link.active {
-  background: var(--ap-accent-soft) !important;
-  color: var(--ap-accent) !important;
+  background: var(--cy-green-soft) !important;
+  color: var(--cy-green) !important;
+  border-color: var(--cy-border-strong) !important;
   font-weight: 600 !important;
 }
 
-/* --- Нийтлэлийн типографи ба контент --- */
+/* --- НИЙТЛЭЛ --- */
 .article-header {
-  border-bottom: 0.5px solid var(--ap-sep) !important;
+  border-bottom: 1px solid var(--cy-border) !important;
   padding-bottom: 16px !important;
   margin-bottom: 22px !important;
 }
 .article-title, .ma-list-title {
-  font-family: var(--ap-font) !important;
+  font-family: var(--cy-font) !important;
   font-size: 32px !important;
   font-weight: 700 !important;
-  letter-spacing: -0.03em !important;
-  line-height: 1.15 !important;
-  color: var(--ap-label) !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
   border: none !important;
 }
 .article-body {
-  font-family: var(--ap-font) !important;
-  font-size: 16px !important;
-  line-height: 1.65 !important;
-  color: var(--ap-label) !important;
+  font-size: 15.5px !important;
+  line-height: 1.68 !important;
+  color: var(--cy-text) !important;
 }
 .article-body h2, .article-body h3 {
-  font-family: var(--ap-font) !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.02em !important;
-  color: var(--ap-label) !important;
-  border-bottom: 0.5px solid var(--ap-sep) !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid var(--cy-border) !important;
   padding-bottom: 6px !important;
   margin-top: 28px !important;
 }
-.article-body a, a.wiki-link { color: var(--ap-accent) !important; text-decoration: none !important; }
+.article-body a, a.wiki-link { color: var(--cy-green) !important; text-decoration: none !important; }
 .article-body a:hover, a.wiki-link:hover { text-decoration: underline !important; }
-
 .article-body blockquote {
-  background: var(--ap-accent-soft) !important;
-  border-left: 3px solid var(--ap-accent) !important;
-  border-radius: 0 10px 10px 0 !important;
+  background: var(--cy-green-soft) !important;
+  border-left: 3px solid var(--cy-green) !important;
+  border-radius: 0 8px 8px 0 !important;
   padding: 14px 18px !important;
-  color: var(--ap-label) !important;
+  color: var(--cy-text) !important;
 }
-
 .article-body table {
   width: 100% !important;
   border-collapse: separate !important;
   border-spacing: 0 !important;
-  border: 0.5px solid var(--ap-sep-strong) !important;
-  border-radius: 12px !important;
+  border: 1px solid var(--cy-border) !important;
+  border-radius: 10px !important;
   overflow: hidden !important;
   margin: 18px 0 !important;
 }
 .article-body th, .article-body td {
   border: none !important;
-  border-bottom: 0.5px solid var(--ap-sep) !important;
+  border-bottom: 1px solid var(--cy-border) !important;
   padding: 10px 14px !important;
   text-align: left !important;
 }
 .article-body th {
-  background: var(--ap-surface-2) !important;
+  background: var(--cy-surface-2) !important;
+  color: var(--cy-green) !important;
+  font-family: var(--cy-mono) !important;
+  font-size: 12px !important;
   font-weight: 600 !important;
-  font-size: 13px !important;
 }
-.article-body th + th, .article-body td + td {
-  border-left: 0.5px solid var(--ap-sep) !important;
-}
+.article-body th + th, .article-body td + td { border-left: 1px solid var(--cy-border) !important; }
 .article-body tr:last-child td { border-bottom: none !important; }
 
-/* Infobox */
+/* --- INFOBOX --- */
 .infobox-header {
-  background: var(--ap-surface-2) !important;
-  color: var(--ap-label) !important;
-  font-size: 14px !important;
-  font-weight: 600 !important;
-  border-bottom: 0.5px solid var(--ap-sep) !important;
+  background: var(--cy-surface-2) !important;
+  color: var(--cy-green) !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid var(--cy-border) !important;
   padding: 12px 14px !important;
   text-align: center !important;
 }
 .infobox-img-wrap { padding: 10px 12px !important; }
-.infobox-img-wrap img { border-radius: 10px !important; }
+.infobox-img-wrap img {
+  border-radius: 8px !important;
+  border: 1px solid var(--cy-border) !important;
+}
 .infobox-table { width: 100% !important; border-collapse: collapse !important; }
-.infobox-table tr { border-bottom: 0.5px solid var(--ap-sep) !important; }
+.infobox-table tr { border-bottom: 1px solid var(--cy-border) !important; }
 .infobox-table tr:last-child { border-bottom: none !important; }
-.infobox-table th { font-size: 12px !important; font-weight: 500 !important; color: var(--ap-secondary) !important; padding: 8px 12px !important; background: transparent !important; }
-.infobox-table td { font-size: 13px !important; color: var(--ap-label) !important; padding: 8px 12px !important; background: transparent !important; }
+.infobox-table th { color: var(--cy-muted) !important; font-size: 12px !important; padding: 8px 12px !important; background: transparent !important; }
+.infobox-table td { color: var(--cy-text) !important; font-size: 13px !important; padding: 8px 12px !important; background: transparent !important; }
 
-/* Нийтлэлийн жагсаалтын картууд */
+/* --- НИЙТЛЭЛИЙН ЖАГСААЛТЫН КАРТУУД --- */
 .ma-card-grid {
   display: grid !important;
   grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)) !important;
@@ -3788,156 +3743,122 @@ main, .main, #app, .app, .app-shell, .content-wrap {
   justify-content: space-between !important;
   min-height: 118px !important;
   padding: 18px 20px !important;
-  background: var(--ap-surface-2) !important;
-  border: none !important;
-  border-radius: 14px !important;
-  box-shadow: 0 0 0 0.5px var(--ap-sep) !important;
+  background: var(--cy-surface-2) !important;
+  border: 1px solid var(--cy-border) !important;
+  border-radius: 12px !important;
   cursor: pointer !important;
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background 0.18s ease !important;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
 }
 .ma-card:hover {
-  background: var(--ap-surface) !important;
   transform: translateY(-2px) !important;
-  box-shadow: var(--ap-shadow-hover) !important;
+  border-color: var(--cy-green) !important;
+  box-shadow: var(--cy-green-glow) !important;
 }
-.ma-card:active { transform: scale(0.985) !important; }
 .ma-card-title {
   font-size: 15.5px !important;
   font-weight: 600 !important;
-  line-height: 1.32 !important;
-  letter-spacing: -0.015em !important;
-  color: var(--ap-label) !important;
+  color: #ffffff !important;
   margin-bottom: 14px !important;
 }
-.ma-card-meta {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 6px !important;
-  margin-top: auto !important;
-}
+.ma-card-meta { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; margin-top: auto !important; }
 .ma-card-meta span:first-child {
-  background: var(--ap-fill) !important;
-  color: var(--ap-secondary) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: var(--cy-muted) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
   font-size: 11px !important;
-  font-weight: 500 !important;
   padding: 3px 8px !important;
-  border-radius: 6px !important;
+  border-radius: 5px !important;
 }
 .ma-card-meta span:last-child {
-  background: var(--ap-accent-soft) !important;
-  color: var(--ap-accent) !important;
+  font-family: var(--cy-mono) !important;
+  background: var(--cy-green-soft) !important;
+  color: var(--cy-green) !important;
+  border: 1px solid var(--cy-border) !important;
   font-size: 11px !important;
   font-weight: 600 !important;
   padding: 3px 8px !important;
-  border-radius: 6px !important;
+  border-radius: 5px !important;
 }
 
 .references-box {
-  background: var(--ap-surface-2) !important;
-  border: none !important;
-  border-radius: 12px !important;
-  box-shadow: 0 0 0 0.5px var(--ap-sep) !important;
+  background: var(--cy-surface-2) !important;
+  border: 1px solid var(--cy-border) !important;
+  border-radius: 10px !important;
   padding: 16px 20px !important;
 }
 
-/* --- Timeline, Map, Chat, Modal --- */
+/* --- TIMELINE, MAP, CHAT, MODAL --- */
 #view-timeline, #view-map, #view-community, #view-chat {
-  padding: 68px 20px 24px 20px !important;
+  padding: 70px 20px 24px 20px !important;
   background: transparent !important;
 }
 .timeline-card, .timeline-item, .tl-item, .tl-card,
 .map-sidebar, .map-panel, .chat-sidebar, .chat-main,
 .community-card, .insta-post, .feed-card, .leaflet-container {
-  background: var(--ap-surface) !important;
-  color: var(--ap-label) !important;
-  border: none !important;
-  border-radius: var(--ap-radius) !important;
-  box-shadow: var(--ap-shadow-card) !important;
+  background: var(--cy-surface) !important;
+  color: var(--cy-text) !important;
+  border: 1px solid var(--cy-border) !important;
+  border-radius: var(--cy-radius) !important;
 }
 .leaflet-container { overflow: hidden !important; }
-.leaflet-control-zoom {
-  border: none !important;
-  border-radius: 10px !important;
-  overflow: hidden !important;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.14), 0 0 0 0.5px var(--ap-sep) !important;
-}
 .leaflet-control-zoom a {
-  background: var(--ap-chrome) !important;
-  backdrop-filter: saturate(180%) blur(20px) !important;
-  color: var(--ap-label) !important;
-  border: none !important;
-  border-bottom: 0.5px solid var(--ap-sep) !important;
+  background: var(--cy-surface-2) !important;
+  color: var(--cy-green) !important;
+  border-color: var(--cy-border) !important;
 }
-.leaflet-popup-content-wrapper {
-  background: var(--ap-surface) !important;
-  color: var(--ap-label) !important;
-  border-radius: 12px !important;
-  box-shadow: 0 10px 28px rgba(0,0,0,0.16), 0 0 0 0.5px var(--ap-sep) !important;
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background: var(--cy-surface) !important;
+  color: var(--cy-text) !important;
+  border: 1px solid var(--cy-border) !important;
 }
-.leaflet-popup-tip { background: var(--ap-surface) !important; }
-
 #chat-input, .chat-input {
-  background: var(--ap-fill) !important;
-  color: var(--ap-label) !important;
-  border: 1px solid transparent !important;
+  background: var(--cy-surface-2) !important;
+  color: var(--cy-text) !important;
+  border: 1px solid var(--cy-border) !important;
   border-radius: 999px !important;
   padding: 8px 16px !important;
   outline: none !important;
 }
 #chat-input:focus, .chat-input:focus {
-  background: var(--ap-surface) !important;
-  border-color: var(--ap-accent) !important;
-  box-shadow: 0 0 0 3px var(--ap-accent-soft) !important;
+  border-color: var(--cy-green) !important;
+  box-shadow: var(--cy-green-glow) !important;
 }
 #chat-send, .chat-send-btn {
-  background: var(--ap-accent) !important;
-  color: #ffffff !important;
+  background: var(--cy-green) !important;
+  color: #031109 !important;
   border: none !important;
   border-radius: 999px !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
 }
 
 .modal {
-  background: var(--ap-surface) !important;
-  backdrop-filter: none !important;
-  border: none !important;
-  border-radius: 18px !important;
-  box-shadow: 0 24px 64px rgba(0,0,0,0.22), 0 0 0 0.5px var(--ap-sep-strong) !important;
-  color: var(--ap-label) !important;
+  background: var(--cy-surface) !important;
+  color: var(--cy-text) !important;
+  border: 1px solid var(--cy-border-strong) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), var(--cy-green-glow) !important;
 }
 
-/* Хөл хэсэг карт дотор */
 .ma-inner-footer {
   margin-top: auto !important;
   padding: 20px 0 4px 0 !important;
-  border-top: 0.5px solid var(--ap-sep) !important;
+  border-top: 1px solid var(--cy-border) !important;
   text-align: center !important;
-  font-size: 12px !important;
-  color: var(--ap-tertiary) !important;
-  background: transparent !important;
+  font-family: var(--cy-mono) !important;
+  font-size: 11.5px !important;
+  color: var(--cy-muted) !important;
 }
 
-/* iOS Гар утас */
 @media (max-width: 768px) {
   .topbar { height: 50px !important; padding: 0 10px !important; }
-  #view-encyclopedia { padding: 58px 8px 76px 8px !important; }
-  #view-timeline, #view-map, #view-community, #view-chat { padding: 58px 8px 76px 8px !important; }
-  .wiki-content, .article-card { border-radius: 14px !important; padding: 18px 16px !important; }
+  #view-encyclopedia, #view-timeline, #view-map, #view-community, #view-chat {
+    padding: 58px 8px 76px 8px !important;
+  }
+  .wiki-content, .article-card { border-radius: 12px !important; padding: 18px 16px !important; }
   .article-title { font-size: 24px !important; }
-  .wiki-infobox { margin: 12px 0 !important; border-radius: 14px !important; }
+  .wiki-infobox { margin: 12px 0 !important; }
 }
-
-/* Accessibility & fallback */
-@supports not (backdrop-filter: blur(1px)) {
-  .topbar { background: var(--ap-surface) !important; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .topbar { background: var(--ap-surface) !important; backdrop-filter: none !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-}
-/* === END UNIFIED APPLE DESIGN SYSTEM === */
+/* === END CYBER 2027 OBSIDIAN GREEN === */
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
