@@ -4462,6 +4462,272 @@ body::before, body::after, .lg-aurora, .aurora-bg {
   }
 }
 /* === END EXACT APPLE 3-COLUMN SKELETON === */
+
+/* === NATIVE APPLE STYLE: TIMELINE + MAP + CHAT === */
+/* Бүх tab-ийг 52px topbar-ын доор яг тэгш эхлүүлэх (display-г огт дарахгүй!) */
+#view-timeline,
+#view-map,
+#view-community,
+#view-chat {
+  padding: 64px 16px 20px 16px !important;
+  background: var(--sys-bg) !important;
+  box-sizing: border-box !important;
+}
+
+/* ---------------- 1. TIMELINE ---------------- */
+.timeline-container,
+.timeline-wrap,
+#timeline-container,
+#timeline-list {
+  max-width: 1040px !important;
+  margin: 0 auto !important;
+}
+
+.timeline-card,
+.timeline-item,
+.tl-item,
+.tl-card {
+  background: var(--sys-surface) !important;
+  color: var(--sys-label) !important;
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: var(--sys-shadow-card) !important;
+  padding: 16px 20px !important;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease !important;
+}
+.timeline-card:hover,
+.timeline-item:hover,
+.tl-item:hover,
+.tl-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08), 0 0 0 0.5px var(--sys-sep) !important;
+}
+
+.timeline-year,
+.tl-year,
+.timeline-date,
+.tl-date {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: var(--sys-accent-bg) !important;
+  color: var(--sys-accent) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 3px 9px !important;
+  border-radius: 6px !important;
+  border: none !important;
+}
+
+.timeline-dot,
+.tl-dot {
+  background: var(--sys-accent) !important;
+  border: 3px solid var(--sys-surface) !important;
+  box-shadow: 0 0 0 2px var(--sys-accent-bg) !important;
+}
+
+.timeline-line,
+.tl-line,
+#view-timeline .timeline::before {
+  background: var(--sys-sep) !important;
+}
+
+/* ---------------- 2. MAP (Apple Maps feel) ---------------- */
+#map,
+.map-container,
+.map-wrap,
+.leaflet-container {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  box-shadow: var(--sys-shadow-card) !important;
+  border: none !important;
+  font-family: var(--sys-font) !important;
+}
+
+.map-sidebar,
+.map-panel,
+.map-list,
+.map-controls {
+  background: var(--sys-surface) !important;
+  color: var(--sys-label) !important;
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: var(--sys-shadow-card) !important;
+}
+
+/* Leaflet товчнууд: Apple Maps дугуй товч */
+.leaflet-control-zoom {
+  border: none !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14), 0 0 0 0.5px var(--sys-sep) !important;
+}
+.leaflet-control-zoom a {
+  background: var(--sys-chrome) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  color: var(--sys-label) !important;
+  border: none !important;
+  border-bottom: 0.5px solid var(--sys-sep) !important;
+  font-weight: 500 !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+}
+.leaflet-control-zoom a:last-child {
+  border-bottom: none !important;
+}
+.leaflet-control-zoom a:hover {
+  background: var(--sys-surface) !important;
+  color: var(--sys-accent) !important;
+}
+
+/* Leaflet Popup: Apple Maps цул карт */
+.leaflet-popup-content-wrapper {
+  background: var(--sys-surface) !important;
+  color: var(--sys-label) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16), 0 0 0 0.5px var(--sys-sep) !important;
+  font-family: var(--sys-font) !important;
+}
+.leaflet-popup-tip {
+  background: var(--sys-surface) !important;
+}
+.leaflet-popup-content a {
+  color: var(--sys-accent) !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+/* ---------------- 3. CHAT / COMMUNITY (Apple Messages feel) ---------------- */
+.chat-layout,
+.community-layout {
+  gap: 16px !important;
+}
+
+.chat-sidebar,
+.channels-panel,
+.chat-main,
+.chat-panel,
+.community-card,
+.insta-post,
+.feed-card {
+  background: var(--sys-surface) !important;
+  color: var(--sys-label) !important;
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: var(--sys-shadow-card) !important;
+}
+
+.chat-header,
+.chat-panel-header {
+  border-bottom: 0.5px solid var(--sys-sep) !important;
+  background: var(--sys-surface) !important;
+}
+
+.channel-item,
+.channel-btn,
+.chat-channel {
+  border-radius: 8px !important;
+  border: none !important;
+  color: var(--sys-label) !important;
+  font-family: var(--sys-font) !important;
+  font-size: 13.5px !important;
+  padding: 7px 10px !important;
+  transition: background 0.12s ease !important;
+}
+.channel-item:hover,
+.channel-btn:hover,
+.chat-channel:hover {
+  background: var(--sys-fill) !important;
+}
+.channel-item.active,
+.channel-btn.active,
+.chat-channel.active {
+  background: var(--sys-accent-bg) !important;
+  color: var(--sys-accent) !important;
+  font-weight: 600 !important;
+}
+
+/* Мессеж ба пост */
+.chat-msg,
+.msg-item,
+.message-item {
+  border-bottom: 0.5px solid var(--sys-sep) !important;
+  padding: 10px 14px !important;
+  background: transparent !important;
+}
+.chat-msg img,
+.msg-item img,
+.insta-post img,
+.feed-card img {
+  border-radius: 12px !important;
+}
+
+/* iMessage style input бар */
+.chat-composer,
+.chat-input-bar,
+#insta-composer-wrap {
+  border-top: 0.5px solid var(--sys-sep) !important;
+  background: var(--sys-surface) !important;
+  padding: 10px 12px !important;
+  border-radius: 0 0 14px 14px !important;
+  gap: 8px !important;
+}
+
+#chat-input,
+.chat-input {
+  font-family: var(--sys-font) !important;
+  background: var(--sys-fill) !important;
+  color: var(--sys-label) !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  padding: 8px 16px !important;
+  font-size: 14px !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: background 0.14s ease, border-color 0.14s ease !important;
+}
+#chat-input:focus,
+.chat-input:focus {
+  background: var(--sys-surface) !important;
+  border-color: var(--sys-accent) !important;
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.22) !important;
+}
+
+#chat-send,
+.chat-send-btn,
+.chat-composer button[type="submit"],
+#insta-send-btn {
+  background: var(--sys-accent) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 999px !important;
+  font-family: var(--sys-font) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  padding: 8px 16px !important;
+  cursor: pointer !important;
+  transition: opacity 0.14s ease, transform 0.1s ease !important;
+}
+#chat-send:hover,
+.chat-send-btn:hover {
+  opacity: 0.90 !important;
+}
+#chat-send:active,
+.chat-send-btn:active {
+  transform: scale(0.96) !important;
+}
+
+/* Гар утас (<= 768px) */
+@media (max-width: 768px) {
+  #view-timeline,
+  #view-map,
+  #view-community,
+  #view-chat {
+    padding: 56px 8px 76px 8px !important;
+  }
+}
+/* === END NATIVE APPLE STYLE: TIMELINE + MAP + CHAT === */
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
