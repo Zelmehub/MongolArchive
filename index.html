@@ -1772,6 +1772,201 @@ body.lg-scrolled .topbar {
 .ma-toc-box a:hover { text-decoration: underline; }
 .ma-index-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
+/* ---------- Locked 3-Column Independent Scrolling App Shell (>= 1024px) ---------- */
+@media (min-width: 1024px) {
+  html, body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    margin: 0;
+  }
+  .app-main {
+    height: calc(100vh - var(--nav-h));
+    height: calc(100dvh - var(--nav-h));
+    min-height: 0;
+    margin-top: var(--nav-h);
+    padding-top: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .view-section.active {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #view-encyclopedia.active {
+    overflow: hidden;
+  }
+  .wiki-layout,
+  .wiki-layout.no-infobox {
+    display: flex;
+    gap: 20px;
+    height: 100%;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px 20px;
+    align-items: stretch;
+    overflow: hidden;
+  }
+  .wiki-sidebar {
+    position: static;
+    flex: 0 0 260px;
+    width: 260px;
+    height: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .wiki-content {
+    flex: 1 1 0%;
+    min-width: 0;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .wiki-infobox {
+    position: static;
+    flex: 0 0 320px;
+    width: 320px;
+    max-width: 320px;
+    height: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-width: 1023px) {
+  .wiki-layout,
+  .wiki-layout.no-infobox {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .wiki-infobox {
+    grid-column: 1 / -1;
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+  }
+}
+
+/* Custom Slim Scrollbars for Locked Columns */
+.wiki-sidebar,
+.wiki-content,
+.wiki-infobox,
+.view-section.active {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 120, 128, 0.35) transparent;
+}
+.wiki-sidebar::-webkit-scrollbar,
+.wiki-content::-webkit-scrollbar,
+.wiki-infobox::-webkit-scrollbar,
+.view-section.active::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.wiki-sidebar::-webkit-scrollbar-track,
+.wiki-content::-webkit-scrollbar-track,
+.wiki-infobox::-webkit-scrollbar-track,
+.view-section.active::-webkit-scrollbar-track {
+  background: transparent;
+}
+.wiki-sidebar::-webkit-scrollbar-thumb,
+.wiki-content::-webkit-scrollbar-thumb,
+.wiki-infobox::-webkit-scrollbar-thumb,
+.view-section.active::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 128, 0.32);
+  border-radius: 999px;
+}
+.wiki-sidebar::-webkit-scrollbar-thumb:hover,
+.wiki-content::-webkit-scrollbar-thumb:hover,
+.wiki-infobox::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 128, 0.55);
+}
+
+.infobox-symbols img { cursor: zoom-in; }
+
+/* Article Footer Chronological Nav & Related Articles */
+.ma-article-footer-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 0.5px solid var(--separator);
+}
+.ma-footer-nav-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 0.5px solid var(--separator);
+  background: var(--surface-alt);
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.16s var(--ease-apple), transform 0.14s var(--ease-apple), box-shadow 0.16s var(--ease-apple);
+}
+.ma-footer-nav-btn:hover { background: var(--surface); box-shadow: var(--shadow); text-decoration: none; transform: translateY(-1px); }
+.ma-footer-nav-btn.next { text-align: right; align-items: flex-end; }
+.ma-footer-nav-label { font-size: 11.5px; font-weight: 600; color: var(--primary); }
+.ma-footer-nav-title { font-size: 14px; font-weight: 600; color: var(--text); }
+.ma-footer-nav-btn.disabled { opacity: 0.42; pointer-events: none; }
+
+.ma-related-section {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 0.5px solid var(--separator);
+}
+.ma-related-section h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  margin: 0 0 12px;
+  color: var(--text);
+}
+.ma-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 768px) {
+  .ma-article-footer-nav { grid-template-columns: 1fr; }
+  .ma-footer-nav-btn.next { text-align: left; align-items: flex-start; }
+  .ma-related-grid { grid-template-columns: 1fr; }
+}
+
+.ma-cite-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 0.5px solid var(--separator-strong);
+  background: var(--surface-alt);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s var(--ease-apple);
+}
+.ma-cite-btn:hover { background: var(--primary-soft); }
+.ma-cite-textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 0.5px solid var(--separator-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.5;
+  resize: vertical;
+  font-family: inherit;
+}
 </style>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -2647,15 +2842,30 @@ body.lg-scrolled .topbar {
   }
 
   function handleHash() {
-    const h = (location.hash || '').replace(/^#/, '');
+    const raw = (location.hash || '').replace(/^#/, '');
+    const h = raw.replace(/^\/+/, '');
     if (h === 'timeline') switchView('timeline', false);
     else if (h === 'map') switchView('map', false);
     else if (h === 'chat') switchView('chat', false);
-    else if (h.startsWith('article/')) {
-      const slug = decodeURIComponent(h.slice(8));
-      activeArticleSlug = slug || null;
+    else if (h === 'article' || h === 'article/') {
+      activeArticleSlug = null;
+      if (location.hash !== '#/' && typeof history !== 'undefined' && history.replaceState) {
+        history.replaceState(null, '', '#/');
+      }
+      switchView('encyclopedia', false);
+    } else if (h.startsWith('article/')) {
+      const slug = decodeURIComponent(h.slice(8)).trim();
+      if (!slug) {
+        activeArticleSlug = null;
+        if (location.hash !== '#/' && typeof history !== 'undefined' && history.replaceState) {
+          history.replaceState(null, '', '#/');
+        }
+      } else {
+        activeArticleSlug = slug;
+      }
       switchView('encyclopedia', false);
     } else {
+      activeArticleSlug = null;
       switchView('encyclopedia', false);
     }
   }
@@ -2963,11 +3173,32 @@ body.lg-scrolled .topbar {
     const readWords = cleanExcerpt(article.body || '', 999999).split(/\s+/).filter(Boolean).length;
     const readMins = Math.max(1, Math.round(readWords / 200));
 
+    // Chronological Previous / Next sorted by historical year
+    const chronoArticles = [...db.articles]
+      .filter(a => a && a.slug)
+      .sort((a, b) => {
+        const ya = (a.year_num !== undefined && a.year_num !== null && a.year_num !== '') ? Number(a.year_num)
+          : (a.year !== undefined && a.year !== null && a.year !== '') ? Number(a.year) : 1e9;
+        const yb = (b.year_num !== undefined && b.year_num !== null && b.year_num !== '') ? Number(b.year_num)
+          : (b.year !== undefined && b.year !== null && b.year !== '') ? Number(b.year) : 1e9;
+        if (ya !== yb) return ya - yb;
+        return String(a.title || '').localeCompare(String(b.title || ''), 'mn');
+      });
+    const curIdx = chronoArticles.findIndex(a => a.slug === article.slug || a.id === article.id);
+    const chronoPrev = curIdx > 0 ? chronoArticles[curIdx - 1] : null;
+    const chronoNext = (curIdx >= 0 && curIdx < chronoArticles.length - 1) ? chronoArticles[curIdx + 1] : null;
+
+    // Related articles from the same historical era (up to 3)
+    const relatedSameEra = db.articles.filter(a =>
+      a && a.slug && a.slug !== article.slug && article.era && a.era === article.era
+    ).slice(0, 3);
+    const relatedList = relatedSameEra.length ? relatedSameEra : db.articles.filter(a => a && a.slug && a.slug !== article.slug).slice(0, 3);
+
     mainEl.innerHTML = `
       <header class="article-header">
         <nav class="ma-breadcrumb" aria-label="Зам">
-          <a href="#article/" class="ma-bc-link" data-bc-home="1">Нүүр</a>
-          ${article.era ? `<span class="ma-bc-sep">/</span><a href="#article/" class="ma-bc-link" data-bc-era="${escHtml(article.era)}">${escHtml(article.era)}</a>` : ''}
+          <a href="#/" class="ma-bc-link" data-bc-home="1">Нүүр</a>
+          ${article.era ? `<span class="ma-bc-sep">/</span><a href="#/" class="ma-bc-link" data-bc-era="${escHtml(article.era)}">${escHtml(article.era)}</a>` : ''}
           <span class="ma-bc-sep">/</span>
           <span class="ma-bc-current">${escHtml(article.title)}</span>
         </nav>
@@ -2978,6 +3209,7 @@ body.lg-scrolled .topbar {
           <span>Унших хугацаа: ~${readMins} мин</span>
           <span>Зохиогч: ${escHtml(article.author || 'Админ')}</span>
           <span>Шинэчилсэн: ${escHtml(article.updatedAt || '-')}</span>
+          <button type="button" class="ma-cite-btn" id="btn-open-cite">Эш татах</button>
         </div>
       </header>
       <div class="article-body" id="rendered-article-body">${processedBody}</div>
@@ -2987,7 +3219,61 @@ body.lg-scrolled .topbar {
           <ol>${refsLines.map(r => `<li>${linkifyReference(r)}</li>`).join('')}</ol>
         </section>
       ` : ''}
+      ${(chronoPrev || chronoNext) ? `
+        <nav class="ma-article-footer-nav" aria-label="Нийтлэлийн шилжилт">
+          <a class="ma-footer-nav-btn prev ${chronoPrev ? '' : 'disabled'}" ${chronoPrev ? `href="#/article/${encodeURIComponent(chronoPrev.slug)}"` : ''}>
+            <span class="ma-footer-nav-label">← Өмнөх</span>
+            <span class="ma-footer-nav-title">${chronoPrev ? escHtml(chronoPrev.title) : '-'}</span>
+          </a>
+          <a class="ma-footer-nav-btn next ${chronoNext ? '' : 'disabled'}" ${chronoNext ? `href="#/article/${encodeURIComponent(chronoNext.slug)}"` : ''}>
+            <span class="ma-footer-nav-label">Дараах →</span>
+            <span class="ma-footer-nav-title">${chronoNext ? escHtml(chronoNext.title) : '-'}</span>
+          </a>
+        </nav>
+      ` : ''}
+      ${relatedList.length ? `
+        <section class="ma-related-section">
+          <h3>Холбоотой нийтлэлүүд</h3>
+          <div class="ma-related-grid">
+            ${relatedList.map(r => {
+              const rThumb = getArticleThumb(r);
+              const rPos = r.imagePosition || 'center 12%';
+              return `
+                <a href="#/article/${encodeURIComponent(r.slug)}" class="ma-card">
+                  ${rThumb
+                    ? `<img src="${escHtml(rThumb)}" alt="${escHtml(r.title)}" class="ma-card-thumb" style="object-position:${escHtml(rPos)};" loading="lazy">`
+                    : `<div class="ma-card-thumb-fallback" aria-hidden="true">📜</div>`}
+                  <div class="ma-card-body">
+                    <div class="ma-card-title">${escHtml(r.title)}</div>
+                    <div class="ma-card-meta">
+                      ${r.era ? `<span class="era-badge">${escHtml(r.era)}</span>` : ''}
+                      ${r.year !== null && r.year !== undefined && r.year !== '' ? `<span class="year-badge ma-year-nowrap" style="white-space:nowrap;flex-shrink:0;">${formatYear(r.year)}</span>` : ''}
+                    </div>
+                  </div>
+                </a>`;
+            }).join('')}
+          </div>
+        </section>
+      ` : ''}
     `;
+
+    // Reset independent scroll position to top when opening an article
+    mainEl.scrollTop = 0;
+    if (infoEl) infoEl.scrollTop = 0;
+    if (window.innerWidth < 1024) window.scrollTo({ top: 0 });
+
+    // Wire Citation button
+    const citeBtn = document.getElementById('btn-open-cite');
+    if (citeBtn) {
+      citeBtn.onclick = () => {
+        const citeUrl = `${location.origin}${location.pathname}#/article/${encodeURIComponent(article.slug)}`;
+        const today = new Date().toISOString().slice(0, 10);
+        const citeText = `${article.title}. MongolArchive - Монголын Түүхийн Нэвтэрхий Толь. ${article.author || 'Админ'} (${article.updatedAt || today}). Сүүлд хандсан: ${today}. Холбоос: ${citeUrl}`;
+        const ta = document.getElementById('cite-textarea');
+        if (ta) ta.value = citeText;
+        openModal('modal-cite');
+      };
+    }
 
     // Wire breadcrumb navigation
     mainEl.querySelectorAll('.ma-bc-link').forEach(link => {
@@ -2995,9 +3281,12 @@ body.lg-scrolled .topbar {
         e.preventDefault();
         activeEraFilter = link.dataset.bcEra || null;
         activeArticleSlug = null;
-        if (location.hash !== '#article/') location.hash = '#article/';
+        if (location.hash !== '#/' && typeof history !== 'undefined' && history.replaceState) {
+          history.replaceState(null, '', '#/');
+        }
         renderEncyclopedia();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        mainEl.scrollTop = 0;
+        if (window.innerWidth < 1024) window.scrollTo({ top: 0, behavior: 'smooth' });
       };
     });
 
@@ -3967,6 +4256,22 @@ body.lg-scrolled .topbar {
 })();
 </script>
 <div class="drawer-backdrop" id="drawer-backdrop"></div>
+<div class="modal-backdrop" id="modal-cite">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-cite-title" style="max-width:480px;">
+    <div class="modal-header">
+      <h3 id="modal-cite-title">Эш татах</h3>
+      <button type="button" class="modal-close" data-close-modal="modal-cite">&times;</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+      <p style="margin:0;font-size:13px;color:var(--text-muted);">Доорх эшлэлийг хуулж судалгаа, бичвэртээ ашиглана уу.</p>
+      <textarea class="ma-cite-textarea" id="cite-textarea" readonly></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn btn-sm" data-close-modal="modal-cite">Хаах</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-copy-cite">Хуулах</button>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Зургийн томруулалт">
   <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Хаах">&times;</button>
   <img id="lightbox-img" src="" alt="">
@@ -4027,14 +4332,14 @@ body.lg-scrolled .topbar {
     }
   });
 
-  // 4. Image Lightbox (click/tap any gallery, article, infobox, or chat image)
+  // 4. Image Lightbox (click/tap any infobox symbol, portrait, gallery, article, or chat image)
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightbox-img');
   const lbCap = document.getElementById('lightbox-caption');
   const lbClose = document.getElementById('lightbox-close');
   const closeLightbox = () => lb?.classList.remove('open');
   document.addEventListener('click', (e) => {
-    const img = e.target.closest('.article-gallery img, .article-body img, .infobox-img-wrap img, .chat-msg-img');
+    const img = e.target.closest('.infobox-symbols img, .infobox-img-wrap img, .article-gallery img, .article-body img, .chat-msg-img');
     if (img && img.src) {
       lbImg.src = img.src;
       lbImg.alt = img.alt || '';
@@ -4044,6 +4349,28 @@ body.lg-scrolled .topbar {
       if (lbCap) lbCap.textContent = capText;
       lb.classList.add('open');
     }
+  });
+  document.getElementById('btn-copy-cite')?.addEventListener('click', () => {
+    const ta = document.getElementById('cite-textarea');
+    const btn = document.getElementById('btn-copy-cite');
+    if (!ta) return;
+    ta.select();
+    const done = () => {
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = 'Хуулагдлаа ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(done).catch(() => { document.execCommand('copy'); done(); });
+    } else {
+      document.execCommand('copy');
+      done();
+    }
+  });
+  document.querySelectorAll('[data-close-modal="modal-cite"]').forEach(el => {
+    el.addEventListener('click', () => document.getElementById('modal-cite')?.classList.remove('open'));
   });
   lbClose?.addEventListener('click', (e) => {
     e.stopPropagation();
