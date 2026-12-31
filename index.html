@@ -4728,6 +4728,467 @@ body::before, body::after, .lg-aurora, .aurora-bg {
   }
 }
 /* === END NATIVE APPLE STYLE: TIMELINE + MAP + CHAT === */
+
+/* === WIKIPEDIA VECTOR 2022 + MODERN EDITORIAL FONTS === */
+:root {
+  --wk-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans Mongolian", system-ui, sans-serif;
+  --wk-serif: "Noto Serif", Georgia, "Times New Roman", serif;
+  --wk-bg: #ffffff;
+  --wk-surface: #ffffff;
+  --wk-subtle: #f8f9fa;
+  --wk-header-bg: #eaecf0;
+  --wk-text: #202122;
+  --wk-muted: #54595d;
+  --wk-border: #a2a9b1;
+  --wk-border-soft: #c8ccd1;
+  --wk-border-faint: #eaecf0;
+  --wk-link: #3366cc;
+  --wk-link-hover: #2a4b8d;
+  --wk-accent-bg: #eaf3ff;
+}
+
+[data-theme="dark"], body.dark, html.dark {
+  --wk-bg: #101418;
+  --wk-surface: #101418;
+  --wk-subtle: #181d23;
+  --wk-header-bg: #20252b;
+  --wk-text: #eaecf0;
+  --wk-muted: #a2a9b1;
+  --wk-border: #54595d;
+  --wk-border-soft: #3a4046;
+  --wk-border-faint: #272c31;
+  --wk-link: #88a3e8;
+  --wk-link-hover: #a8bcf0;
+  --wk-accent-bg: #1d293a;
+}
+
+html, body {
+  font-family: var(--wk-sans) !important;
+  background: var(--wk-bg) !important;
+  background-image: none !important;
+  color: var(--wk-text) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  -webkit-font-smoothing: antialiased !important;
+  contain: none !important;
+  transform: none !important;
+}
+
+/* --- Толгой хэсэг: Wikipedia Vector 2022 --- */
+.topbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 54px !important;
+  padding: 0 20px !important;
+  margin: 0 !important;
+  background: var(--wk-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-bottom: 1px solid var(--wk-border-soft) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  z-index: 1000 !important;
+}
+
+.brand, .brand-name {
+  font-family: var(--wk-serif) !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--wk-text) !important;
+}
+.brand-mark {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+/* Хайлт: цэвэрхэн Wikipedia дөрвөлжин хүрээтэй */
+.search-wrap {
+  height: 32px !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.search-input, #global-search {
+  height: 32px !important;
+  line-height: 32px !important;
+  font-family: var(--wk-sans) !important;
+  font-size: 13.5px !important;
+  color: var(--wk-text) !important;
+  background: var(--wk-subtle) !important;
+  border: 1px solid var(--wk-border) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  padding: 0 12px 0 32px !important;
+  outline: none !important;
+}
+.search-input:focus, #global-search:focus {
+  background: var(--wk-surface) !important;
+  border-color: var(--wk-link) !important;
+  box-shadow: inset 0 0 0 1px var(--wk-link) !important;
+}
+#search-results {
+  background: var(--wk-surface) !important;
+  border: 1px solid var(--wk-border) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12) !important;
+  z-index: 2500 !important;
+}
+
+/* Табууд: Wikipedia доогуур зураастай */
+.nav-tabs {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  gap: 18px !important;
+  box-shadow: none !important;
+}
+.nav-tab {
+  font-family: var(--wk-sans) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: var(--wk-link) !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 16px 2px 14px 2px !important;
+  box-shadow: none !important;
+}
+.nav-tab:hover {
+  color: var(--wk-link-hover) !important;
+  border-bottom-color: var(--wk-border-soft) !important;
+}
+.nav-tab.active {
+  background: transparent !important;
+  color: var(--wk-text) !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid var(--wk-text) !important;
+  box-shadow: none !important;
+}
+
+/* Нэвтрэх / Бүртгүүлэх: ижил хэмжээтэй Wikipedia товч */
+.auth-area button, #auth-area button {
+  height: 32px !important;
+  min-width: 96px !important;
+  padding: 0 12px !important;
+  font-family: var(--wk-sans) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.auth-area button:first-child, #auth-area button:first-child {
+  background: var(--wk-subtle) !important;
+  color: var(--wk-text) !important;
+  border: 1px solid var(--wk-border) !important;
+}
+.auth-area button:last-child, #auth-area button:last-child {
+  background: var(--wk-link) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--wk-link) !important;
+}
+.auth-area button:only-child, #auth-area button:only-child {
+  background: var(--wk-subtle) !important;
+  color: var(--wk-text) !important;
+  border: 1px solid var(--wk-border) !important;
+  min-width: auto !important;
+}
+
+.hamburger, .theme-toggle, .lang-toggle-wrap select {
+  background: var(--wk-subtle) !important;
+  color: var(--wk-text) !important;
+  border: 1px solid var(--wk-border-soft) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  height: 32px !important;
+}
+
+/* --- 3 багана: Цэвэр хавтгай Wikipedia Vector 2022 --- */
+#view-encyclopedia {
+  padding: 54px 0 24px 0 !important;
+  margin: 0 !important;
+  background: var(--wk-bg) !important;
+}
+#view-encyclopedia[hidden],
+#view-encyclopedia[style*="display: none"],
+#view-encyclopedia[style*="display:none"] {
+  display: none !important;
+}
+
+@media (min-width: 1025px) {
+  .wiki-layout {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    contain: none !important;
+    transform: none !important;
+  }
+
+  .wiki-sidebar {
+    position: fixed !important;
+    top: 54px !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    width: 248px !important;
+    padding: 16px 14px !important;
+    background: var(--wk-bg) !important;
+    border: none !important;
+    border-right: 1px solid var(--wk-border-faint) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow-y: auto !important;
+  }
+
+  .wiki-infobox {
+    position: fixed !important;
+    top: 70px !important;
+    bottom: 16px !important;
+    right: 20px !important;
+    left: auto !important;
+    width: 280px !important;
+    max-height: calc(100vh - 86px) !important;
+    padding: 0 !important;
+    background: var(--wk-subtle) !important;
+    border: 1px solid var(--wk-border) !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow-y: auto !important;
+  }
+  .wiki-infobox[hidden],
+  .wiki-infobox:empty,
+  .wiki-infobox[style*="display: none"],
+  .wiki-infobox[style*="display:none"] {
+    display: none !important;
+  }
+
+  .wiki-content, .article-card {
+    display: flex !important;
+    flex-direction: column !important;
+    width: calc(100% - 568px) !important;
+    max-width: none !important;
+    margin: 0 316px 0 248px !important;
+    padding: 20px 36px 28px 36px !important;
+    background: var(--wk-bg) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    min-height: calc(100vh - 78px) !important;
+  }
+
+  .wiki-layout:has(.wiki-infobox[style*="display: none"]) .wiki-content,
+  .wiki-layout:has(.wiki-infobox[style*="display:none"]) .wiki-content,
+  .wiki-layout:has(.wiki-infobox:empty) .wiki-content,
+  .wiki-layout:has(.wiki-infobox[hidden]) .wiki-content {
+    width: calc(100% - 268px) !important;
+    margin: 0 20px 0 248px !important;
+  }
+}
+
+/* --- Sidebar линк --- */
+.sidebar-title {
+  font-family: var(--wk-sans) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: var(--wk-text) !important;
+  padding: 10px 4px 6px 4px !important;
+  margin-bottom: 4px !important;
+  border-bottom: 1px solid var(--wk-border-faint) !important;
+}
+.sidebar-link {
+  font-family: var(--wk-sans) !important;
+  font-size: 13px !important;
+  color: var(--wk-link) !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 2px !important;
+  padding: 4px 6px !important;
+}
+.sidebar-link:hover {
+  background: var(--wk-subtle) !important;
+  text-decoration: underline !important;
+}
+.sidebar-link.active {
+  background: transparent !important;
+  color: var(--wk-text) !important;
+  font-weight: 700 !important;
+}
+
+/* --- Нийтлэлийн гоё Wikipedia типографи --- */
+.article-header {
+  border-bottom: 1px solid var(--wk-border) !important;
+  padding-bottom: 6px !important;
+  margin-bottom: 16px !important;
+}
+.article-title, .ma-list-title {
+  font-family: var(--wk-serif) !important;
+  font-size: 30px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--wk-text) !important;
+  border: none !important;
+}
+.article-body {
+  font-family: var(--wk-sans) !important;
+  font-size: 15.5px !important;
+  line-height: 1.68 !important;
+  color: var(--wk-text) !important;
+}
+.article-body h2 {
+  font-family: var(--wk-serif) !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  color: var(--wk-text) !important;
+  border-bottom: 1px solid var(--wk-border-soft) !important;
+  padding-bottom: 4px !important;
+  margin: 26px 0 12px 0 !important;
+}
+.article-body h3 {
+  font-family: var(--wk-sans) !important;
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  color: var(--wk-text) !important;
+  border: none !important;
+  margin: 18px 0 8px 0 !important;
+}
+.article-body a, a.wiki-link {
+  color: var(--wk-link) !important;
+  text-decoration: none !important;
+}
+.article-body a:hover, a.wiki-link:hover {
+  color: var(--wk-link-hover) !important;
+  text-decoration: underline !important;
+}
+.article-body blockquote {
+  background: var(--wk-subtle) !important;
+  border-left: 3px solid var(--wk-border) !important;
+  border-radius: 0 !important;
+  padding: 12px 16px !important;
+  color: var(--wk-text) !important;
+}
+
+/* Хүснэгт: Жинхэнэ wikitable */
+.article-body table {
+  border-collapse: collapse !important;
+  border: 1px solid var(--wk-border) !important;
+  border-radius: 0 !important;
+  background: var(--wk-subtle) !important;
+}
+.article-body th, .article-body td {
+  border: 1px solid var(--wk-border) !important;
+  padding: 7px 11px !important;
+  border-radius: 0 !important;
+}
+.article-body th {
+  background: var(--wk-header-bg) !important;
+  color: var(--wk-text) !important;
+  font-weight: 700 !important;
+}
+
+/* Infobox доторх хэсэг */
+.infobox-header {
+  background: var(--wk-header-bg) !important;
+  color: var(--wk-text) !important;
+  font-family: var(--wk-sans) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  padding: 8px 10px !important;
+  border-bottom: 1px solid var(--wk-border-soft) !important;
+}
+.infobox-img-wrap img {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.infobox-table th, .infobox-table td {
+  border-bottom: 1px solid var(--wk-border-faint) !important;
+  padding: 6px 10px !important;
+  font-size: 12.5px !important;
+}
+.infobox-table th {
+  color: var(--wk-text) !important;
+  font-weight: 700 !important;
+}
+
+/* Нийтлэлийн жагсаалтын картууд: цэвэр хавтгай Wikipedia хайрцаг */
+.ma-card {
+  background: var(--wk-subtle) !important;
+  border: 1px solid var(--wk-border-soft) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.ma-card:hover {
+  background: var(--wk-surface) !important;
+  border-color: var(--wk-link) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.ma-card-meta span:first-child {
+  background: var(--wk-header-bg) !important;
+  color: var(--wk-muted) !important;
+  border-radius: 2px !important;
+}
+.ma-card-meta span:last-child {
+  background: var(--wk-accent-bg) !important;
+  color: var(--wk-link) !important;
+  border-radius: 2px !important;
+}
+
+.references-box {
+  background: var(--wk-subtle) !important;
+  border: 1px solid var(--wk-border-soft) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+/* Бусад tab-ууд: Timeline, Map, Chat */
+#view-timeline, #view-map, #view-community, #view-chat {
+  padding: 68px 20px 24px 20px !important;
+  background: var(--wk-bg) !important;
+}
+.timeline-card, .timeline-item, .tl-item, .tl-card,
+.map-sidebar, .map-panel, .chat-sidebar, .chat-main, .modal {
+  background: var(--wk-surface) !important;
+  border: 1px solid var(--wk-border) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.modal {
+  box-shadow: 0 12px 32px rgba(0,0,0,0.22) !important;
+}
+
+/* Хөл хэсэг */
+.ma-inner-footer {
+  border-top: 1px solid var(--wk-border-soft) !important;
+  color: var(--wk-muted) !important;
+  font-size: 12px !important;
+}
+
+/* Гар утас: Wikipedia Minerva */
+@media (max-width: 768px) {
+  .topbar { height: 50px !important; padding: 0 10px !important; }
+  #view-encyclopedia { padding: 50px 0 70px 0 !important; }
+  .wiki-content, .article-card { padding: 14px 16px !important; margin: 0 !important; }
+  .article-title { font-size: 24px !important; }
+  .wiki-infobox { margin: 12px 16px !important; border: 1px solid var(--wk-border) !important; border-radius: 2px !important; }
+}
+/* === END WIKIPEDIA VECTOR 2022 + MODERN FONTS === */
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
