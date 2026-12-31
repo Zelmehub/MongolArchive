@@ -319,74 +319,6 @@ button:active:not(:disabled),
   }
 }
 
-/* ---------- 4. Boot Skeleton Loader ---------- */
-#ma-boot-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: var(--bg);
-  display: flex;
-  flex-direction: column;
-  padding: 16px 20px;
-  gap: 20px;
-  opacity: 1;
-  transition: opacity 0.28s var(--ease-apple);
-  pointer-events: none;
-}
-#ma-boot-loader.done { opacity: 0; visibility: hidden; }
-.ma-boot-top {
-  height: var(--nav-h);
-  max-width: 1440px;
-  width: 100%;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 16px;
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-.ma-boot-grid {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) 290px;
-  gap: 20px;
-  max-width: 1440px;
-  width: 100%;
-  margin: 0 auto;
-  flex: 1;
-}
-.ma-boot-card {
-  background: var(--surface);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  box-shadow: var(--shadow);
-}
-.ma-skel-bar {
-  height: 12px;
-  border-radius: 6px;
-  background: linear-gradient(90deg, var(--surface-alt) 25%, var(--surface-muted) 50%, var(--surface-alt) 75%);
-  background-size: 200% 100%;
-  animation: maShimmer 1.4s ease-in-out infinite;
-}
-.ma-skel-title { height: 28px; width: 62%; border-radius: 8px; }
-.ma-skel-sub { height: 18px; width: 38%; margin-top: 10px; }
-.ma-skel-img { height: 180px; width: 100%; border-radius: 12px; }
-.ma-skel-pills { display: flex; gap: 8px; }
-.ma-skel-pill { width: 84px; height: 22px; border-radius: 999px; }
-.ma-skel-w100 { width: 100%; }
-.ma-skel-w92 { width: 92%; }
-.ma-skel-w84 { width: 84%; }
-.ma-skel-w68 { width: 68%; }
-
-@keyframes maShimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
 /* ---------- 5. Uniform Edge-to-Edge Locked Top Navigation Bar ---------- */
 .topbar {
   position: fixed;
@@ -2166,6 +2098,75 @@ body.lg-scrolled .topbar {
 @media (min-width: 769px) and (max-width: 1023px) {
   #btn-floating-toc { bottom: 22px; }
 }
+/* Timeline & Map Filter Bars */
+.ma-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+.ma-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 280px;
+}
+.ma-filter-pill {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 0.5px solid var(--separator-strong);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s var(--ease-apple), color 0.14s var(--ease-apple), border-color 0.14s var(--ease-apple);
+}
+.ma-filter-pill:hover { background: var(--surface-muted); color: var(--text); }
+.ma-filter-pill.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: transparent;
+  font-weight: 600;
+}
+.ma-filter-search {
+  height: 34px;
+  min-width: 190px;
+  flex: 0 1 240px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 0.5px solid var(--separator-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+.ma-filter-search:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+/* Chat Attachment Input Polish (hidden by default) */
+.insta-url-input { display: none; }
+.insta-preview-chip { display: none; }
+.ma-chat-login-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  border: 0.5px solid var(--separator-strong);
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  width: 100%;
+}
+@media (max-width: 768px) {
+  .ma-filter-search { flex: 1 1 100%; font-size: 16px; height: 40px; }
+  .ma-filter-pill { min-height: 36px; }
+}
 </style>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -2181,80 +2182,6 @@ body.lg-scrolled .topbar {
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 </head>
 <body>
-<div id="ma-boot-loader" aria-hidden="true">
-  <div class="ma-boot-top">
-    <div class="ma-skel-bar" style="width:28px;height:28px;border-radius:8px;"></div>
-    <div class="ma-skel-bar" style="width:120px;height:16px;"></div>
-    <div class="ma-skel-bar" style="width:180px;height:32px;border-radius:999px;"></div>
-    <div class="ma-skel-bar" style="width:260px;height:32px;border-radius:999px;margin-left:auto;"></div>
-  </div>
-  <div class="ma-boot-grid">
-    <div class="ma-boot-card ma-boot-side">
-      <div class="ma-skel-bar" style="width:55%;height:14px;"></div>
-      <div class="ma-skel-bar ma-skel-w92"></div>
-      <div class="ma-skel-bar ma-skel-w84"></div>
-      <div class="ma-skel-bar ma-skel-w100"></div>
-      <div class="ma-skel-bar ma-skel-w68"></div>
-      <div class="ma-skel-bar ma-skel-w92"></div>
-      <div class="ma-skel-bar ma-skel-w84"></div>
-    </div>
-    <div class="ma-boot-card">
-      <div class="ma-skel-bar ma-skel-title"></div>
-      <div class="ma-skel-pills">
-        <div class="ma-skel-bar ma-skel-pill"></div>
-        <div class="ma-skel-bar ma-skel-pill" style="width:68px;"></div>
-      </div>
-      <div class="ma-skel-bar ma-skel-w100"></div>
-      <div class="ma-skel-bar ma-skel-w92"></div>
-      <div class="ma-skel-bar ma-skel-w84"></div>
-      <div class="ma-skel-bar ma-skel-sub"></div>
-      <div class="ma-skel-bar ma-skel-w100"></div>
-      <div class="ma-skel-bar ma-skel-w92"></div>
-      <div class="ma-skel-bar ma-skel-w100"></div>
-      <div class="ma-skel-bar ma-skel-w68"></div>
-    </div>
-    <div class="ma-boot-card ma-boot-info">
-      <div class="ma-skel-bar" style="width:72%;height:20px;margin:0 auto;"></div>
-      <div class="ma-skel-bar ma-skel-img"></div>
-      <div class="ma-skel-bar ma-skel-w100"></div>
-      <div class="ma-skel-bar ma-skel-w84"></div>
-      <div class="ma-skel-bar ma-skel-w92"></div>
-      <div class="ma-skel-bar ma-skel-w68"></div>
-    </div>
-  </div>
-</div>
-<script id="ma-boot-loader-js">
-(function() {
-  var done = false;
-  function reveal() {
-    if (done) return;
-    done = true;
-    var el = document.getElementById('ma-boot-loader');
-    if (!el) return;
-    el.classList.add('done');
-    setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 300);
-  }
-  function isReady() {
-    var era = document.getElementById('era-list');
-    var main = document.getElementById('article-main');
-    var hasEras = era && era.children && era.children.length > 0;
-    var hasArticle = main && main.innerHTML && main.innerHTML.trim().length > 60 && main.innerHTML.indexOf('хоосон байна') === -1;
-    return hasEras && hasArticle;
-  }
-  var tries = 0;
-  var iv = setInterval(function() {
-    tries++;
-    if (isReady() || tries >= 14) {
-      clearInterval(iv);
-      // Small frame settle so CSS + images paint cleanly together
-      requestAnimationFrame(function() { setTimeout(reveal, 30); });
-    }
-  }, 50);
-  // Hard fallback so the loader can never get stuck
-  setTimeout(reveal, 900);
-})();
-</script>
-
 
 <!-- TOP NAVIGATION BAR -->
 <header class="topbar">
@@ -3040,7 +2967,14 @@ body.lg-scrolled .topbar {
       else location.hash = `#${viewName}`;
     }
 
-    if (viewName === 'map') setTimeout(() => { initMainMap(); mainMap.invalidateSize(); }, 80);
+    if (viewName === 'map') {
+      requestAnimationFrame(() => {
+        initMainMap();
+        if (mainMap) mainMap.invalidateSize();
+      });
+      setTimeout(() => { if (mainMap) mainMap.invalidateSize(); }, 140);
+      setTimeout(() => { if (mainMap) mainMap.invalidateSize(); }, 340);
+    }
     if (viewName === 'timeline') renderTimeline();
     if (viewName === 'chat') renderChat();
     if (viewName === 'encyclopedia') renderEncyclopedia();
@@ -3606,6 +3540,9 @@ body.lg-scrolled .topbar {
   // =========================================================================
   // 8. TIMELINE VIEW (Chronological BCE/CE via C++ Wasm)
   // =========================================================================
+  let timelineEraFilter = '';
+  let timelineQuery = '';
+
   function renderTimeline() {
     const wrap = document.getElementById('timeline-content');
     const sorted = Engine.sortTimeline(db.articles);
@@ -3619,27 +3556,106 @@ body.lg-scrolled .topbar {
       `;
       return;
     }
-    wrap.innerHTML = `<div class="timeline-spine">` + sorted.map(item => {
-      const a = db.articles.find(x => x.id === item.id);
-      if (!a) return '';
-      const excerpt = stripHtml(a.body || '').slice(0, 160);
-      return `
-        <div class="timeline-card" onclick="location.hash='#article/${encodeURIComponent(a.slug)}'">
-          <div class="timeline-card-head">
-            <span class="timeline-year">${formatYear(a.year)}</span>
-            ${a.era ? `<span class="era-badge">${escHtml(a.era)}</span>` : ''}
-          </div>
-          <h3>${escHtml(a.title)}</h3>
-          ${excerpt ? `<p class="timeline-excerpt">${escHtml(excerpt)}...</p>` : ''}
+
+    const articlesInTimeline = sorted.map(item => db.articles.find(x => x.id === item.id)).filter(Boolean);
+    const populatedEras = [...new Set(articlesInTimeline.map(a => a.era).filter(Boolean))];
+    if (timelineEraFilter && !populatedEras.includes(timelineEraFilter)) timelineEraFilter = '';
+
+    const q = timelineQuery.trim().toLowerCase();
+    const visible = articlesInTimeline.filter(a => {
+      if (timelineEraFilter && a.era !== timelineEraFilter) return false;
+      if (!q) return true;
+      const hay = `${a.title || ''} ${a.era || ''} ${a.year ?? ''} ${formatYear(a.year)} ${cleanExcerpt(a.body || '', 400)}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    wrap.innerHTML = `
+      <div class="ma-filter-bar" id="timeline-filter-bar">
+        <div class="ma-filter-pills" role="group" aria-label="Түүхэн үе шүүх">
+          <button type="button" class="ma-filter-pill ${!timelineEraFilter ? 'active' : ''}" data-tl-era="">Бүгд</button>
+          ${populatedEras.map(era => `<button type="button" class="ma-filter-pill ${timelineEraFilter === era ? 'active' : ''}" data-tl-era="${escHtml(era)}">${escHtml(era)}</button>`).join('')}
         </div>
-      `;
-    }).join('') + `</div>`;
+        <input type="search" class="ma-filter-search" id="timeline-search-input" value="${escHtml(timelineQuery)}" placeholder="Он эсвэл түлхүүр үгээр шүүх...">
+      </div>
+      ${visible.length ? `<div class="timeline-spine">` + visible.map(a => {
+        const excerpt = cleanExcerpt(a.body || '', 160);
+        return `
+          <div class="timeline-card" onclick="location.hash='#/article/${encodeURIComponent(a.slug)}'">
+            <div class="timeline-card-head">
+              <span class="timeline-year">${formatYear(a.year)}</span>
+              ${a.era ? `<span class="era-badge">${escHtml(a.era)}</span>` : ''}
+            </div>
+            <h3>${escHtml(a.title)}</h3>
+            ${excerpt ? `<p class="timeline-excerpt">${escHtml(excerpt)}</p>` : ''}
+          </div>
+        `;
+      }).join('') + `</div>` : `<div class="empty-state" style="padding:28px 16px;"><p>Шүүлттэй тохирох үйл явдал олдсонгүй.</p></div>`}
+    `;
+
+    wrap.querySelectorAll('[data-tl-era]').forEach(btn => {
+      btn.onclick = () => { timelineEraFilter = btn.dataset.tlEra || ''; renderTimeline(); };
+    });
+    const searchEl = document.getElementById('timeline-search-input');
+    if (searchEl) {
+      searchEl.oninput = (e) => {
+        timelineQuery = e.target.value || '';
+        const caret = e.target.selectionStart;
+        renderTimeline();
+        const nextInp = document.getElementById('timeline-search-input');
+        if (nextInp) { nextInp.focus(); try { nextInp.setSelectionRange(caret, caret); } catch (_) {} }
+      };
+    }
   }
 
   // =========================================================================
-  // 9. HISTORICAL MAP VIEW (Leaflet + CartoDB Positron)
+  // 9. HISTORICAL MAP VIEW (Leaflet + OpenStreetMap)
   // =========================================================================
+  let mapCategoryFilter = 'all';
+  const MAP_CATEGORIES = [
+    { id: 'all', label: 'Бүх дурсгал' },
+    { id: 'city', label: 'Эртний хот суурин' },
+    { id: 'site', label: 'Түүхэн газар' },
+    { id: 'battle', label: 'Тулааны талбар' }
+  ];
+
+  function classifyPinCategory(p) {
+    const raw = String(p.category || '').toLowerCase();
+    if (raw === 'city' || raw.includes('хот') || raw.includes('суурин') || raw.includes('нийслэл')) return 'city';
+    if (raw === 'battle' || raw.includes('тулаан') || raw.includes('дайн')) return 'battle';
+    if (raw === 'site' || raw.includes('газар') || raw.includes('дурсгал') || raw.includes('бунхан') || raw.includes('хөшөө')) return 'site';
+    const text = `${p.title || ''} ${p.summary || ''}`.toLowerCase();
+    if (/(тулаан|байлдаан|дайн|довтолгоо)/.test(text)) return 'battle';
+    if (/(хот|нийслэл|хархорум|балбас|суурин|ордос|өргөө|хүрээ)/.test(text)) return 'city';
+    return 'site';
+  }
+
+  function renderMapFilterBar() {
+    const mapEl = document.getElementById('history-map');
+    if (!mapEl) return;
+    let bar = document.getElementById('ma-map-filters');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'ma-map-filters';
+      bar.className = 'ma-filter-bar ma-map-filters';
+      bar.style.margin = '0 0 10px';
+      mapEl.parentNode.insertBefore(bar, mapEl);
+    }
+    bar.innerHTML = `<div class="ma-filter-pills" role="group" aria-label="Дурсгалын төрөл">${
+      MAP_CATEGORIES.map(c =>
+        `<button type="button" class="ma-filter-pill ${mapCategoryFilter === c.id ? 'active' : ''}" data-map-cat="${c.id}">${c.label}</button>`
+      ).join('')
+    }</div>`;
+    bar.querySelectorAll('[data-map-cat]').forEach(btn => {
+      btn.onclick = () => {
+        mapCategoryFilter = btn.dataset.mapCat || 'all';
+        renderMapFilterBar();
+        initMainMap();
+      };
+    });
+  }
+
   function initMainMap() {
+    renderMapFilterBar();
     if (!mainMap) {
       mainMap = L.map('history-map').setView([46.8625, 103.8467], 5);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -3651,16 +3667,23 @@ body.lg-scrolled .topbar {
     mainMarkersLayer.clearLayers();
     for (const p of db.pins) {
       if (Number.isNaN(Number(p.lat)) || Number.isNaN(Number(p.lng))) continue;
+      if (mapCategoryFilter !== 'all' && classifyPinCategory(p) !== mapCategoryFilter) continue;
+      const linkedArt = p.articleSlug ? db.articles.find(a => a.slug === p.articleSlug) : null;
+      const eraLabel = p.era || (linkedArt ? linkedArt.era : '');
+      const thumbUrl = p.image || (linkedArt ? getArticleThumb(linkedArt) : '');
+      const summaryText = cleanExcerpt(p.summary || (linkedArt ? linkedArt.body : ''), 130);
       const html = `
         <div class="popup-card">
-          ${p.image ? `<img src="${escHtml(p.image)}" alt="${escHtml(p.title)}">` : ''}
+          ${thumbUrl ? `<img src="${escHtml(thumbUrl)}" alt="${escHtml(p.title)}" style="object-position:center 12%;">` : ''}
           <h4>${escHtml(p.title)}</h4>
-          ${p.summary ? `<p>${escHtml(p.summary)}</p>` : ''}
-          ${p.articleSlug ? `<a class="btn btn-sm btn-primary" style="color:#fff;display:inline-block;text-decoration:none;" href="#article/${encodeURIComponent(p.articleSlug)}">Дэлгэрэнгүй унших</a>` : ''}
+          ${eraLabel ? `<div style="margin:2px 0 6px;"><span class="era-badge">${escHtml(eraLabel)}</span></div>` : ''}
+          ${summaryText ? `<p>${escHtml(summaryText)}</p>` : ''}
+          ${p.articleSlug ? `<a class="btn btn-sm btn-primary" style="color:#fff;display:inline-flex;align-items:center;text-decoration:none;margin-top:6px;" href="#/article/${encodeURIComponent(p.articleSlug)}">Нийтлэл унших →</a>` : ''}
         </div>
       `;
       L.marker([Number(p.lat), Number(p.lng)]).bindPopup(html).addTo(mainMarkersLayer);
     }
+    setTimeout(() => { if (mainMap) mainMap.invalidateSize(); }, 60);
   }
 
   // =========================================================================
@@ -5102,9 +5125,40 @@ body.lg-scrolled .topbar {
     if (urlInp) { urlInp.value = ''; urlInp.style.display = 'none'; }
   }
 
+  function syncChatLoginPrompt() {
+    var form = document.getElementById('chat-form');
+    var wrap = document.getElementById('insta-composer-wrap');
+    if (!form) return;
+    var banner = document.getElementById('ma-chat-login-banner');
+    var loggedIn = (typeof currentUser !== 'undefined' && Boolean(currentUser));
+    if (!loggedIn) {
+      if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'ma-chat-login-banner';
+        banner.className = 'ma-chat-login-banner';
+        banner.innerHTML = '<span>Хэлэлцүүлэгт оролцохын тулд нэвтэрнэ үү</span><button type="button" class="btn btn-sm btn-primary" id="btn-chat-login-prompt">Нэвтрэх</button>';
+        form.parentNode.insertBefore(banner, wrap || form);
+        banner.querySelector('#btn-chat-login-prompt').addEventListener('click', function() {
+          if (typeof showAuthModal === 'function') showAuthModal('login');
+          else document.getElementById('btn-login-open')?.click();
+        });
+      }
+      banner.style.display = 'flex';
+      form.style.display = 'none';
+      if (wrap) wrap.style.display = 'none';
+    } else {
+      if (banner) banner.style.display = 'none';
+      form.style.display = '';
+      if (wrap) wrap.style.display = 'flex';
+    }
+  }
+
   function mountComposerToolbar() {
     var form = document.getElementById('chat-form');
-    if (!form || document.getElementById('insta-composer-wrap')) return;
+    if (!form || document.getElementById('insta-composer-wrap')) {
+      syncChatLoginPrompt();
+      return;
+    }
 
     var wrap = document.createElement('div');
     wrap.id = 'insta-composer-wrap';
@@ -5116,21 +5170,24 @@ body.lg-scrolled .topbar {
         '<button type="button" class="insta-tool-btn" id="insta-btn-file">Файл</button>' +
         '<input type="file" id="insta-file-input" style="display:none;">' +
       '</div>' +
-      '<input type="url" id="insta-media-url" class="insta-url-input" placeholder="Зураг / MP4 / YouTube бичлэгийн URL оруулах...">' +
-      '<div class="insta-preview-chip" id="insta-preview-chip"><span></span><button type="button" id="insta-clear-media">x</button></div>';
+      '<input type="url" id="insta-media-url" class="insta-url-input" style="display:none;" placeholder="Зураг / MP4 / YouTube бичлэгийн URL оруулах...">' +
+      '<div class="insta-preview-chip" id="insta-preview-chip" style="display:none;"><span></span><button type="button" id="insta-clear-media">x</button></div>';
 
     form.parentNode.insertBefore(wrap, form);
+    syncChatLoginPrompt();
+    setInterval(syncChatLoginPrompt, 1200);
 
     var fileInput = document.getElementById('insta-file-input');
     var urlInput = document.getElementById('insta-media-url');
 
     document.getElementById('insta-btn-img').addEventListener('click', function() {
+      urlInput.style.display = 'block';
       fileInput.accept = 'image/*';
       fileInput.click();
     });
     document.getElementById('insta-btn-vid').addEventListener('click', function() {
       urlInput.style.display = urlInput.style.display === 'block' ? 'none' : 'block';
-      urlInput.focus();
+      if (urlInput.style.display === 'block') urlInput.focus();
     });
     document.getElementById('insta-btn-file').addEventListener('click', function() {
       fileInput.accept = '.pdf,.doc,.docx,.txt,.zip,.ppt,.pptx,.xls,.xlsx,video/mp4,video/webm';
