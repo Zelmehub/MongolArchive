@@ -3648,6 +3648,368 @@ body.lg-scrolled .topbar {
     }
   ];
 
+  // Standard 11-row Infobox schema + defaults + complete data for all 17 historical states
+  const STANDARD_INFOBOX_ORDER = [
+    'Нийслэл хот',
+    'Төрийн хэлбэр',
+    'Оршин тогтносон',
+    'Мөнгөний нэгж',
+    'Нийтлэг хэл',
+    'Хууль тогтоох байгууллага',
+    'Төрийн дуулал',
+    'Түүхэн бичиглэлд',
+    'Хүн ам',
+    'Ард түмний нэршил',
+    'Залгамж гүрнүүд'
+  ];
+  const STANDARD_INFOBOX_DEFAULTS = {
+    'Нийслэл хот': 'Тодорхойгүй',
+    'Төрийн хэлбэр': 'Хаант засаг',
+    'Оршин тогтносон': 'Тодорхойгүй',
+    'Мөнгөний нэгж': 'Байхгүй',
+    'Нийтлэг хэл': 'Тодорхойгүй',
+    'Хууль тогтоох байгууллага': 'Овог, аймгийн ноёдын зөвлөл',
+    'Төрийн дуулал': 'Байхгүй',
+    'Түүхэн бичиглэлд': 'Тодорхойгүй',
+    'Хүн ам': 'Тодорхойгүй',
+    'Ард түмний нэршил': 'Тодорхойгүй',
+    'Залгамж гүрнүүд': 'Байхгүй'
+  };
+  const STANDARD_INFOBOX_DATA = {
+    'togon-uls': {
+      prevLabel: '[[Сяньби гүрэн]] (Муюн аймаг)',
+      nextLabel: 'Түвдийн эзэнт гүрэн',
+      rows: {
+        'Нийслэл хот': 'Фусычэн (Хөх нуурын баруун эрэг, НТ 284 - НТ 670)',
+        'Төрийн хэлбэр': 'Хаант засагт (НТ 284 - НТ 670)',
+        'Оршин тогтносон': 'НТ 284 - НТ 670',
+        'Мөнгөний нэгж': 'Хятад зоос, торго (Бараа солилцоо)',
+        'Нийтлэг хэл': 'Туюйхунь хэл (Сяньби / Өвөг Монгол хэл), Түвд хэл',
+        'Хууль тогтоох байгууллага': 'Язгууртны зөвлөл (НТ 284 - НТ 670)',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': '吐谷渾 (Tǔyùhún), Ажа (’A-zha)',
+        'Хүн ам': 'Тодорхойгүй',
+        'Ард түмний нэршил': 'Тогончууд (Дээд Монголчуудын өвөг)',
+        'Залгамж гүрнүүд': 'Түвдийн эзэнт гүрэн, Тангуд (Си Ся)'
+      }
+    },
+    'khunnu-guren': {
+      prevLabel: 'Дунху, Төв Азийн эртний овог аймгууд',
+      nextLabel: '[[Сяньби гүрэн]]',
+      rows: {
+        'Нийслэл хот': 'Луут хот (Хангайн нуруу / Архангай)',
+        'Төрийн хэлбэр': 'Хаант засаг (Шаньюй)',
+        'Оршин тогтносон': 'НТӨ 209 - НТ 93',
+        'Мөнгөний нэгж': 'Байхгүй (Бараа солилцоо, мал, торго)',
+        'Нийтлэг хэл': 'Хүннү хэл (Өвөг Монгол / Түрэг таамаглал)',
+        'Хууль тогтоох байгууллага': 'Гурван их хуралдай (Язгууртны зөвлөл)',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': '匈奴 (Xiōngnú), Xiongnu',
+        'Хүн ам': 'Ойролцоогоор 1.5 - 2 сая (тодорхойгүй)',
+        'Ард түмний нэршил': 'Хүннү нар',
+        'Залгамж гүрнүүд': '[[Сяньби гүрэн]], Умард ба Өмнөд Хүннү'
+      }
+    },
+    'syanbi-guren': {
+      prevLabel: '[[Хүннү гүрэн]]',
+      nextLabel: '[[Жужаны хаант улс]], [[Тоба Вэй]]',
+      rows: {
+        'Нийслэл хот': 'Даньшихуайн орд (Туул-Орхоны сав)',
+        'Төрийн хэлбэр': 'Хаант засаг (Аймгийн холбооны эзэнт улс)',
+        'Оршин тогтносон': 'НТ 93 - НТ 234',
+        'Мөнгөний нэгж': 'Байхгүй (Бараа солилцоо)',
+        'Нийтлэг хэл': 'Сяньби хэл (Өвөг Монгол хэл)',
+        'Хууль тогтоох байгууллага': 'Овог, аймгийн ноёдын зөвлөл',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': '鮮卑 (Xiānbēi), Xianbei',
+        'Хүн ам': 'Тодорхойгүй',
+        'Ард түмний нэршил': 'Сяньби нар (Өвөг Монголчууд)',
+        'Залгамж гүрнүүд': '[[Тогон улс (Туюйхунь)]], [[Тоба Вэй]], [[Жужаны хаант улс]]'
+      }
+    },
+    'toba-wei': {
+      prevLabel: '[[Сяньби гүрэн]] (Дай улс)',
+      nextLabel: 'Зүүн Вэй, Баруун Вэй',
+      rows: {
+        'Нийслэл хот': 'Пинчэн (Датун), Лоян',
+        'Төрийн хэлбэр': 'Хаант засаг (Эзэнт гүрэн)',
+        'Оршин тогтносон': '386 - 534 он',
+        'Мөнгөний нэгж': 'Хятад зоос (У-шу зоос), торго',
+        'Нийтлэг хэл': 'Тоба (Сяньби / Өвөг Монгол) хэл, Хятад хэл',
+        'Хууль тогтоох байгууллага': 'Язгууртны зөвлөл, Төрийн ордон',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': '北魏 (Běi Wèi), Табгач (Tabgach)',
+        'Хүн ам': 'Тодорхойгүй',
+        'Ард түмний нэршил': 'Тоба (Сяньби)',
+        'Залгамж гүрнүүд': 'Зүүн Вэй, Баруун Вэй, Умард Ци, Умард Жоу'
+      }
+    },
+    'jujany-khaant-uls': {
+      prevLabel: '[[Сяньби гүрэн]]',
+      nextLabel: '[[Түрэгийн хаант улс]], [[Аварын хаант улс]]',
+      rows: {
+        'Нийслэл хот': 'Мумэ хот (Хангай-Орхоны сав)',
+        'Төрийн хэлбэр': 'Хаант засаг (Каган)',
+        'Оршин тогтносон': '330 - 555 он',
+        'Мөнгөний нэгж': 'Байхгүй (Бараа солилцоо)',
+        'Нийтлэг хэл': 'Жужан хэл (Өвөг Монгол хэл)',
+        'Хууль тогтоох байгууллага': 'Овог, аймгийн ноёдын зөвлөл',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': '柔然 (Róurán), Rouran',
+        'Хүн ам': 'Тодорхойгүй',
+        'Ард түмний нэршил': 'Жужанчууд (Нирунчууд)',
+        'Залгамж гүрнүүд': '[[Түрэгийн хаант улс]], [[Аварын хаант улс]]'
+      }
+    },
+    'turegiin-khaant-uls': {
+      prevLabel: '[[Жужаны хаант улс]]',
+      nextLabel: '[[Уйгурын хаант улс]]',
+      rows: {
+        'Нийслэл хот': 'Отүгэн (Хангайн нуруу, Орхоны хөндий)',
+        'Төрийн хэлбэр': 'Хаант засаг (Каган)',
+        'Оршин тогтносон': '552 - 744 он',
+        'Мөнгөний нэгж': 'Бараа солилцоо, Согд/Хятад зоос',
+        'Нийтлэг хэл': 'Эртний Түрэг хэл, Согд хэл',
+        'Хууль тогтоох байгууллага': 'Бэгийн ба ноёдын зөвлөл',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': '突厥 (Tūjué), Göktürk',
+        'Хүн ам': 'Тодорхойгүй',
+        'Ард түмний нэршил': 'Хөх Түрэг нар',
+        'Залгамж гүрнүүд': '[[Уйгурын хаант улс]], [[Хазарын хаант улс]]'
+      }
+    },
+    'avaryn-khaant-uls': {
+      prevLabel: '[[Жужаны хаант улс]]',
+      nextLabel: 'Франкийн эзэнт гүрэн',
+      rows: {
+        'Нийслэл хот': 'Хаганы ордон (Паннонийн тэгш тал / Унгар)',
+        'Төрийн хэлбэр': 'Хаант засаг (Авар хаган)',
+        'Оршин тогтносон': '567 - 822 он',
+        'Мөнгөний нэгж': 'Византийн алтан солид, бараа солилцоо',
+        'Нийтлэг хэл': 'Авар хэл (Өвөг Монгол / Түрэг), Слав хэл',
+        'Хууль тогтоох байгууллага': 'Язгууртны зөвлөл (Тудүн, Тархан)',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': 'Avari, Πάννονες Άβαροι',
+        'Хүн ам': 'Тодорхойгүй',
+        'Ард түмний нэршил': 'Аварчууд (Псевдо-Авар / Вархонит)',
+        'Залгамж гүрнүүд': 'Франкийн эзэнт гүрэн, Унгарын вант улс'
+      }
+    },
+    'khazaryn-khaant-uls': {
+      prevLabel: 'Баруун [[Түрэгийн хаант улс]]',
+      nextLabel: 'Киевийн Русь, Печенегүүд',
+      rows: {
+        'Нийслэл хот': 'Атиль (Ижил мөрний адаг), Семендер',
+        'Төрийн хэлбэр': 'Давхар хаант засаг (Каган ба Бэг)',
+        'Оршин тогтносон': '650 - 969 он',
+        'Мөнгөний нэгж': 'Дирхэм (Араб ба Хазар мөнгөн зоос)',
+        'Нийтлэг хэл': 'Хазар хэл (Түрэг), Еврей, Слав хэл',
+        'Хууль тогтоох байгууллага': 'Хаганы ордон ба Бэгийн зөвлөл',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': 'Khazaria, Χαζαρία, الخزر',
+        'Хүн ам': 'Тодорхойгүй',
+        'Ард түмний нэршил': 'Хазарчууд',
+        'Залгамж гүрнүүд': 'Киевийн Русь, Ижил мөрний Булгар'
+      }
+    },
+    'kidan-guren': {
+      prevLabel: '[[Уйгурын хаант улс]]',
+      nextLabel: '[[Их Монгол улс]], Хар Кидан',
+      rows: {
+        'Нийслэл хот': 'Дээд нийслэл Шанжин (Линьхуан)',
+        'Төрийн хэлбэр': 'Эзэнт гүрэн (Хаант засаг)',
+        'Оршин тогтносон': '916 - 1125 он',
+        'Мөнгөний нэгж': 'Зэс зоос, торго, мөнгө',
+        'Нийтлэг хэл': 'Кидан хэл (Өвөг Монгол), Хятад хэл',
+        'Хууль тогтоох байгууллага': 'Төрийн их ордон ба аймгийн ноёдын зөвлөл',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': '遼朝 (Liáo), 契丹 (Qìdān), Khitan',
+        'Хүн ам': 'Тодорхойгүй (олон сая)',
+        'Ард түмний нэршил': 'Киданчууд (Хятад нэршлийн эх үндэс)',
+        'Залгамж гүрнүүд': 'Хар Кидан (Баруун Ляо), Алтан улс'
+      }
+    },
+    'ikh-mongol-uls': {
+      prevLabel: 'Хамаг Монгол, [[Кидан гүрэн]]',
+      nextLabel: '[[Юань гүрэн]], [[Алтан Ордны улс]]',
+      rows: {
+        'Нийслэл хот': 'Аварга орд, Хархорум хот (1235)',
+        'Төрийн хэлбэр': 'Эзэнт гүрэн (Их Хаан)',
+        'Оршин тогтносон': '1206 - 1260 он (Нэгдсэн үе)',
+        'Мөнгөний нэгж': 'Мөнгөн дэлбэн (Суке), зэс/мөнгөн зоос',
+        'Нийтлэг хэл': 'Дундад зууны Монгол хэл',
+        'Хууль тогтоох байгууллага': 'Их Хуралдай',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': 'Yeke Mongγol Ulus, 大蒙古國',
+        'Хүн ам': 'Ойролцоогоор 100 сая гаруй (эзэнт гүрний хэмжээнд)',
+        'Ард түмний нэршил': 'Монголчууд',
+        'Залгамж гүрнүүд': '[[Юань гүрэн]], [[Алтан Ордны улс]], [[Ил Хаант Улс]], [[Цагадайн улс]]'
+      }
+    },
+    'yuan-guren': {
+      prevLabel: '[[Их Монгол улс]]',
+      nextLabel: 'Умард Юань',
+      rows: {
+        'Нийслэл хот': 'Дайду хот (Бээжин), Шанду хот (зуны)',
+        'Төрийн хэлбэр': 'Эзэнт гүрэн (Их Хаан)',
+        'Оршин тогтносон': '1271 - 1368 он',
+        'Мөнгөний нэгж': 'Цаасан мөнгө (Чао), мөнгөн дэлбэн',
+        'Нийтлэг хэл': 'Монгол хэл, Хятад хэл',
+        'Хууль тогтоох байгууллага': 'Их Хуралдай, Төв бичгийн мужийн зөвлөл',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': '大元 (Dà Yuán), Dai Ön Ulus',
+        'Хүн ам': 'Тодорхойгүй (60-85 сая орчим)',
+        'Ард түмний нэршил': 'Монголчууд, Сэмү, Хятад',
+        'Залгамж гүрнүүд': 'Умард Юань, Мин улс'
+      }
+    },
+    'altan-ordny-uls': {
+      prevLabel: '[[Их Монгол улс]] (Зүчийн улс)',
+      nextLabel: 'Крымийн, Казанийн, Астраханийн ханлигууд',
+      rows: {
+        'Нийслэл хот': 'Сарай-Бат, Сарай-Берке хот',
+        'Төрийн хэлбэр': 'Ханлиг (Зүчийн удам)',
+        'Оршин тогтносон': '1242 - 1502 он',
+        'Мөнгөний нэгж': 'Дирхэм (мөнгөн зоос), пул (зэс зоос)',
+        'Нийтлэг хэл': 'Кипчак Түрэг хэл, Монгол хэл',
+        'Хууль тогтоох байгууллага': 'Хуралдай, Ноёдын зөвлөл (Диван)',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': 'Зүчийн улс, Ulug Ulus, Золотая Орда',
+        'Хүн ам': 'Тодорхойгүй',
+        'Ард түмний нэршил': 'Алтан Ордныхон (Монгол-Түрэг)',
+        'Залгамж гүрнүүд': 'Казахын ханлиг, Крымийн ханлиг, Казанийн ханлиг'
+      }
+    },
+    'il-khaant-uls': {
+      prevLabel: '[[Их Монгол улс]]',
+      nextLabel: '[[Төмөрийн эзэнт гүрэн]]',
+      rows: {
+        'Нийслэл хот': 'Марага, Табриз, Солтание хот',
+        'Төрийн хэлбэр': 'Эзэнт гүрэн (Ил хаан)',
+        'Оршин тогтносон': '1256 - 1335 он',
+        'Мөнгөний нэгж': 'Динар, дирхэм (мөнгөн/алтан зоос)',
+        'Нийтлэг хэл': 'Монгол хэл, Перс хэл, Араб хэл',
+        'Хууль тогтоох байгууллага': 'Хуралдай, Диван (Сайдын зөвлөл)',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': 'Ил хан улс, ایلخانان (Ilkhanate)',
+        'Хүн ам': 'Тодорхойгүй',
+        'Ард түмний нэршил': 'Монгол-Персүүд',
+        'Залгамж гүрнүүд': 'Жалайрын улс, [[Төмөрийн эзэнт гүрэн]]'
+      }
+    },
+    'tsagada-in-uls': {
+      prevLabel: '[[Их Монгол улс]]',
+      nextLabel: 'Моголистан, [[Төмөрийн эзэнт гүрэн]]',
+      rows: {
+        'Нийслэл хот': 'Алмалык хот',
+        'Төрийн хэлбэр': 'Ханлиг (Цагадайн удам)',
+        'Оршин тогтносон': '1225 - 1347 он',
+        'Мөнгөний нэгж': 'Дирхэм, динар (мөнгөн зоос)',
+        'Нийтлэг хэл': 'Монгол хэл, Цагадай Түрэг, Перс хэл',
+        'Хууль тогтоох байгууллага': 'Хуралдай, Овог аймгийн ноёдын зөвлөл',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': 'Цагадайн улс, خانات جغتای',
+        'Хүн ам': 'Тодорхойгүй',
+        'Ард түмний нэршил': 'Цагадайнхан, Моголчууд',
+        'Залгамж гүрнүүд': 'Моголистан, [[Төмөрийн эзэнт гүрэн]]'
+      }
+    },
+    'tomoriin-ezent-guren': {
+      prevLabel: '[[Цагадайн улс]], [[Ил Хаант Улс]]',
+      nextLabel: '[[Их Моголын эзэнт гүрэн]]',
+      rows: {
+        'Нийслэл хот': 'Самарканд, Херат хот',
+        'Төрийн хэлбэр': 'Эзэнт гүрэн (Амир / Эмир)',
+        'Оршин тогтносон': '1370 - 1507 он',
+        'Мөнгөний нэгж': 'Танга (мөнгөн зоос), дирхэм',
+        'Нийтлэг хэл': 'Цагадай Түрэг, Перс хэл',
+        'Хууль тогтоох байгууллага': 'Диван, Төрийн язгууртны зөвлөл',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': 'Гүрэкан, تیموریان (Timurid Empire)',
+        'Хүн ам': 'Тодорхойгүй',
+        'Ард түмний нэршил': 'Барлас (Төмөрийнхөн)',
+        'Залгамж гүрнүүд': '[[Их Моголын эзэнт гүрэн]], Шайбаны улс'
+      }
+    },
+    'ikh-mogolyn-ezent-guren': {
+      prevLabel: '[[Төмөрийн эзэнт гүрэн]] (Фергана, Кабул)',
+      nextLabel: 'Энэтхэгийн эзэнт гүрэн',
+      rows: {
+        'Нийслэл хот': 'Агра, Хуучин Дели (Шахжаханабад) хот',
+        'Төрийн хэлбэр': 'Эзэнт гүрэн (Падишах)',
+        'Оршин тогтносон': '1526 - 1857 он',
+        'Мөнгөний нэгж': 'Рупи (мөнгө), Мохур (алт)',
+        'Нийтлэг хэл': 'Перс хэл, Цагадай Түрэг, Хиндустани',
+        'Хууль тогтоох байгууллага': 'Диван-и-Хас (Хааны зөвлөл)',
+        'Төрийн дуулал': 'Байхгүй',
+        'Түүхэн бичиглэлд': 'گورکانیان (Gūrkāniyān), Mughal Empire',
+        'Хүн ам': 'Ойролцоогоор 150 сая (оргил үедээ)',
+        'Ард түмний нэршил': 'Моголчууд (Гүрэкани)',
+        'Залгамж гүрнүүд': 'Британийн Энэтхэг'
+      }
+    },
+    'sakha-yakut': {
+      prevLabel: 'Байгал нуурын орчмын Курыканчууд',
+      nextLabel: 'Орчин үеийн Саха (Якут) Улс',
+      rows: {
+        'Нийслэл хот': 'Якутск (Туймаада хөндий)',
+        'Төрийн хэлбэр': 'Бүгд Найрамдах Улс (ОХУ-ын бүрэлдэхүүн)',
+        'Оршин тогтносон': '1922 / 1991 оноос өнөөг хүртэл',
+        'Мөнгөний нэгж': 'Оросын рубль',
+        'Нийтлэг хэл': 'Саха (Якут) хэл, Орос хэл',
+        'Хууль тогтоох байгууллага': 'Ил Түмэн (Улсын хурал)',
+        'Төрийн дуулал': 'Саха Улсын төрийн дуулал',
+        'Түүхэн бичиглэлд': 'Саха Сирэ, Республика Саха (Якутия)',
+        'Хүн ам': 'Ойролцоогоор 1 сая орчим',
+        'Ард түмний нэршил': 'Сахачууд (Якутууд)',
+        'Залгамж гүрнүүд': 'Байхгүй'
+      }
+    }
+  };
+
+  function enrichArticleInfobox(article) {
+    if (!article || typeof article !== 'object') return false;
+    let changed = false;
+    const preset = STANDARD_INFOBOX_DATA[article.slug] || null;
+    const existing = Array.isArray(article.kvRows) ? article.kvRows : [];
+    const map = new Map();
+    const extras = [];
+    for (const r of existing) {
+      if (!r) continue;
+      const k = String(r.k || '').trim();
+      const v = String(r.v || '').trim();
+      if (!k) continue;
+      if (STANDARD_INFOBOX_ORDER.includes(k)) {
+        if (!map.has(k) || !map.get(k)) map.set(k, v);
+      } else if (k === 'Нийслэл') {
+        if (!map.has('Нийслэл хот') || !map.get('Нийслэл хот')) map.set('Нийслэл хот', v);
+      } else if (v) {
+        extras.push({ k, v });
+      }
+    }
+
+    const nextRows = [];
+    for (const k of STANDARD_INFOBOX_ORDER) {
+      let val = map.get(k) || '';
+      if (!val) {
+        val = (preset && preset.rows && preset.rows[k]) || STANDARD_INFOBOX_DEFAULTS[k] || 'Тодорхойгүй';
+        changed = true;
+      }
+      nextRows.push({ k, v: val });
+    }
+    for (const ex of extras) nextRows.push(ex);
+
+    if (existing.length !== nextRows.length || JSON.stringify(existing) !== JSON.stringify(nextRows)) {
+      article.kvRows = nextRows;
+      changed = true;
+    }
+    if (preset) {
+      if (!article.prevLabel && preset.prevLabel) { article.prevLabel = preset.prevLabel; changed = true; }
+      if (!article.nextLabel && preset.nextLabel) { article.nextLabel = preset.nextLabel; changed = true; }
+    }
+    return changed;
+  }
+
   function migrateAndMergeArticles(existingList) {
     const list = Array.isArray(existingList) ? existingList.map(a => ({ ...a })) : [];
     let changed = false;
@@ -3670,6 +4032,10 @@ body.lg-scrolled .topbar {
         list.push({ ...seed, kvRows: seed.kvRows.map(r => ({ ...r })) });
         changed = true;
       }
+    }
+    // Non-destructively enrich EVERY article with the complete 11-row Infobox schema + succession labels
+    for (const a of list) {
+      if (enrichArticleInfobox(a)) changed = true;
     }
     return { list, changed };
   }
@@ -5223,43 +5589,48 @@ body.lg-scrolled .topbar {
     if (window.syncInfoboxPlacement) setTimeout(window.syncInfoboxPlacement, 0);
     if (window.updateScrollspy) setTimeout(window.updateScrollspy, 40);
 
-    // Right Infobox (Structured Wikipedia-style with grouped headers, CJK styling, WikiLinks & Succession Bar)
+    // Right Infobox (100% Complete 11-row standardized Wikipedia-style Infobox + Succession Footer)
+    enrichArticleInfobox(article);
     const prevArt = db.articles.find(a => a.id === article.prevId || a.slug === article.prevId);
     const nextArt = db.articles.find(a => a.id === article.nextId || a.slug === article.nextId);
     const rawKvRows = Array.isArray(article.kvRows) ? article.kvRows : [];
-    const kvRows = rawKvRows.filter(r => r && String(r.k || '').trim() && String(r.v || '').trim() !== '');
+    const kvRows = rawKvRows.filter(r => r && String(r.k || '').trim());
 
     const GOV_KEYS = new Set(['Нийслэл хот', 'Нийслэл', 'Төрийн хэлбэр', 'Оршин тогтносон', 'Мөнгөний нэгж', 'Нийтлэг хэл', 'Хууль тогтоох байгууллага', 'Төрийн дуулал']);
     const DEMO_KEYS = new Set(['Түүхэн бичиглэлд', 'Хүн ам', 'Ард түмний нэршил', 'Залгамж гүрнүүд']);
-    let kvRenderCount = 0;
     const renderKvRowHtml = (r) => {
       const k = String(r.k || '').trim();
-      const v = String(r.v || '').trim();
+      const v = String(r.v || '').trim() || STANDARD_INFOBOX_DEFAULTS[k] || 'Тодорхойгүй';
       const isCjk = k === 'Түүхэн бичиглэлд';
       const valHtml = processWikiLinks(escHtml(v));
-      const extraCls = kvRenderCount >= 5 ? ' class="ma-kv-extra"' : '';
-      kvRenderCount++;
-      return `<tr${extraCls}><th>${escHtml(k)}</th><td${isCjk ? ' class="infobox-cjk"' : ''}>${valHtml}</td></tr>`;
+      return `<tr><th>${escHtml(k)}</th><td${isCjk ? ' class="infobox-cjk"' : ''}>${valHtml}</td></tr>`;
     };
     const renderSecRowHtml = (title, rows) => {
       if (!rows.length) return '';
-      const secExtra = kvRenderCount >= 5 ? ' ma-kv-sec-extra' : '';
-      return `<tr class="infobox-sec-row${secExtra}"><th colspan="2">${title}</th></tr>${rows.map(renderKvRowHtml).join('')}`;
+      return `<tr class="infobox-sec-row"><th colspan="2">${title}</th></tr>${rows.map(renderKvRowHtml).join('')}`;
     };
     const govRows = kvRows.filter(r => GOV_KEYS.has(String(r.k || '').trim()));
     const demoRows = kvRows.filter(r => DEMO_KEYS.has(String(r.k || '').trim()));
     const otherRows = kvRows.filter(r => !GOV_KEYS.has(String(r.k || '').trim()) && !DEMO_KEYS.has(String(r.k || '').trim()));
-    const hasGrouped = govRows.length > 0 || demoRows.length > 0;
-    const tableBodyHtml = hasGrouped
-      ? renderSecRowHtml('Төрийн байгуулал', govRows) +
-        renderSecRowHtml('Түүх ба Хүн ам зүй', demoRows) +
-        renderSecRowHtml('Нэмэлт мэдээлэл', otherRows)
-      : kvRows.map(renderKvRowHtml).join('');
-    const hasExtraKvRows = kvRenderCount > 5;
+    const tableBodyHtml = renderSecRowHtml('Төрийн байгуулал', govRows) +
+      renderSecRowHtml('Түүх ба Хүн ам зүй', demoRows) +
+      renderSecRowHtml('Нэмэлт мэдээлэл', otherRows);
 
     const hasBothSymbols = Boolean(article.flagUrl && article.emblemUrl);
+    const prevPreset = STANDARD_INFOBOX_DATA[article.slug]?.prevLabel || '';
+    const nextPreset = STANDARD_INFOBOX_DATA[article.slug]?.nextLabel || '';
+    const prevDisplayHtml = prevArt
+      ? `<a href="#/article/${encodeURIComponent(prevArt.slug)}" style="color:inherit;text-decoration:none;">← ${escHtml(prevArt.title)}</a>`
+      : (article.prevLabel || prevPreset)
+        ? `← ${processWikiLinks(escHtml(article.prevLabel || prevPreset))}`
+        : (chronoPrev ? `<a href="#/article/${encodeURIComponent(chronoPrev.slug)}" style="color:inherit;text-decoration:none;">← ${escHtml(chronoPrev.title)}</a>` : '← Тодорхойгүй');
+    const nextDisplayHtml = nextArt
+      ? `<a href="#/article/${encodeURIComponent(nextArt.slug)}" style="color:inherit;text-decoration:none;">${escHtml(nextArt.title)} →</a>`
+      : (article.nextLabel || nextPreset)
+        ? `${processWikiLinks(escHtml(article.nextLabel || nextPreset))} →`
+        : (chronoNext ? `<a href="#/article/${encodeURIComponent(chronoNext.slug)}" style="color:inherit;text-decoration:none;">${escHtml(chronoNext.title)} →</a>` : 'Тодорхойгүй →');
 
-    infoEl.classList.remove('expanded');
+    infoEl.classList.add('expanded');
     infoEl.style.display = 'block';
     infoEl.innerHTML = `
       <div class="infobox-header">${escHtml(article.title)}</div>
@@ -5284,26 +5655,18 @@ body.lg-scrolled .topbar {
         ${article.year !== null && article.year !== undefined && article.year !== '' ? `<tr><th>Он цаг</th><td>${formatYear(article.year)}</td></tr>` : ''}
         ${tableBodyHtml}
       </table>
-      ${hasExtraKvRows ? `<button type="button" class="infobox-expand-btn" id="btn-infobox-expand">Дэлгэрэнгүй мэдээлэл ▼</button>` : ''}
-      ${(prevArt || nextArt) ? `
-        <div class="infobox-nav">
-          <button type="button" ${prevArt ? `onclick="location.hash='#/article/${encodeURIComponent(prevArt.slug)}'"` : 'disabled'}>
-            ← ${prevArt ? escHtml(prevArt.title.slice(0, 14)) : 'Өмнөх'}
-          </button>
-          <button type="button" ${nextArt ? `onclick="location.hash='#/article/${encodeURIComponent(nextArt.slug)}'"` : 'disabled'}>
-            ${nextArt ? escHtml(nextArt.title.slice(0, 14)) : 'Дараах'} →
-          </button>
+      <div class="infobox-nav" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px;border-top:0.5px solid var(--separator);font-size:12px;line-height:1.35;">
+        <div style="text-align:left;min-width:0;">
+          <div style="font-size:10.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:2px;">Өмнөх гүрэн</div>
+          <div style="word-break:break-word;">${prevDisplayHtml}</div>
         </div>
-      ` : ''}
+        <div style="text-align:right;min-width:0;border-left:0.5px solid var(--separator);padding-left:8px;">
+          <div style="font-size:10.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:2px;">Дараагийн гүрэн</div>
+          <div style="word-break:break-word;">${nextDisplayHtml}</div>
+        </div>
+      </div>
     `;
     resolveArticleInfoboxImage(article);
-    const expandBtn = document.getElementById('btn-infobox-expand');
-    if (expandBtn) {
-      expandBtn.onclick = () => {
-        const exp = infoEl.classList.toggle('expanded');
-        expandBtn.textContent = exp ? 'Хураах ▲' : 'Дэлгэрэнгүй мэдээлэл ▼';
-      };
-    }
   }
 
   // =========================================================================
