@@ -1069,8 +1069,24 @@ body.lg-scrolled .topbar {
 .infobox-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .infobox-table th, .infobox-table td { padding: 8px 12px; border-bottom: 0.5px solid var(--separator); vertical-align: top; text-align: left; }
 .infobox-table tr:last-child th, .infobox-table tr:last-child td { border-bottom: none; }
-.infobox-table th { width: 42%; color: var(--text-muted); font-weight: 500; font-size: 12.5px; }
-.infobox-table td { color: var(--text); font-weight: 500; }
+.infobox-table th { width: 42%; color: var(--text-muted); font-weight: 600; font-size: 12px; line-height: 1.35; }
+.infobox-table td { color: var(--text); font-weight: 500; line-height: 1.4; word-break: break-word; }
+.infobox-table td a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.infobox-table td a:hover { text-decoration: underline; }
+.infobox-table tr.infobox-sec-row th {
+  width: 100%;
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 6px 10px;
+}
+.infobox-cjk { font-size: 15.5px; line-height: 1.45; letter-spacing: 0.04em; font-weight: 600; }
+.kv-row { display: grid; grid-template-columns: 1fr 1.4fr auto auto auto; gap: 6px; align-items: center; margin-bottom: 6px; }
+.kv-move-btn { min-width: 30px; padding: 0 6px !important; }
 
 .infobox-nav { display: grid; grid-template-columns: 1fr 1fr; border-top: 0.5px solid var(--separator); background: var(--surface-alt); }
 .infobox-nav button {
@@ -2452,18 +2468,21 @@ body.lg-scrolled .topbar {
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label>Өмнөх нийтлэл</label>
+              <label>Өмнөх гүрэн</label>
               <select class="form-control" id="af-prev"></select>
             </div>
             <div class="form-group">
-              <label>Дараагийн нийтлэл</label>
+              <label>Залгамж гүрэн</label>
               <select class="form-control" id="af-next"></select>
             </div>
           </div>
           <div class="form-group">
             <label>Infobox нэмэлт мөрүүд (Түлхүүр : Утга)</label>
             <div id="kv-builder"></div>
-            <button type="button" class="btn btn-sm" id="btn-add-kv">+ Мөр нэмэх</button>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
+              <button type="button" class="btn btn-sm" id="btn-add-kv">+ Мөр нэмэх</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-fill-state-preset">Улс гүрний загвар бөглөх</button>
+            </div>
           </div>
           <div class="form-group">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
@@ -3494,10 +3513,33 @@ body.lg-scrolled .topbar {
     if (window.syncInfoboxPlacement) setTimeout(window.syncInfoboxPlacement, 0);
     if (window.updateScrollspy) setTimeout(window.updateScrollspy, 40);
 
-    // Right Infobox
-    const prevArt = db.articles.find(a => a.id === article.prevId);
-    const nextArt = db.articles.find(a => a.id === article.nextId);
-    const kvRows = Array.isArray(article.kvRows) ? article.kvRows.filter(r => r.k || r.v) : [];
+    // Right Infobox (Structured Wikipedia-style with grouped headers, CJK styling, WikiLinks & Succession Bar)
+    const prevArt = db.articles.find(a => a.id === article.prevId || a.slug === article.prevId);
+    const nextArt = db.articles.find(a => a.id === article.nextId || a.slug === article.nextId);
+    const rawKvRows = Array.isArray(article.kvRows) ? article.kvRows : [];
+    const kvRows = rawKvRows.filter(r => r && String(r.k || '').trim() && String(r.v || '').trim() !== '');
+
+    const GOV_KEYS = new Set(['Нийслэл хот', 'Нийслэл', 'Төрийн хэлбэр', 'Оршин тогтносон', 'Мөнгөний нэгж', 'Нийтлэг хэл', 'Хууль тогтоох байгууллага', 'Төрийн дуулал']);
+    const DEMO_KEYS = new Set(['Түүхэн бичиглэлд', 'Хүн ам', 'Ард түмний нэршил', 'Залгамж гүрнүүд']);
+    const renderKvRowHtml = (r) => {
+      const k = String(r.k || '').trim();
+      const v = String(r.v || '').trim();
+      const isCjk = k === 'Түүхэн бичиглэлд';
+      const valHtml = processWikiLinks(escHtml(v));
+      return `<tr><th>${escHtml(k)}</th><td${isCjk ? ' class="infobox-cjk"' : ''}>${valHtml}</td></tr>`;
+    };
+    const govRows = kvRows.filter(r => GOV_KEYS.has(String(r.k || '').trim()));
+    const demoRows = kvRows.filter(r => DEMO_KEYS.has(String(r.k || '').trim()));
+    const otherRows = kvRows.filter(r => !GOV_KEYS.has(String(r.k || '').trim()) && !DEMO_KEYS.has(String(r.k || '').trim()));
+    const hasGrouped = govRows.length > 0 || demoRows.length > 0;
+    const tableBodyHtml = hasGrouped
+      ? `
+        ${govRows.length ? `<tr class="infobox-sec-row"><th colspan="2">Төрийн байгуулал</th></tr>${govRows.map(renderKvRowHtml).join('')}` : ''}
+        ${demoRows.length ? `<tr class="infobox-sec-row"><th colspan="2">Түүх ба Хүн ам зүй</th></tr>${demoRows.map(renderKvRowHtml).join('')}` : ''}
+        ${otherRows.length ? `<tr class="infobox-sec-row"><th colspan="2">Нэмэлт мэдээлэл</th></tr>${otherRows.map(renderKvRowHtml).join('')}` : ''}
+      `
+      : kvRows.map(renderKvRowHtml).join('');
+
     const hasBothSymbols = Boolean(article.flagUrl && article.emblemUrl);
 
     infoEl.style.display = 'block';
@@ -3522,15 +3564,15 @@ body.lg-scrolled .topbar {
       <table class="infobox-table">
         ${article.era ? `<tr><th>Түүхэн үе</th><td>${escHtml(article.era)}</td></tr>` : ''}
         ${article.year !== null && article.year !== undefined && article.year !== '' ? `<tr><th>Он цаг</th><td>${formatYear(article.year)}</td></tr>` : ''}
-        ${kvRows.map(r => `<tr><th>${escHtml(r.k)}</th><td>${escHtml(r.v)}</td></tr>`).join('')}
+        ${tableBodyHtml}
       </table>
       ${(prevArt || nextArt) ? `
         <div class="infobox-nav">
-          <button class="btn" ${prevArt ? `onclick="location.hash='#article/${encodeURIComponent(prevArt.slug)}'"` : 'disabled'}>
+          <button type="button" ${prevArt ? `onclick="location.hash='#/article/${encodeURIComponent(prevArt.slug)}'"` : 'disabled'}>
             ← ${prevArt ? escHtml(prevArt.title.slice(0, 14)) : 'Өмнөх'}
           </button>
-          <button class="btn" ${nextArt ? `onclick="location.hash='#article/${encodeURIComponent(nextArt.slug)}'"` : 'disabled'}>
-            ${nextArt ? escHtml(nextArt.title.slice(0, 14)) : 'Дараагийн'} →
+          <button type="button" ${nextArt ? `onclick="location.hash='#/article/${encodeURIComponent(nextArt.slug)}'"` : 'disabled'}>
+            ${nextArt ? escHtml(nextArt.title.slice(0, 14)) : 'Дараах'} →
           </button>
         </div>
       ` : ''}
@@ -3982,20 +4024,52 @@ body.lg-scrolled .topbar {
       db.articles.map(a => `<option value="${escHtml(a.slug)}">${escHtml(a.title)}</option>`).join('');
   }
 
+  const STATE_INFOBOX_PRESET = [
+    'Нийслэл хот',
+    'Төрийн хэлбэр',
+    'Оршин тогтносон',
+    'Мөнгөний нэгж',
+    'Нийтлэг хэл',
+    'Хууль тогтоох байгууллага',
+    'Төрийн дуулал',
+    'Түүхэн бичиглэлд',
+    'Хүн ам',
+    'Ард түмний нэршил',
+    'Залгамж гүрнүүд'
+  ];
+
   function addKvRow(k = '', v = '') {
     const wrap = document.getElementById('kv-builder');
     const row = document.createElement('div');
     row.className = 'kv-row';
     row.innerHTML = `
-      <input type="text" class="form-control kv-k" placeholder="Түлхүүр (ж: Нийслэл)" value="${escHtml(k)}">
+      <input type="text" class="form-control kv-k" placeholder="Түлхүүр (ж: Нийслэл хот)" value="${escHtml(k)}">
       <input type="text" class="form-control kv-v" placeholder="Утга (ж: Хархорум)" value="${escHtml(v)}">
-      <button type="button" class="btn btn-sm" style="color:var(--danger);">✕</button>
+      <button type="button" class="btn btn-sm kv-move-btn" data-kv-move="up" title="Дээш">↑</button>
+      <button type="button" class="btn btn-sm kv-move-btn" data-kv-move="down" title="Доош">↓</button>
+      <button type="button" class="btn btn-sm kv-move-btn" data-kv-del="1" style="color:var(--danger);" title="Устгах">✕</button>
     `;
-    row.querySelector('button').onclick = () => row.remove();
+    row.querySelector('[data-kv-move="up"]').onclick = () => {
+      if (row.previousElementSibling) wrap.insertBefore(row, row.previousElementSibling);
+    };
+    row.querySelector('[data-kv-move="down"]').onclick = () => {
+      if (row.nextElementSibling) wrap.insertBefore(row.nextElementSibling, row);
+    };
+    row.querySelector('[data-kv-del="1"]').onclick = () => row.remove();
     wrap.appendChild(row);
   }
 
   document.getElementById('btn-add-kv').onclick = () => addKvRow();
+  document.getElementById('btn-fill-state-preset')?.addEventListener('click', () => {
+    const wrap = document.getElementById('kv-builder');
+    const existingKeys = new Set(
+      Array.from(wrap.querySelectorAll('.kv-k')).map(inp => inp.value.trim())
+    );
+    STATE_INFOBOX_PRESET.forEach(key => {
+      if (!existingKeys.has(key)) addKvRow(key, '');
+    });
+    if (typeof toast === 'function') toast('Улс гүрний загвар мөрүүд нэмэгдлээ.');
+  });
 
   function resetArticleForm() {
     document.getElementById('admin-article-form').reset();
