@@ -1,8 +1,8 @@
 {
-  "name": "MongolArchive — Монголын Түүхийн Нэвтэрхий Толь",
+  "name": "MongolArchive - ???????? ??????? ????????? ????",
   "short_name": "MongolArchive",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f8f9fa",
-  "theme_color": "#9a6e1f"
+  "background_color": "#f2f2f7",
+  "theme_color": "#0071e3"
 }
