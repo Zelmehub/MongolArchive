@@ -2481,22 +2481,88 @@ body.lg-scrolled .topbar {
   margin: 8px 0;
 }
 
-/* Map Empire Borders Legend */
+/* Map Historical Era Borders Selector & Interactive Legend */
+.ma-border-era-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  padding-top: 6px;
+  border-top: 0.5px solid var(--separator);
+}
+.ma-border-era-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-right: 2px;
+  white-space: nowrap;
+}
+.ma-border-era-pill {
+  font-size: 11.5px !important;
+  padding: 5px 10px !important;
+  line-height: 1.25;
+  text-align: left;
+  height: auto !important;
+  min-height: 30px;
+}
 .ma-empire-legend {
   background: var(--surface);
   color: var(--text);
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 0.5px solid var(--separator-strong);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.14);
   font-family: var(--font);
   font-size: 12px;
-  line-height: 1.45;
-  min-width: 158px;
+  line-height: 1.4;
+  min-width: 190px;
+  max-width: 280px;
+  max-height: 250px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
-.ma-empire-legend-title { font-weight: 700; margin-bottom: 6px; font-size: 12px; }
-.ma-empire-legend-row { display: flex; align-items: center; gap: 7px; margin: 3px 0; }
-.ma-empire-swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.15); }
+.ma-empire-legend-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 12px;
+  padding-bottom: 5px;
+  border-bottom: 0.5px solid var(--separator);
+}
+.ma-empire-legend-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 4px 0;
+  cursor: pointer;
+  user-select: none;
+}
+.ma-empire-legend-row input[type="checkbox"] {
+  margin: 2px 0 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ma-empire-legend-row.is-hidden { opacity: 0.48; }
+.ma-empire-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 3px;
+  border: 1px solid rgba(0,0,0,0.18);
+}
+.ma-empire-legend-text {
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+@media (max-width: 767px) {
+  .ma-empire-legend {
+    max-width: 225px;
+    max-height: 180px;
+    padding: 8px 10px;
+  }
+}
 
 /* Admin Pending Submissions */
 .admin-badge-count {
@@ -4973,7 +5039,8 @@ body.lg-scrolled .topbar {
   let mapCategoryFilter = 'all';
   let mapZoomScope = 'empire';
   let mainMapFittedOnce = false;
-  let showEmpireBorders = true;
+  let activeBorderEra = 'Их Монгол улсын залгамж гүрнүүд';
+  let hiddenBorderIds = new Set();
   let empireBordersLayer = null;
   let empireLegendControl = null;
   const MAP_CATEGORIES = [
@@ -4985,74 +5052,442 @@ body.lg-scrolled .topbar {
   const MAP_MONGOLIA_BOUNDS = [[41.5, 87.5], [52.2, 120.0]];
   const MAP_EMPIRE_BOUNDS = [[25.0, 31.0], [56.5, 118.5]];
 
-  // Approximate Mongol Empire successor states circa 1300 CE (GeoJSON)
-  const EMPIRE_BORDERS_GEOJSON = {
-    type: 'FeatureCollection',
-    features: [
+  // Exact 7 historical eras matching the left sidebar ("Түүхэн үеүд")
+  const MAP_BORDER_ERAS = [
+    'Язгуурын Монгол нутаг дахь эртний нүүдэлчдийн овог аймгууд',
+    'Язгуурын Монгол нутаг дахь эртний нүүдэлчдийн төрт улсууд',
+    'Их Монгол улсын өмнөх язгуурын Монгол нутаг',
+    'Их Монгол улс',
+    'Их Монгол улсын залгамж гүрнүүд',
+    'Их бутралын үе',
+    'Орчин үеийн Монголчууд'
+  ];
+
+  // Historical & modern territorial border polygons grouped by exact era name ([lng, lat])
+  const ERA_BORDERS_DATA = {
+    'Язгуурын Монгол нутаг дахь эртний нүүдэлчдийн овог аймгууд': [
       {
-        type: 'Feature',
-        properties: {
-          name: 'Юань гүрэн',
-          capital: 'Дайду хот (Бээжин)',
-          dynasty: 'Хубилайн удам (Боржигин)',
-          color: '#2563eb',
-          slug: 'yuan-guren',
-          period: '1271-1368'
-        },
-        geometry: {
-          type: 'Polygon',
-          coordinates: [[[88, 52], [118, 53], [131, 46], [124, 38], [121, 30], [114, 22], [100, 21], [96, 28], [89, 28], [80, 34], [84, 42], [88, 52]]]
-        }
+        id: 'tribe-donghu',
+        name: 'Дунху аймаг (Donghu)',
+        period: 'НТӨ VII зуун - НТӨ 206 он',
+        capital: 'Шар мөрөн ба Хянганы нурууны сав',
+        color: '#d97706',
+        slug: 'dunhu-aimag',
+        note: 'Эртний дорнод Монгол, Манжуурын нутагт оршиж байсан томоохон нүүдэлчдийн холбоо бөгөөд Сяньби, Ухуань аймгуудын өвөг.',
+        coords: [[[111.5, 42.2], [116.8, 41.2], [123.5, 41.8], [125.6, 45.2], [123.2, 49.4], [117.2, 49.8], [113.0, 47.0], [111.5, 42.2]]]
       },
       {
-        type: 'Feature',
-        properties: {
-          name: 'Алтан Ордны улс',
-          capital: 'Сарай-Бат / Сарай-Берке хот',
-          dynasty: 'Зүчийн удам (Боржигин)',
-          color: '#d97706',
-          slug: 'altan-ordny-uls',
-          period: '1242-1502'
-        },
-        geometry: {
-          type: 'Polygon',
-          coordinates: [[[28, 51], [40, 58], [62, 59], [76, 54], [74, 45], [58, 43], [48, 44], [41, 42], [33, 44], [28, 46], [28, 51]]]
-        }
+        id: 'tribe-wuhuan',
+        name: 'Ухуань аймаг (Wuhuan)',
+        period: 'НТӨ 206 - НТ 207 он',
+        capital: 'Ухуань уулын орчим (Ляоси)',
+        color: '#059669',
+        slug: 'uhuan-aimag',
+        note: 'Дунхугийн задралын дараа Ухуань уулын орчимд төвлөрөн суусан өвөг монгол угсааны нүүдэлчдийн аймаг.',
+        coords: [[[115.0, 40.3], [119.8, 40.5], [122.4, 42.1], [121.0, 44.3], [117.2, 44.6], [114.6, 42.6], [115.0, 40.3]]]
       },
       {
-        type: 'Feature',
-        properties: {
-          name: 'Ил Хаант Улс',
-          capital: 'Марага / Табриз / Солтание хот',
-          dynasty: 'Хүлэгүгийн удам (Боржигин)',
-          color: '#059669',
-          slug: 'il-khaant-uls',
-          period: '1256-1335'
-        },
-        geometry: {
-          type: 'Polygon',
-          coordinates: [[[30, 41], [42, 42], [52, 41], [63, 38], [66, 32], [62, 26], [52, 26], [44, 30], [36, 34], [30, 37], [30, 41]]]
-        }
+        id: 'tribe-xianbei-early',
+        name: 'Эртний Сяньби аймгууд',
+        period: 'НТӨ III зуун - НТ 93 он',
+        capital: 'Их Хянганы нуруу (Гандан/Сяньби уул)',
+        color: '#2563eb',
+        slug: 'ertnii-syanbi',
+        note: 'Дунхугийн удмаас салбарлан Хянганы нуруу, Аргун, Ононгийн сав газарт нутаглаж байгаад хожим Сяньби гүрнийг байгуулсан.',
+        coords: [[[113.5, 44.5], [120.5, 44.5], [124.5, 47.5], [123.5, 51.8], [117.8, 52.6], [113.0, 49.2], [113.5, 44.5]]]
       },
       {
-        type: 'Feature',
-        properties: {
-          name: 'Цагадайн улс',
-          capital: 'Алмалык хот',
-          dynasty: 'Цагадайн удам (Боржигин)',
-          color: '#7c3aed',
-          slug: 'tsagada-in-uls',
-          period: '1225-1347'
-        },
-        geometry: {
-          type: 'Polygon',
-          coordinates: [[[58, 43], [74, 45], [88, 47], [92, 42], [85, 36], [76, 34], [67, 36], [62, 38], [56, 40], [58, 43]]]
-        }
+        id: 'tribe-dingling',
+        name: 'Динлин',
+        period: 'НТӨ III зуун - НТ IV зуун',
+        capital: 'Байгал нуурын өмнөд, Енисей-Сэлэнгийн сав',
+        color: '#7c3aed',
+        slug: 'dinlin',
+        note: 'Байгал нуур, Сэлэнгэ, Енисей мөрний дээд сав газарт нутаглаж байсан эртний нүүдэлчдийн овог аймгуудын холбоо.',
+        coords: [[[90.0, 50.5], [97.5, 49.8], [106.0, 50.5], [111.5, 52.2], [110.5, 56.2], [101.0, 57.0], [92.0, 55.2], [89.0, 52.5], [90.0, 50.5]]]
+      }
+    ],
+    'Язгуурын Монгол нутаг дахь эртний нүүдэлчдийн төрт улсууд': [
+      {
+        id: 'state-xiongnu',
+        name: 'Хүннү гүрэн (НТӨ 209-НТ 93)',
+        period: 'НТӨ 209 - НТ 93 он',
+        capital: 'Луут хот (Хангайн нуруу / Архангай)',
+        color: '#b91c1c',
+        slug: 'khunnu-guren',
+        note: 'Төв Азийн нүүдэлчдийн анхны төрт улс. Модунь шаньюйн үед Манжуураас Тэнгэр уул, Байгал нуураас Цагаан хэрэм хүртэл тэлжээ.',
+        coords: [[[79.0, 43.0], [89.0, 40.2], [102.0, 38.8], [115.0, 40.8], [123.5, 44.5], [122.0, 50.5], [110.0, 52.8], [94.0, 52.2], [82.0, 49.5], [76.5, 46.2], [79.0, 43.0]]]
+      },
+      {
+        id: 'state-xianbei',
+        name: 'Сяньби гүрэн (93-234)',
+        period: '93 - 234 он',
+        capital: 'Даньшихуайн орд (Халхын умард, Туул-Орхон)',
+        color: '#2563eb',
+        slug: 'syanbi-guren',
+        note: 'Хүннү гүрний залгамж хүчирхэг төрт улс. Таньшихуай хааны үед өмнө нь Цагаан хэрэм, баруун талдаа Төв Азийн өргөн уудам нутгийг эзэгнэсэн.',
+        coords: [[[73.0, 44.5], [86.0, 40.5], [101.0, 39.2], [116.0, 40.8], [126.0, 43.8], [125.0, 51.0], [111.0, 53.5], [92.0, 52.5], [76.0, 49.8], [72.0, 46.8], [73.0, 44.5]]]
+      },
+      {
+        id: 'state-rouran',
+        name: 'Жужаны хаант улс (330-555)',
+        period: '330 - 555 он',
+        capital: 'Мумэ хот (Хангай-Орхоны сав)',
+        color: '#0d9488',
+        slug: 'jujany-khaant-uls',
+        note: 'Монголын түүхэнд анх удаа "Хаан" (Каган) цолыг төрийн тэргүүндээ албан ёсоор хэрэглэсэн өвөг монгол төрт улс.',
+        coords: [[[81.0, 42.5], [94.0, 40.5], [108.0, 41.0], [120.5, 43.5], [121.0, 49.8], [109.0, 52.0], [93.0, 51.5], [82.5, 48.5], [80.0, 45.2], [81.0, 42.5]]]
+      },
+      {
+        id: 'state-gokturk',
+        name: 'Түрэгийн хаант улс (552-744)',
+        period: '552 - 744 он',
+        capital: 'Отүгэн (Хангайн нуруу, Орхоны хөндий)',
+        color: '#d97706',
+        slug: 'turegiin-khaant-uls',
+        note: 'Хятадын хилээс Хар тэнгис хүртэл сунаж тогтсон томоохон эзэнт улс. Орхоны бичээст хөшөө дурсгалууд энэ үеийн чухал өв юм.',
+        coords: [[[49.0, 45.0], [62.0, 41.0], [79.0, 39.8], [97.0, 40.8], [114.0, 42.8], [119.0, 48.5], [108.0, 52.5], [89.0, 53.0], [69.0, 52.0], [52.0, 50.0], [49.0, 45.0]]]
+      },
+      {
+        id: 'state-uyghur',
+        name: 'Уйгурын хаант улс (744-840)',
+        period: '744 - 840 он',
+        capital: 'Орду-Балык (Хар Балгас, Орхоны хөндий)',
+        color: '#059669',
+        slug: 'uiguryin-khaant-uls',
+        note: 'Орхоны хөндийд төвлөрсөн, хот суурин соёл, худалдаа, бичиг үсэг өндөр хөгжсөн дундад зууны хүчирхэг хаант улс.',
+        coords: [[[77.0, 42.5], [88.0, 41.5], [102.0, 42.0], [114.0, 43.8], [115.5, 49.5], [105.0, 52.0], [90.0, 51.8], [79.5, 49.0], [77.0, 42.5]]]
+      },
+      {
+        id: 'state-khitan',
+        name: 'Кидан гүрэн (916-1125)',
+        period: '916 - 1125 он',
+        capital: 'Дээд нийслэл Шанжин (Линьхуан)',
+        color: '#7c3aed',
+        slug: 'kidan-guren',
+        note: 'Амбагайн (Абаожи) байгуулсан Ляо буюу Кидан гүрэн. Монгол нутаг, Өвөр Монгол, Манжуур, Хойд Хятадыг нэгтгэн захирч байв.',
+        coords: [[[89.0, 44.5], [102.0, 41.2], [114.0, 39.2], [122.0, 39.8], [128.5, 43.2], [129.0, 49.2], [119.5, 52.0], [105.0, 51.5], [91.5, 50.0], [88.0, 47.0], [89.0, 44.5]]]
+      }
+    ],
+    'Их Монгол улсын өмнөх язгуурын Монгол нутаг': [
+      {
+        id: 'pre-khamag',
+        name: 'Хамаг Монгол (Онон-Хэрлэн)',
+        period: 'XII зуун (1130-1206 он)',
+        capital: 'Онон, Хэрлэн, Туул гурван мөрний бэлчир',
+        color: '#2563eb',
+        slug: 'khamag-mongol',
+        note: 'Хабул хаан, Есүхэй баатар, Тэмүжиний удирдлагаар Их Монгол Улс байгуулагдахад цөм болсон язгуурын Монгол ханлиг.',
+        coords: [[[107.2, 46.8], [111.8, 46.5], [114.8, 48.2], [113.8, 50.8], [109.2, 50.8], [106.8, 49.0], [107.2, 46.8]]]
+      },
+      {
+        id: 'pre-khereid',
+        name: 'Хэрэйд (Туул-Орхон)',
+        period: 'XI-XII зуун',
+        capital: 'Туулын Хар түнэ (Ван ханы орд)',
+        color: '#059669',
+        slug: 'khereid',
+        note: 'Тоорил Ван ханы удирдлагаар Туул, Орхон, Онги голын сав нутагт оршин байсан хүчирхэг ханлиг.',
+        coords: [[[100.8, 45.2], [106.5, 44.8], [108.2, 47.6], [106.5, 49.2], [102.0, 48.8], [100.2, 47.0], [100.8, 45.2]]]
+      },
+      {
+        id: 'pre-naiman',
+        name: 'Найман (Алтай-Хангай)',
+        period: 'XI-XII зуун',
+        capital: 'Алтай, Хангайн завсар (Хар Эрчис)',
+        color: '#d97706',
+        slug: 'naiman',
+        note: 'Монголын баруун хэсэг, Алтай-Хангайн уулс, Эрчисийн эхээр нутаглаж, уйгур бичиг, төрийн алба өндөр хөгжсөн ханлиг.',
+        coords: [[[85.0, 45.2], [94.0, 44.8], [101.2, 45.8], [100.8, 48.8], [94.5, 50.2], [87.0, 49.8], [84.5, 47.5], [85.0, 45.2]]]
+      },
+      {
+        id: 'pre-mergid',
+        name: 'Мэргид (Сэлэнгэ)',
+        period: 'XI-XII зуун',
+        capital: 'Сэлэнгэ, Орхоны доод сав',
+        color: '#dc2626',
+        slug: 'mergid',
+        note: 'Сэлэнгэ мөрний сав, Байгал нуурын өмнөд нутгаар амьдарч байсан гурван Мэргид (Удуид, Увас, Хаад) аймгийн холбоо.',
+        coords: [[[101.5, 49.2], [106.8, 49.2], [108.8, 51.4], [105.0, 52.3], [101.2, 51.2], [101.5, 49.2]]]
+      },
+      {
+        id: 'pre-tatar',
+        name: 'Татар (Хөлөн-Буйр)',
+        period: 'XI-XII зуун',
+        capital: 'Хөлөн, Буйр нуур, Халх голын сав',
+        color: '#7c3aed',
+        slug: 'tatar',
+        note: 'Монголын зүүн хязгаар, Хөлөн-Буйр нуурын сав газар, Алтан улсын хил залгаа нутагт оршсон хүчирхэг аймгийн холбоо.',
+        coords: [[[114.2, 46.2], [119.5, 46.0], [120.8, 49.2], [118.0, 50.8], [113.8, 49.8], [114.2, 46.2]]]
+      },
+      {
+        id: 'pre-oirad',
+        name: 'Ойрад (Хөвсгөл-Енисей)',
+        period: 'XI-XII зуун',
+        capital: 'Хөвсгөл, Тагна, Енисейн эх',
+        color: '#0891b2',
+        slug: 'oirad',
+        note: 'Хөвсгөлийн баруун тал, Ойн иргэд буюу Енисейн дээд сав газарт нутаглаж байсан Дөрвөн Ойрадын өвөг аймгууд.',
+        coords: [[[91.0, 50.0], [99.8, 49.8], [101.6, 52.2], [97.0, 53.5], [91.2, 52.6], [91.0, 50.0]]]
+      },
+      {
+        id: 'pre-ongud',
+        name: 'Онгуд (Говийн өмнөд)',
+        period: 'XI-XII зуун',
+        capital: 'Иншань уул, Хөх хотын орчим',
+        color: '#ca8a04',
+        slug: 'ongud',
+        note: 'Говийн өмнөд, Алтан улсын хил орчимд манаа харуулын үүрэг гүйцэтгэж, хожим Чингис хаанд сайн дураар дагаж орсон аймаг.',
+        coords: [[[106.5, 40.5], [114.5, 40.5], [115.5, 42.8], [110.0, 43.2], [105.8, 42.2], [106.5, 40.5]]]
+      }
+    ],
+    'Их Монгол улс': [
+      {
+        id: 'empire-unified',
+        name: 'Нэгдсэн Их Монгол Улс (1206-1260 оны дээд тэлэлт)',
+        period: '1206 - 1260 он',
+        capital: 'Аварга орд / Хархорум хот',
+        color: '#b91c1c',
+        slug: 'ikh-mongol-uls',
+        note: 'Чингис хааны байгуулж, Өгөөдэй, Гүюг, Мөнх хаадын үед Номхон далайгаас Дорнод Европ, Сибирээс Персийн булан хүртэл тэлсэн дэлхийн түүхэн дэх хамгийн том эх газрын эзэнт гүрэн.',
+        coords: [[[24.0, 47.0], [33.0, 53.5], [46.0, 57.5], [66.0, 58.0], [88.0, 56.0], [112.0, 54.5], [130.5, 50.0], [131.5, 41.0], [125.0, 35.0], [119.0, 30.5], [108.0, 26.0], [99.0, 24.5], [89.0, 28.0], [77.0, 32.5], [66.0, 31.0], [56.0, 27.0], [45.0, 30.0], [36.0, 34.0], [29.0, 39.5], [27.0, 43.5], [24.0, 47.0]]]
+      }
+    ],
+    'Их Монгол улсын залгамж гүрнүүд': [
+      {
+        id: 'succ-yuan',
+        name: 'Юань гүрэн',
+        period: '1271 - 1368 он',
+        capital: 'Дайду хот (Бээжин), Шанду хот',
+        color: '#2563eb',
+        slug: 'yuan-guren',
+        note: 'Хубилай хааны байгуулсан Их Монгол улсын төв болон дорнод хэсгийг захирсан хүчирхэг эзэнт улс.',
+        coords: [[[88.0, 52.0], [118.0, 53.0], [131.0, 46.0], [124.0, 38.0], [121.0, 30.0], [114.0, 22.0], [100.0, 21.0], [96.0, 28.0], [89.0, 28.0], [80.0, 34.0], [84.0, 42.0], [88.0, 52.0]]]
+      },
+      {
+        id: 'succ-golden-horde',
+        name: 'Алтан Ордны улс',
+        period: '1242 - 1502 он',
+        capital: 'Сарай-Бат / Сарай-Берке хот',
+        color: '#d97706',
+        slug: 'altan-ordny-uls',
+        note: 'Бат хааны байгуулсан Зүчийн удмын улс. Ижил мөрөн, Кипчакийн тал, Оросын ванлигуудыг захирч байв.',
+        coords: [[[28.0, 51.0], [40.0, 58.0], [62.0, 59.0], [76.0, 54.0], [74.0, 45.0], [58.0, 43.0], [48.0, 44.0], [41.0, 42.0], [33.0, 44.0], [28.0, 46.0], [28.0, 51.0]]]
+      },
+      {
+        id: 'succ-ilkhanate',
+        name: 'Ил Хаант Улс',
+        period: '1256 - 1335 он',
+        capital: 'Марага / Табриз / Солтание хот',
+        color: '#059669',
+        slug: 'il-khaant-uls',
+        note: 'Хүлэгү хааны байгуулсан Перс, Ирак, Азербайжан, Бага Азийн өргөн уудам нутгийг захирсан Монгол улс.',
+        coords: [[[30.0, 41.0], [42.0, 42.0], [52.0, 41.0], [63.0, 38.0], [66.0, 32.0], [62.0, 26.0], [52.0, 26.0], [44.0, 30.0], [36.0, 34.0], [30.0, 37.0], [30.0, 41.0]]]
+      },
+      {
+        id: 'succ-chagatai',
+        name: 'Цагадайн улс',
+        period: '1225 - 1347 он',
+        capital: 'Алмалык хот',
+        color: '#7c3aed',
+        slug: 'tsagada-in-uls',
+        note: 'Цагадай хан ба түүний үр хойчийн захирсан Төв Азийн Торгоны замын зангилаа нутагт оршсон улс.',
+        coords: [[[58.0, 43.0], [74.0, 45.0], [88.0, 47.0], [92.0, 42.0], [85.0, 36.0], [76.0, 34.0], [67.0, 36.0], [62.0, 38.0], [56.0, 40.0], [58.0, 43.0]]]
+      },
+      {
+        id: 'succ-moghulistan',
+        name: 'Моголистан',
+        period: '1347 - 1570 он',
+        capital: 'Алмалык / Аксу / Яркенд',
+        color: '#0891b2',
+        slug: 'mogolistan',
+        note: 'Цагадайн улсын зүүн хэсгээс байгуулагдаж, Тэнгэр уул, Ил мөрний хөндий, Таримын савыг захирч байсан улс.',
+        coords: [[[72.5, 42.0], [78.0, 46.2], [87.5, 46.8], [94.0, 43.5], [90.0, 38.0], [80.0, 36.8], [74.5, 38.5], [72.5, 42.0]]]
+      },
+      {
+        id: 'succ-timurid',
+        name: 'Төмөрийн эзэнт гүрэн',
+        period: '1370 - 1507 он',
+        capital: 'Самарканд / Херат хот',
+        color: '#e11d48',
+        slug: 'tomoriin-ezent-guren',
+        note: 'Доголон Төмөр (Амир Төмөр) байгуулсан Төв Ази, Ираны соёл, одон орон, уран барилга цэцэглэн хөгжсөн хүчирхэг гүрэн.',
+        coords: [[[41.0, 40.5], [53.0, 41.5], [63.0, 44.5], [72.5, 42.5], [71.5, 36.0], [67.0, 30.0], [58.0, 26.5], [48.0, 30.0], [42.0, 35.0], [41.0, 40.5]]]
+      },
+      {
+        id: 'succ-mughal',
+        name: 'Их Моголын эзэнт гүрэн',
+        period: '1526 - 1857 он',
+        capital: 'Агра / Хуучин Дели хот',
+        color: '#16a34a',
+        slug: 'ikh-mogolyn-ezent-guren',
+        note: 'Төмөрийн удмын Бабур хааны Энэтхэгт байгуулсан эзэнт гүрэн. Таж Махал зэрэг дэлхийн гайхамшигт өвийг бүтээсэн.',
+        coords: [[[66.5, 34.5], [75.0, 35.5], [82.0, 28.5], [91.0, 26.0], [88.5, 21.5], [79.0, 14.0], [72.5, 19.5], [66.5, 25.0], [66.5, 34.5]]]
+      }
+    ],
+    'Их бутралын үе': [
+      {
+        id: 'frag-northern-yuan',
+        name: 'Умард Юань (Халх ба Өвөр Монгол)',
+        period: '1368 - 1635 он',
+        capital: 'Хархорум / Цахар / Их Хүрээ',
+        color: '#2563eb',
+        slug: 'uls-toriin-butraliin-ue',
+        note: 'Юань гүрний дараа эх нутагтаа төвлөрч, Батмөнх Даян хааны үед зургаан түмэн болон дахин нэгдсэн Монгол улс.',
+        coords: [[[92.0, 42.0], [102.0, 38.5], [115.0, 40.2], [123.0, 44.5], [120.5, 50.8], [106.0, 52.0], [95.0, 50.5], [91.0, 46.5], [92.0, 42.0]]]
+      },
+      {
+        id: 'frag-dzungar',
+        name: 'Зүүнгарын хаант улс',
+        period: '1634 - 1758 он',
+        capital: 'Ил мөрний хөндий (Гулжа орчим)',
+        color: '#7c3aed',
+        slug: 'zuungaryn-khaant-uls',
+        note: 'Цорос овгийн Эрдэнэбаатар хунтайж, Галдан бошгот нарын удирдлагаар Төв Азийн сүүлчийн нүүдэлчдийн хүчирхэг эзэнт улс болж оршсон.',
+        coords: [[[74.0, 42.5], [82.0, 37.5], [94.0, 39.8], [96.5, 46.5], [91.0, 50.2], [80.0, 50.0], [74.5, 46.8], [74.0, 42.5]]]
+      },
+      {
+        id: 'frag-kalmyk',
+        name: 'Халимагийн ханлиг (Ижил мөрөн, 1630-1771)',
+        period: '1630 - 1771 он',
+        capital: 'Ижил мөрний адаг (Өргөө хот)',
+        color: '#d97706',
+        slug: 'khalimagiin-khanlig',
+        note: 'Хо Өрлөг ноён тэргүүтэй Торгууд, Дөрвөд, Хошууд аймгууд Ижил мөрний хөвөөнд нүүн ирж байгуулсан Европ дахь Ойрад-Монголын ханлиг.',
+        coords: [[[40.5, 46.2], [44.5, 44.5], [49.5, 45.8], [51.0, 48.8], [48.0, 51.2], [42.8, 50.2], [40.2, 48.2], [40.5, 46.2]]]
+      },
+      {
+        id: 'frag-khoshut',
+        name: 'Хошуудын ханлиг (Хөх нуур)',
+        period: '1642 - 1717 он',
+        capital: 'Хөх нуур (Амдо ба Төвөд)',
+        color: '#059669',
+        slug: 'khoshuudyn-khanlig',
+        note: 'Гүш хаан Төрбайхын байгуулсан Хөх нуур, Төвөдийн өндөрлөгийг захирч байсан Дээд Монголчуудын ханлиг.',
+        coords: [[[87.0, 31.0], [96.0, 29.5], [102.5, 32.5], [102.5, 38.0], [96.5, 39.2], [90.0, 37.5], [86.5, 34.5], [87.0, 31.0]]]
+      }
+    ],
+    'Орчин үеийн Монголчууд': [
+      {
+        id: 'mod-mongolia',
+        name: 'Монгол Улс (Тусгаар тогтносон Монгол Улс)',
+        period: '1911 / 1921 оноос өнөөг хүртэл',
+        capital: 'Улаанбаатар хот',
+        color: '#2563eb',
+        slug: 'mongol-uls',
+        note: 'Төв Азийн өндөрлөгт орших тусгаар тогтносон, бүрэн эрхт Монгол Улс. 1.56 сая хавтгай дөрвөлжин км газар нутагтай.',
+        coords: [[[87.7, 49.1], [91.2, 49.8], [97.5, 51.6], [102.2, 50.5], [108.5, 49.5], [115.5, 49.8], [119.8, 47.0], [115.5, 45.2], [111.5, 43.8], [105.0, 41.6], [96.0, 42.7], [90.8, 45.2], [87.7, 48.0], [87.7, 49.1]]]
+      },
+      {
+        id: 'mod-inner-mongolia',
+        name: 'Өвөр Монгол (ӨМӨЗО)',
+        period: '1947 оноос өнөөг хүртэл',
+        capital: 'Хөх хот',
+        color: '#dc2626',
+        slug: 'ovor-mongol',
+        note: 'БНХАУ-ын Өвөр Монголын Өөртөө Засах Орон. 4 сая гаруй өвөр монголчууд уламжлалт босоо монгол бичгээ өнөөг хүртэл хадгалан хэрэглэж байна.',
+        coords: [[[97.2, 42.6], [105.0, 41.6], [111.5, 43.8], [115.5, 45.2], [119.8, 47.0], [122.0, 50.2], [120.8, 53.3], [126.0, 49.5], [124.2, 45.5], [122.8, 42.8], [116.5, 40.5], [109.5, 38.2], [101.0, 39.2], [97.2, 42.6]]]
+      },
+      {
+        id: 'mod-buryatia',
+        name: 'Буриад Улс (Байгал нуурын орчим)',
+        period: '1923 оноос өнөөг хүртэл',
+        capital: 'Улаан-Үд хот',
+        color: '#0891b2',
+        slug: 'buriad-uls',
+        note: 'ОХУ-ын бүрэлдэхүүн дэх Бүгд Найрамдах Буриад Улс. Байгал нуурын зүүн болон өмнөд эргээр амьдардаг монгол угсаатан.',
+        coords: [[[98.8, 52.0], [104.2, 50.3], [109.0, 50.0], [113.8, 53.0], [116.5, 55.8], [112.0, 57.1], [106.5, 55.2], [103.5, 52.5], [98.8, 52.0]]]
+      },
+      {
+        id: 'mod-kalmykia',
+        name: 'Халимаг Улс (Ижил мөрний адаг, Каспийн тэнгисийн хойд эрэг - Европ дахь Монголчууд)',
+        period: '1920 оноос өнөөг хүртэл',
+        capital: 'Элстэй хот',
+        color: '#d97706',
+        slug: 'khalimag-uls',
+        note: 'ОХУ-ын Бүгд Найрамдах Халимаг Улс. Европын нутаг дэвсгэр дэх бурхны шашинт цорын ганц ард түмэн, Ойрад-Монголчуудын үр сад.',
+        coords: [[[41.8, 46.0], [45.0, 44.8], [47.7, 45.2], [47.3, 47.0], [45.8, 48.2], [43.5, 47.9], [41.8, 46.8], [41.8, 46.0]]]
+      },
+      {
+        id: 'mod-tuva',
+        name: 'Тува Улс (Тагна Урианхай)',
+        period: '1921 / 1944 оноос өнөөг хүртэл',
+        capital: 'Кызыл хот',
+        color: '#059669',
+        slug: 'tuva-uls',
+        note: 'Енисей мөрний эх, Тагна Урианхайн түүхэн нутагт орших Бүгд Найрамдах Тува Улс. Монгол Улстай соёл, түүхийн нягт холбоотой.',
+        coords: [[[88.8, 50.0], [93.5, 49.8], [98.8, 50.4], [99.0, 52.3], [95.0, 53.5], [90.2, 52.2], [88.8, 50.0]]]
+      },
+      {
+        id: 'mod-altai',
+        name: 'Алтай Улс (Уулын Алтай)',
+        period: '1922 / 1991 оноос өнөөг хүртэл',
+        capital: 'Горно-Алтайск хот',
+        color: '#65a30d',
+        slug: 'altai-uls',
+        note: 'Алтайн нурууны умард бэлд орших Бүгд Найрамдах Алтай Улс. Түүхийн урт хугацаанд Монголын эзэнт гүрэн, Зүүнгарын хаант улсын бүрэлдэхүүнд байсан.',
+        coords: [[[84.2, 50.1], [87.8, 49.1], [89.8, 49.6], [89.2, 51.4], [87.2, 52.4], [85.0, 51.8], [84.2, 50.1]]]
+      },
+      {
+        id: 'mod-kazakhstan',
+        name: 'Казахстан Улс (Алтан Орд, Цагадайн улсын уламжлалт нутаг; Хэрэйд, Найман, Жалайр, Хонгирад зэрэг түүхэн аймгуудын өлгий)',
+        period: '1991 оноос өнөөг хүртэл (Түүхэн өлгий нутаг)',
+        capital: 'Астана хот',
+        color: '#0284c7',
+        slug: 'kazakhstan',
+        note: 'Алтан Орд, Цагадайн улсын уламжлалт нутаг. Өнөөгийн Казах үндэстний бүрэлдэхүүнд Хэрэйд, Найман, Жалайр, Хонгирад, Мэргид зэрэг монгол гаралт түүхэн овгууд өргөн тархсан.',
+        coords: [[[46.5, 46.8], [52.0, 41.2], [60.0, 41.0], [66.5, 40.6], [73.5, 42.6], [80.8, 43.2], [87.2, 49.0], [82.5, 51.5], [76.0, 54.4], [69.0, 55.2], [60.0, 51.5], [52.5, 51.4], [46.5, 49.5], [46.5, 46.8]]]
+      },
+      {
+        id: 'mod-qinghai-xinjiang',
+        name: 'Хөх нуур ба Шинжааны Монголчууд (Дээд Монголчууд болон Бортал, Баянголын Ойрадууд)',
+        period: 'Түүхэн суурьшил, өнөө үе',
+        capital: 'Дэлхий (Хөх нуур), Бортал, Корла',
+        color: '#9333ea',
+        slug: 'deed-mongolchuud',
+        note: 'БНХАУ-ын Хөх нуур муж дахь Хошууд удмын Дээд Монголчууд болон Шинжаан дахь Бортал, Баянгол, Ховогсайрын Ойрад-Монголчуудын нутаг.',
+        coords: [[[80.0, 40.5], [84.5, 45.2], [89.5, 46.8], [93.0, 42.5], [102.0, 38.2], [102.2, 34.5], [96.0, 32.5], [90.0, 35.8], [84.0, 38.5], [80.0, 40.5]]]
       }
     ]
   };
 
-  function syncEmpireBordersLayer() {
+  function buildEraGeoJSON(eraName) {
+    const items = ERA_BORDERS_DATA[eraName] || [];
+    return {
+      type: 'FeatureCollection',
+      features: items.map(item => ({
+        type: 'Feature',
+        properties: {
+          id: item.id,
+          name: item.name,
+          period: item.period,
+          capital: item.capital,
+          color: item.color,
+          slug: item.slug,
+          note: item.note
+        },
+        geometry: {
+          type: 'Polygon',
+          coordinates: item.coords
+        }
+      }))
+    };
+  }
+
+  function findArticleForBorder(props) {
+    if (!Array.isArray(db.articles)) return null;
+    if (props.slug) {
+      const exact = db.articles.find(a => a.slug === props.slug);
+      if (exact) return exact;
+    }
+    const baseName = String(props.name || '').split('(')[0].trim().toLowerCase();
+    if (baseName.length >= 4) {
+      return db.articles.find(a => String(a.title || '').toLowerCase().includes(baseName)) || null;
+    }
+    return null;
+  }
+
+  function syncEmpireBordersLayer(shouldFit = false) {
     if (!mainMap || typeof L === 'undefined') return;
     if (empireBordersLayer) {
       mainMap.removeLayer(empireBordersLayer);
@@ -5062,44 +5497,83 @@ body.lg-scrolled .topbar {
       mainMap.removeControl(empireLegendControl);
       empireLegendControl = null;
     }
-    if (!showEmpireBorders) return;
+    if (!activeBorderEra || activeBorderEra === 'none' || !ERA_BORDERS_DATA[activeBorderEra]) return;
 
-    empireBordersLayer = L.geoJSON(EMPIRE_BORDERS_GEOJSON, {
-      style: (f) => ({
-        color: f.properties.color,
-        weight: 2,
-        opacity: 0.9,
-        fillColor: f.properties.color,
-        fillOpacity: 0.18
-      }),
-      onEachFeature: (f, layer) => {
-        const p = f.properties || {};
-        const artExists = p.slug && db.articles.some(a => a.slug === p.slug);
-        const linkHtml = artExists
-          ? `<a class="btn btn-sm btn-primary" style="color:#fff;display:inline-flex;align-items:center;text-decoration:none;margin-top:6px;" href="#/article/${encodeURIComponent(p.slug)}">Дэлгэрэнгүй унших →</a>`
-          : '';
-        layer.bindTooltip(`<strong>${escHtml(p.name)}</strong> (${escHtml(p.period || '')})`, { sticky: true });
-        layer.bindPopup(`
-          <div class="popup-card">
-            <h4 style="color:${escHtml(p.color)};margin-bottom:4px;">${escHtml(p.name)}</h4>
-            <p style="margin:2px 0;"><strong>Нийслэл:</strong> ${escHtml(p.capital || '-')}</p>
-            <p style="margin:2px 0;"><strong>Удирдагч удам:</strong> ${escHtml(p.dynasty || '-')}</p>
-            <p style="margin:2px 0;"><strong>Он цаг:</strong> ${escHtml(p.period || '-')}</p>
-            ${linkHtml}
-          </div>
-        `);
-      }
-    }).addTo(mainMap);
-    if (empireBordersLayer.bringToBack) empireBordersLayer.bringToBack();
+    const allItems = ERA_BORDERS_DATA[activeBorderEra];
+    const fullGeo = buildEraGeoJSON(activeBorderEra);
+    const visibleGeo = {
+      type: 'FeatureCollection',
+      features: fullGeo.features.filter(f => !hiddenBorderIds.has(f.properties.id))
+    };
 
+    if (visibleGeo.features.length) {
+      empireBordersLayer = L.geoJSON(visibleGeo, {
+        style: (f) => ({
+          color: f.properties.color,
+          weight: 2.2,
+          opacity: 0.92,
+          fillColor: f.properties.color,
+          fillOpacity: 0.2
+        }),
+        onEachFeature: (f, layer) => {
+          const p = f.properties || {};
+          const matchedArt = findArticleForBorder(p);
+          const linkHtml = matchedArt
+            ? `<a class="btn btn-sm btn-primary" style="color:#fff;display:inline-flex;align-items:center;text-decoration:none;margin-top:8px;" href="#/article/${encodeURIComponent(matchedArt.slug)}">Нийтлэл унших →</a>`
+            : '';
+          layer.bindTooltip(`<strong>${escHtml(p.name)}</strong>`, { sticky: true });
+          layer.bindPopup(`
+            <div class="popup-card" style="min-width:210px;">
+              <h4 style="color:${escHtml(p.color)};margin-bottom:5px;line-height:1.3;">${escHtml(p.name)}</h4>
+              <p style="margin:2px 0;"><strong>Түүхэн үе / Төлөв:</strong> ${escHtml(p.period || '-')}</p>
+              <p style="margin:2px 0;"><strong>Нийслэл / Төв:</strong> ${escHtml(p.capital || '-')}</p>
+              ${p.note ? `<p style="margin:5px 0 2px;font-size:12.5px;line-height:1.45;">${escHtml(p.note)}</p>` : ''}
+              ${linkHtml}
+            </div>
+          `);
+          layer.on({
+            mouseover: () => { try { layer.setStyle({ weight: 3.2, fillOpacity: 0.34 }); } catch (_) {} },
+            mouseout: () => { try { if (empireBordersLayer) empireBordersLayer.resetStyle(layer); } catch (_) {} }
+          });
+        }
+      }).addTo(mainMap);
+      if (empireBordersLayer.bringToBack) empireBordersLayer.bringToBack();
+    }
+
+    // Smoothly fit map bounds when switching eras
+    if (shouldFit) {
+      try {
+        const fitTarget = L.geoJSON(fullGeo).getBounds();
+        if (fitTarget && fitTarget.isValid()) {
+          if (mainMap.flyToBounds) mainMap.flyToBounds(fitTarget, { padding: [30, 30], duration: 0.65, maxZoom: 6 });
+          else mainMap.fitBounds(fitTarget, { padding: [30, 30], maxZoom: 6 });
+        }
+      } catch (_) {}
+    }
+
+    // Bottom-left interactive legend with individual checkboxes
     empireLegendControl = L.control({ position: 'bottomleft' });
     empireLegendControl.onAdd = () => {
       const div = L.DomUtil.create('div', 'ma-empire-legend');
-      div.innerHTML = `<div class="ma-empire-legend-title">Их Эзэнт Гүрэн (~1300 он)</div>` +
-        EMPIRE_BORDERS_GEOJSON.features.map(f => {
-          const p = f.properties;
-          return `<div class="ma-empire-legend-row"><span class="ma-empire-swatch" style="background:${p.color};"></span><span>${escHtml(p.name)}</span></div>`;
+      L.DomEvent.disableClickPropagation(div);
+      L.DomEvent.disableScrollPropagation(div);
+      div.innerHTML = `<div class="ma-empire-legend-title">${escHtml(activeBorderEra)}</div>` +
+        allItems.map(item => {
+          const checked = !hiddenBorderIds.has(item.id);
+          return `<label class="ma-empire-legend-row${checked ? '' : ' is-hidden'}">
+            <input type="checkbox" data-border-toggle="${escHtml(item.id)}" ${checked ? 'checked' : ''}>
+            <span class="ma-empire-swatch" style="background:${escHtml(item.color)};"></span>
+            <span class="ma-empire-legend-text">${escHtml(item.name)}</span>
+          </label>`;
         }).join('');
+      div.querySelectorAll('input[data-border-toggle]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.borderToggle;
+          if (cb.checked) hiddenBorderIds.delete(id);
+          else hiddenBorderIds.add(id);
+          syncEmpireBordersLayer(false);
+        });
+      });
       return div;
     };
     empireLegendControl.addTo(mainMap);
@@ -5118,7 +5592,10 @@ body.lg-scrolled .topbar {
 
   function focusMapScope(scope, animate = true) {
     mapZoomScope = scope === 'mongolia' ? 'mongolia' : 'empire';
-    if (mapZoomScope === 'empire') showEmpireBorders = true;
+    if (mapZoomScope === 'empire' && activeBorderEra === 'none') {
+      activeBorderEra = 'Их Монгол улсын залгамж гүрнүүд';
+      hiddenBorderIds.clear();
+    }
     if (mainMap) {
       if (mapZoomScope === 'mongolia') {
         if (animate && mainMap.flyToBounds) mainMap.flyToBounds(MAP_MONGOLIA_BOUNDS, { padding: [24, 24], duration: 0.65 });
@@ -5132,7 +5609,7 @@ body.lg-scrolled .topbar {
         if (animate && mainMap.flyToBounds) mainMap.flyToBounds(target, { padding: [28, 28], duration: 0.65, maxZoom: 6 });
         else mainMap.fitBounds(target, { padding: [28, 28], maxZoom: 6 });
       }
-      syncEmpireBordersLayer();
+      syncEmpireBordersLayer(false);
     }
     renderMapFilterBar();
   }
@@ -5157,7 +5634,13 @@ body.lg-scrolled .topbar {
       <div class="ma-map-zoom-group" role="group" aria-label="Газрын зургийн хамрах хүрээ">
         <button type="button" class="ma-filter-pill ${mapZoomScope === 'mongolia' ? 'active' : ''}" data-map-zoom="mongolia">Монгол орон</button>
         <button type="button" class="ma-filter-pill ${mapZoomScope === 'empire' ? 'active' : ''}" data-map-zoom="empire">Их Эзэнт Гүрэн</button>
-        <button type="button" class="ma-filter-pill ${showEmpireBorders ? 'active' : ''}" id="btn-toggle-borders" aria-pressed="${showEmpireBorders ? 'true' : 'false'}">🗺️ Эзэнт гүрний хил</button>
+      </div>
+      <div class="ma-border-era-bar" role="group" aria-label="Түүхэн үеийн хил хязгаар">
+        <span class="ma-border-era-label">🗺️ Түүхэн хил:</span>
+        <button type="button" class="ma-filter-pill ma-border-era-pill ${activeBorderEra === 'none' ? 'active' : ''}" data-border-era="none">Хил хаах</button>
+        ${MAP_BORDER_ERAS.map(era =>
+          `<button type="button" class="ma-filter-pill ma-border-era-pill ${activeBorderEra === era ? 'active' : ''}" data-border-era="${escHtml(era)}">${escHtml(era)}</button>`
+        ).join('')}
       </div>`;
     bar.querySelectorAll('[data-map-cat]').forEach(btn => {
       btn.onclick = () => {
@@ -5169,14 +5652,15 @@ body.lg-scrolled .topbar {
     bar.querySelectorAll('[data-map-zoom]').forEach(btn => {
       btn.onclick = () => focusMapScope(btn.dataset.mapZoom, true);
     });
-    const borderBtn = document.getElementById('btn-toggle-borders');
-    if (borderBtn) {
-      borderBtn.onclick = () => {
-        showEmpireBorders = !showEmpireBorders;
-        syncEmpireBordersLayer();
+    bar.querySelectorAll('[data-border-era]').forEach(btn => {
+      btn.onclick = () => {
+        const chosen = btn.dataset.borderEra || 'none';
+        activeBorderEra = chosen;
+        hiddenBorderIds.clear();
+        syncEmpireBordersLayer(chosen !== 'none');
         renderMapFilterBar();
       };
-    }
+    });
   }
 
   function initMainMap() {
