@@ -3010,10 +3010,21 @@ body.lg-scrolled .topbar {
     return { list, added: changed, changed };
   }
 
+  const wikiImageRetryCount = new Map();
+  const cloudBackfilledPinIds = new Set();
+
+  function syncPinToCloud(pin) {
+    if (activeMode !== 'firebase' || !fb || !pin || !pin.id) return;
+    if (!sanitizePinImageUrl(pin.image || pin.img)) return;
+    try {
+      fb.fsMod.setDoc(fb.fsMod.doc(fb.store, 'pins', String(pin.id)), { ...pin }, { merge: true }).catch(() => {});
+    } catch (_) {}
+  }
+
   async function fetchWikiThumbnail(wikiTopic) {
     if (!wikiTopic) return '';
     try {
-      const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiTopic)}`, {
+      const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiTopic)}?origin=*`, {
         headers: { 'Accept': 'application/json' }
       });
       if (!res.ok) return '';
@@ -3027,6 +3038,7 @@ body.lg-scrolled .topbar {
   }
 
   function persistResolvedPinImage(pinId, url) {
+    if (!sanitizePinImageUrl(url)) return;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       const cached = raw ? JSON.parse(raw) : { ...emptyDB() };
@@ -3050,10 +3062,11 @@ body.lg-scrolled .topbar {
     const safeUrl = escHtml(url);
     const safeName = escHtml(pinName || '');
     const safeId = escHtml(pinId);
-    document.querySelectorAll(`.ma-pin-media[data-pin-media="${CSS.escape ? CSS.escape(pinId) : pinId}"]`).forEach(el => {
+    const selectorId = CSS.escape ? CSS.escape(pinId) : pinId;
+    document.querySelectorAll(`.ma-pin-media[data-pin-media="${selectorId}"]`).forEach(el => {
       el.innerHTML = `<img src="${safeUrl}" alt="${safeName}" loading="lazy" onerror="window.__maPinImgError(this,'${safeId}')">`;
     });
-    document.querySelectorAll(`.ma-admin-pin-thumb[data-admin-pin-thumb="${CSS.escape ? CSS.escape(pinId) : pinId}"]`).forEach(el => {
+    document.querySelectorAll(`.ma-admin-pin-thumb[data-admin-pin-thumb="${selectorId}"]`).forEach(el => {
       el.innerHTML = `<img src="${safeUrl}" alt="${safeName}" loading="lazy" onerror="window.__maPinImgError(this,'${safeId}',true)">`;
     });
   }
@@ -3064,14 +3077,14 @@ body.lg-scrolled .topbar {
     const topics = getPinWikiTopics(pin);
     if (!topics.length) return '';
     const currentUrl = sanitizePinImageUrl(pin.image || pin.img);
-    if (!force && currentUrl && !wikiImageFailedUrls.has(currentUrl)) return currentUrl;
+    if (!force && currentUrl) return currentUrl;
     if (wikiImageInFlight.has(pin.id)) return wikiImageInFlight.get(pin.id);
 
     const promise = (async () => {
       let fetched = '';
       for (const topic of topics) {
         const candidate = await fetchWikiThumbnail(topic);
-        if (candidate && !wikiImageFailedUrls.has(candidate)) {
+        if (candidate) {
           fetched = candidate;
           break;
         }
@@ -3082,6 +3095,7 @@ body.lg-scrolled .topbar {
       const inDb = db.pins.find(x => x.id === pin.id);
       if (inDb) inDb.image = fetched;
       persistResolvedPinImage(pin.id, fetched);
+      syncPinToCloud(inDb || pin);
       updatePinMediaInDOM(pin.id, fetched, pin.name || pin.title);
       return fetched;
     })();
@@ -3096,11 +3110,13 @@ body.lg-scrolled .topbar {
     try {
       const targets = db.pins.filter(p => {
         const cur = sanitizePinImageUrl(p.image || p.img);
-        return getPinWikiTopic(p) && (!cur || wikiImageFailedUrls.has(cur));
+        return getPinWikiTopic(p) && !cur;
       });
-      const batchSize = 5;
-      for (let i = 0; i < targets.length; i += batchSize) {
-        await Promise.all(targets.slice(i, i + batchSize).map(p => resolvePinImage(p)));
+      for (let i = 0; i < targets.length; i++) {
+        await resolvePinImage(targets[i]);
+        if (i < targets.length - 1) {
+          await new Promise(r => setTimeout(r, 250));
+        }
       }
     } finally {
       resolveAllPinsRunning = false;
@@ -3108,16 +3124,22 @@ body.lg-scrolled .topbar {
   }
 
   window.__maPinImgError = (imgEl, pinId, compact = false) => {
-    const failedSrc = imgEl.getAttribute('src') || '';
-    if (failedSrc) wikiImageFailedUrls.add(failedSrc);
     const pin = db.pins.find(x => x.id === pinId);
     const name = pin ? (pin.name || pin.title || '') : (imgEl.getAttribute('alt') || '');
+    const failedSrc = imgEl.getAttribute('src') || '';
+    const alreadyRetried = imgEl.dataset.retried === '1' || (wikiImageRetryCount.get(pinId) || 0) >= 1;
+    if (!alreadyRetried && failedSrc) {
+      imgEl.dataset.retried = '1';
+      wikiImageRetryCount.set(pinId, 1);
+      setTimeout(() => {
+        if (!imgEl.isConnected) return;
+        const sep = failedSrc.includes('?') ? '&' : '?';
+        imgEl.src = failedSrc + sep + '_retry=1';
+      }, 400);
+      return;
+    }
     const wrap = imgEl.parentNode;
     if (wrap) wrap.innerHTML = buildPinPlaceholderHTML(name, compact);
-    if (pin) {
-      pin.image = '';
-      resolvePinImage(pin, { force: true });
-    }
   };
 
   // Clean Slate Empty DB (seeded with 20 default map pins)
@@ -3384,15 +3406,32 @@ body.lg-scrolled .topbar {
             (snap) => {
               const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
               if (col === 'pins') {
-                const merged = mergeDefaultPins(rows);
+                let cached = {};
+                try { cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (_) {}
+                const localPins = Array.isArray(cached.pins) ? cached.pins : [];
+                const mergedCloud = rows.map(cp => {
+                  const cloudImg = sanitizePinImageUrl(cp.image || cp.img);
+                  const localMatch = localPins.find(lp => areSameMapLocation(lp, cp));
+                  const localImg = localMatch ? sanitizePinImageUrl(localMatch.image || localMatch.img) : '';
+                  const finalImg = cloudImg || localImg || '';
+                  const out = { ...cp, image: finalImg };
+                  if (!cloudImg && localImg && out.id && !cloudBackfilledPinIds.has(out.id)) {
+                    cloudBackfilledPinIds.add(out.id);
+                    syncPinToCloud(out);
+                  }
+                  return out;
+                });
+                // Preserve any extra local-only pins that have cached images before deduping
+                const combined = [...mergedCloud];
+                for (const lp of localPins) {
+                  if (!combined.some(cp => areSameMapLocation(cp, lp))) combined.push({ ...lp });
+                }
+                const merged = mergeDefaultPins(combined);
                 db.pins = merged.list;
                 try {
-                  const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-                  const localMerged = mergeDefaultPins(cached.pins || rows);
-                  if (localMerged.added || !Array.isArray(cached.pins)) {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...cached, pins: localMerged.list }));
-                  }
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...cached, pins: merged.list }));
                 } catch (_) {}
+                resolveAllMapPinImages();
               } else {
                 db[col] = rows;
               }
