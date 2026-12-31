@@ -223,10 +223,17 @@ html {
   scroll-behavior: smooth;
 }
 
-html, body {
+html {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
   font-family: var(--font);
   font-size: 15px;
   line-height: 1.55;
@@ -236,7 +243,6 @@ html, body {
     radial-gradient(ellipse 60% 45% at 12% 0%, var(--bg-ambient-1), transparent 70%),
     radial-gradient(ellipse 50% 40% at 92% 8%, var(--bg-ambient-2), transparent 68%),
     radial-gradient(ellipse 55% 45% at 50% 100%, var(--bg-ambient-3), transparent 70%);
-  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -290,30 +296,11 @@ button:active:not(:disabled),
 .modal,
 .search-results,
 .lang-toggle-wrap {
-  position: relative;
   border: 0.5px solid var(--separator);
-}
-
-.modal::before,
-.wiki-sidebar::before,
-.lang-toggle-wrap::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    var(--lg-rim-top) 0%,
-    var(--lg-rim-side) 38%,
-    var(--lg-rim-side) 65%,
-    var(--lg-rim-bottom) 100%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: 1;
+  box-shadow:
+    var(--lg-shadow),
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 -0.5px 0 var(--lg-rim-bottom);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -677,12 +664,13 @@ body.lg-scrolled .topbar {
 .role-Гишүүн { background: var(--role-member); }
 
 /* ---------- 6. Main Views & Encyclopedia 3-Column Layout ---------- */
-.app-main { min-height: calc(100vh - var(--nav-h)); display: flex; flex-direction: column; }
+.app-main { position: relative; z-index: 1; min-height: calc(100vh - var(--nav-h)); display: flex; flex-direction: column; }
 .view-section { display: none; flex: 1; }
 .view-section.active {
   display: flex;
   flex-direction: column;
-  animation: lgViewIn 0.24s var(--ease-apple);
+  opacity: 1;
+  visibility: visible;
 }
 
 @keyframes lgViewIn {
