@@ -219,15 +219,14 @@ GITHUB PAGES DEPLOYMENT:
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-}
-
-html {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   background-color: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -235,6 +234,7 @@ body {
   padding: 0;
   min-height: 100vh;
   min-height: 100dvh;
+  max-width: 100%;
   overflow-x: clip;
   font-family: var(--font);
   font-size: 15px;
@@ -386,16 +386,19 @@ button:active:not(:disabled),
   100% { background-position: -200% 0; }
 }
 
-/* ---------- 5. Uniform Edge-to-Edge Top Navigation Bar ---------- */
+/* ---------- 5. Uniform Edge-to-Edge Locked Top Navigation Bar ---------- */
 .topbar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 1000;
   height: var(--nav-h);
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0 18px;
+  gap: 10px;
+  padding: 0 16px;
   border-bottom: 0.5px solid var(--separator);
   transition: background 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple);
 }
@@ -462,7 +465,7 @@ body.lg-scrolled .topbar {
 .pill.cloud { background: var(--success-soft); color: var(--success); border-color: transparent; }
 .pill.cppdb { background: var(--gold-bg); color: var(--gold); border-color: transparent; }
 
-.search-wrap { position: relative; flex: 1; max-width: 340px; min-width: 140px; }
+.search-wrap { position: relative; flex: 1 1 180px; max-width: 320px; min-width: 0; }
 .search-input {
   width: 100%;
   height: 36px;
@@ -526,6 +529,7 @@ body.lg-scrolled .topbar {
   background: var(--surface-alt);
   border: 0.5px solid var(--separator);
   height: 36px;
+  flex-shrink: 0;
 }
 .nav-tab {
   border: none;
@@ -539,6 +543,7 @@ body.lg-scrolled .topbar {
   color: var(--text-secondary);
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -591,6 +596,7 @@ body.lg-scrolled .topbar {
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: background 0.16s var(--ease-apple), transform 0.1s var(--ease-apple), box-shadow 0.16s var(--ease-apple);
 }
@@ -611,7 +617,7 @@ body.lg-scrolled .topbar {
 .btn-gold:hover { opacity: 0.92; }
 .btn-sm { height: 32px; padding: 0 12px; font-size: 12.5px; }
 .auth-area .btn,
-.auth-area .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; }
+.auth-area .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
 
 .user-chip {
   display: inline-flex;
@@ -655,7 +661,14 @@ body.lg-scrolled .topbar {
 .role-Гишүүн { background: var(--role-member); }
 
 /* ---------- 6. Main Views & Encyclopedia 3-Column Layout ---------- */
-.app-main { position: relative; z-index: 1; min-height: calc(100vh - var(--nav-h)); display: flex; flex-direction: column; }
+.app-main {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - var(--nav-h));
+  padding-top: var(--nav-h);
+  display: flex;
+  flex-direction: column;
+}
 .view-section { display: none; flex: 1; }
 .view-section.active {
   display: flex;
@@ -675,7 +688,7 @@ body.lg-scrolled .topbar {
 
 .wiki-layout {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) 296px;
+  grid-template-columns: 240px minmax(0, 1fr) 300px;
   gap: 20px;
   max-width: 1440px;
   width: 100%;
@@ -684,15 +697,57 @@ body.lg-scrolled .topbar {
   flex: 1;
   align-items: start;
 }
+.wiki-layout.no-infobox {
+  grid-template-columns: 240px minmax(0, 1fr);
+}
 
 .wiki-sidebar {
   position: sticky;
   top: calc(var(--nav-h) + 16px);
+  align-self: start;
   border-radius: var(--radius-lg);
   padding: 14px;
   max-height: calc(100vh - var(--nav-h) - 32px);
+  max-height: calc(100dvh - var(--nav-h) - 32px);
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+.sidebar-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 6px 6px;
+}
+.sidebar-head-row .sidebar-title {
+  margin: 0;
+  padding: 0;
+}
+.era-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  border: 0.5px solid var(--separator);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s var(--ease-apple), color 0.16s var(--ease-apple), border-color 0.16s var(--ease-apple);
+}
+.era-toggle-btn:hover { background: var(--surface-muted); color: var(--text); }
+.era-toggle-btn.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: rgba(0, 113, 227, 0.25);
+  font-weight: 600;
+}
+.era-toggle-wrap {
+  padding: 0 6px 8px;
 }
 .sidebar-title {
   font-size: 12px;
@@ -800,33 +855,141 @@ body.lg-scrolled .topbar {
   font-size: 13.5px;
   color: var(--text-secondary);
 }
+.references-box ol { margin: 8px 0 0; padding-left: 20px; }
+.references-box li { margin-bottom: 6px; word-break: break-word; }
+.ma-ref-link {
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(0, 113, 227, 0.45);
+  transition: color 0.14s var(--ease-apple), border-color 0.14s var(--ease-apple);
+}
+.ma-ref-link:hover { border-bottom-style: solid; text-decoration: none; }
 
-.ma-list-title { font-family: var(--font-serif); font-size: 26px; font-weight: 700; margin: 0 0 18px; color: var(--text); }
-.ma-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.ma-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+}
+.ma-bc-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.14s var(--ease-apple);
+}
+.ma-bc-link:hover { color: var(--primary); text-decoration: underline; }
+.ma-bc-sep { color: var(--separator-strong); user-select: none; }
+.ma-bc-current { color: var(--text); font-weight: 600; }
+
+.ma-list-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+.ma-list-title { font-family: var(--font-serif); font-size: 26px; font-weight: 700; margin: 0; color: var(--text); }
+.ma-sort-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  border: 0.5px solid var(--separator);
+  flex-shrink: 0;
+}
+.ma-sort-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s var(--ease-apple), color 0.16s var(--ease-apple), box-shadow 0.16s var(--ease-apple);
+}
+.ma-sort-btn:hover { color: var(--text); }
+.ma-sort-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.ma-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
 .ma-card {
   background: var(--surface-alt);
   border: 0.5px solid var(--separator);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 0;
+  overflow: hidden;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  text-decoration: none;
   transition: transform 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple), background 0.16s var(--ease-apple);
 }
-.ma-card:hover { background: var(--surface); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
-.ma-card-title { font-weight: 600; font-size: 15px; color: var(--text); }
-.ma-card-meta { font-size: 12px; color: var(--text-muted); }
+.ma-card:hover { background: var(--surface); transform: translateY(-2px); box-shadow: var(--shadow-hover); text-decoration: none; }
+.ma-card-thumb {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+  display: block;
+  background: var(--surface-muted);
+}
+.ma-card-thumb-fallback {
+  width: 100%;
+  height: 110px;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  background: linear-gradient(135deg, var(--gold-bg) 0%, var(--primary-soft) 100%);
+  color: var(--gold);
+  border-bottom: 0.5px solid var(--separator);
+}
+.ma-card-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.ma-card-title { font-weight: 600; font-size: 15px; line-height: 1.3; color: var(--text); }
+.ma-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: auto;
+}
+.ma-year-nowrap { white-space: nowrap; flex-shrink: 0; }
 
 .wiki-infobox {
   position: sticky;
   top: calc(var(--nav-h) + 16px);
+  align-self: start;
+  width: 300px;
+  max-width: 100%;
+  flex-shrink: 0;
   background: var(--surface);
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow);
   border: 0.5px solid var(--separator);
   max-height: calc(100vh - var(--nav-h) - 32px);
+  max-height: calc(100dvh - var(--nav-h) - 32px);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -859,8 +1022,36 @@ body.lg-scrolled .topbar {
 .infobox-img-wrap { padding: 12px; text-align: center; border-bottom: 0.5px solid var(--separator); }
 .infobox-img-wrap img { width: 100%; max-height: 240px; object-fit: cover; border-radius: var(--radius-sm); cursor: zoom-in; display: block; }
 .infobox-caption { font-size: 12px; color: var(--text-muted); margin-top: 8px; line-height: 1.4; }
-.infobox-symbols { display: flex; justify-content: center; gap: 12px; padding: 10px 12px; border-bottom: 0.5px solid var(--separator); background: var(--surface-alt); }
-.infobox-symbols img { max-height: 52px; max-width: 96px; object-fit: contain; border-radius: 4px; }
+.infobox-symbols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+  text-align: center;
+  padding: 12px;
+  border-bottom: 0.5px solid var(--separator);
+  background: var(--surface-alt);
+}
+.infobox-symbols.single { grid-template-columns: 1fr; }
+.infobox-symbols > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.infobox-symbols img {
+  height: 44px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.infobox-symbols span {
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--text-muted);
+}
 .infobox-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .infobox-table th, .infobox-table td { padding: 8px 12px; border-bottom: 0.5px solid var(--separator); vertical-align: top; text-align: left; }
 .infobox-table tr:last-child th, .infobox-table tr:last-child td { border-bottom: none; }
@@ -1251,9 +1442,16 @@ body.lg-scrolled .topbar {
 
 
 /* ---------- 11. Mobile & Tablet Responsive ---------- */
+@media (max-width: 1320px) {
+  .status-pills { display: none; }
+  .topbar { padding: 0 12px; gap: 8px; }
+  .nav-tab { padding: 0 10px; font-size: 12.5px; }
+  .auth-area .btn, .auth-area .btn-sm { padding: 0 12px; font-size: 12.5px; }
+}
+
 @media (max-width: 1100px) {
-  .wiki-layout { grid-template-columns: 220px minmax(0, 1fr); }
-  .wiki-infobox { grid-column: 1 / -1; position: static; max-height: none; }
+  .wiki-layout, .wiki-layout.no-infobox { grid-template-columns: 220px minmax(0, 1fr); }
+  .wiki-infobox { grid-column: 1 / -1; position: static; width: 100%; max-width: 100%; max-height: none; }
   .chat-layout { grid-template-columns: 210px minmax(0, 1fr); }
   .chat-members { display: none; }
 }
@@ -1537,9 +1735,12 @@ body.lg-scrolled .topbar {
 
   <!-- 1. ENCYCLOPEDIA VIEW -->
   <section class="view-section active" id="view-encyclopedia">
-    <div class="wiki-layout">
+    <div class="wiki-layout" id="wiki-layout">
       <aside class="wiki-sidebar" id="wiki-sidebar">
         <div class="sidebar-title">Түүхэн үеүүд</div>
+        <div class="era-toggle-wrap">
+          <button type="button" class="era-toggle-btn" id="btn-toggle-empty-eras" aria-pressed="false">Хоосон үеийг нуух</button>
+        </div>
         <ul class="sidebar-list" id="era-list"></ul>
         <div class="sidebar-title">Агуулга</div>
         <ul class="sidebar-list" id="toc-list"></ul>
@@ -2350,24 +2551,104 @@ body.lg-scrolled .topbar {
     });
   }
 
+  let articleSortMode = 'chrono';
+  let hideEmptyEras = (() => {
+    try { return localStorage.getItem('ma_hide_empty_eras') === '1'; } catch (_) { return false; }
+  })();
+
+  function getArticleThumb(a) {
+    if (!a) return '';
+    if (a.infoboxImage) return a.infoboxImage;
+    if (a.image) return a.image;
+    if (Array.isArray(a.gallery) && a.gallery.length) {
+      const first = a.gallery[0];
+      if (typeof first === 'string' && first) return first;
+      if (first && first.url) return first.url;
+    }
+    const m = String(a.body || '').match(/<img[^>]+src=["']([^"']+)["']/i);
+    return m ? m[1] : '';
+  }
+
+  function linkifyReference(raw) {
+    const escaped = escHtml(raw);
+    const mdTokens = [];
+    let withMd = escaped.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => {
+      const token = `\u0000MDLINK${mdTokens.length}\u0000`;
+      mdTokens.push(`<a href="${url}" target="_blank" rel="noopener noreferrer" class="ma-ref-link">${label} &#8599;</a>`);
+      return token;
+    });
+    withMd = withMd.replace(/(https?:\/\/[^\s<]+)/g, (url) => {
+      const clean = url.replace(/[.,;:!?)]+$/, '');
+      const trail = url.slice(clean.length);
+      return `<a href="${clean}" target="_blank" rel="noopener noreferrer" class="ma-ref-link">${clean} &#8599;</a>${trail}`;
+    });
+    return withMd.replace(/\u0000MDLINK(\d+)\u0000/g, (_, idx) => mdTokens[Number(idx)] || '');
+  }
+
+  function sortArticlesForIndex(list) {
+    if (articleSortMode === 'alpha') {
+      return [...list].sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'mn'));
+    }
+    const withId = list.filter(a => a && a.id !== undefined && a.id !== null);
+    if (withId.length && typeof Engine !== 'undefined' && typeof Engine.sortTimeline === 'function') {
+      const sortedIds = Engine.sortTimeline(list);
+      const rank = new Map();
+      sortedIds.forEach((item, i) => rank.set(item.id, i));
+      return [...list].sort((a, b) => {
+        const ra = rank.has(a.id) ? rank.get(a.id) : 1e9;
+        const rb = rank.has(b.id) ? rank.get(b.id) : 1e9;
+        if (ra !== rb) return ra - rb;
+        const ya = (a.year === null || a.year === undefined || a.year === '') ? 1e9 : Number(a.year);
+        const yb = (b.year === null || b.year === undefined || b.year === '') ? 1e9 : Number(b.year);
+        if (ya !== yb) return ya - yb;
+        return String(a.title || '').localeCompare(String(b.title || ''), 'mn');
+      });
+    }
+    return [...list].sort((a, b) => {
+      const ya = (a.year === null || a.year === undefined || a.year === '') ? 1e9 : Number(a.year);
+      const yb = (b.year === null || b.year === undefined || b.year === '') ? 1e9 : Number(b.year);
+      return ya - yb;
+    });
+  }
+
   function renderEncyclopedia() {
+    const layoutEl = document.getElementById('wiki-layout');
     const eraList = document.getElementById('era-list');
     const tocList = document.getElementById('toc-list');
     const mainEl = document.getElementById('article-main');
     const infoEl = document.getElementById('article-infobox');
+    const emptyToggleBtn = document.getElementById('btn-toggle-empty-eras');
+
+    if (emptyToggleBtn) {
+      emptyToggleBtn.classList.toggle('active', hideEmptyEras);
+      emptyToggleBtn.setAttribute('aria-pressed', hideEmptyEras ? 'true' : 'false');
+      emptyToggleBtn.textContent = hideEmptyEras ? 'Бүх үеийг харуулах' : 'Хоосон үеийг нуух';
+      emptyToggleBtn.onclick = () => {
+        hideEmptyEras = !hideEmptyEras;
+        try { localStorage.setItem('ma_hide_empty_eras', hideEmptyEras ? '1' : '0'); } catch (_) {}
+        renderEncyclopedia();
+      };
+    }
 
     // Dynamic Historical Eras
     const sortedEras = [...db.eras].sort((a, b) => (a.order || 0) - (b.order || 0));
     if (!sortedEras.length) {
       eraList.innerHTML = `<li style="font-size:12px;color:var(--text-muted);padding:4px 8px;">Түүхэн үе нэмэгдээгүй байна.</li>`;
     } else {
+      const eraItems = sortedEras
+        .map(e => ({ e, cnt: db.articles.filter(a => a.era === e.name).length }))
+        .filter(({ e, cnt }) => !hideEmptyEras || cnt > 0 || activeEraFilter === e.name);
       eraList.innerHTML = `<li><a class="sidebar-link ${!activeEraFilter ? 'active' : ''}" data-era="">Бүх нийтлэл (${db.articles.length})</a></li>` +
-        sortedEras.map(e => {
-          const cnt = db.articles.filter(a => a.era === e.name).length;
-          return `<li><a class="sidebar-link ${activeEraFilter === e.name ? 'active' : ''}" data-era="${escHtml(e.name)}">${escHtml(e.name)} (${cnt})</a></li>`;
-        }).join('');
+        eraItems.map(({ e, cnt }) =>
+          `<li><a class="sidebar-link ${activeEraFilter === e.name ? 'active' : ''}" data-era="${escHtml(e.name)}">${escHtml(e.name)} (${cnt})</a></li>`
+        ).join('');
       eraList.querySelectorAll('.sidebar-link').forEach(a => {
-        a.onclick = () => { activeEraFilter = a.dataset.era || null; activeArticleSlug = null; if (location.hash !== '#article/') location.hash = '#article/'; renderEncyclopedia(); };
+        a.onclick = () => {
+          activeEraFilter = a.dataset.era || null;
+          activeArticleSlug = null;
+          if (location.hash !== '#article/') location.hash = '#article/';
+          renderEncyclopedia();
+        };
       });
     }
 
@@ -2383,6 +2664,7 @@ body.lg-scrolled .topbar {
     if (!article) {
       tocList.innerHTML = `<li style="font-size:12px;color:var(--text-muted);padding:4px 8px;">-</li>`;
       infoEl.style.display = 'none';
+      if (layoutEl) layoutEl.classList.add('no-infobox');
 
       if (!filtered.length) {
         mainEl.innerHTML = `
@@ -2395,22 +2677,54 @@ body.lg-scrolled .topbar {
         return;
       }
 
+      const ordered = sortArticlesForIndex(filtered);
       mainEl.innerHTML = `
-        <h2 class="ma-list-title">${activeEraFilter ? escHtml(activeEraFilter) : 'Нийтлэлийн жагсаалт'}</h2>
+        <div class="ma-list-header">
+          <h2 class="ma-list-title">${activeEraFilter ? escHtml(activeEraFilter) : 'Нийтлэлийн жагсаалт'}</h2>
+          <div class="ma-sort-bar" role="group" aria-label="Эрэмбэлэх">
+            <button type="button" class="ma-sort-btn ${articleSortMode === 'chrono' ? 'active' : ''}" data-sort="chrono">Он цагаар</button>
+            <button type="button" class="ma-sort-btn ${articleSortMode === 'alpha' ? 'active' : ''}" data-sort="alpha">Үсгийн дарааллаар</button>
+          </div>
+        </div>
         <div class="ma-card-grid">
-          ${filtered.map(a => `
+          ${ordered.map(a => {
+            const thumb = getArticleThumb(a);
+            return `
             <a href="#article/${encodeURIComponent(a.slug)}" class="ma-card">
-              <div class="ma-card-title">${escHtml(a.title)}</div>
-              <div class="ma-card-meta">
-                ${a.era ? `<span class="era-badge">${escHtml(a.era)}</span>` : ''}
-                ${a.year !== null && a.year !== undefined && a.year !== '' ? `<span class="year-badge">${formatYear(a.year)}</span>` : ''}
+              ${thumb
+                ? `<img src="${escHtml(thumb)}" alt="${escHtml(a.title)}" class="ma-card-thumb" loading="lazy">`
+                : `<div class="ma-card-thumb-fallback" aria-hidden="true">📜</div>`}
+              <div class="ma-card-body">
+                <div class="ma-card-title">${escHtml(a.title)}</div>
+                <div class="ma-card-meta">
+                  ${a.era ? `<span class="era-badge">${escHtml(a.era)}</span>` : ''}
+                  ${a.year !== null && a.year !== undefined && a.year !== '' ? `<span class="year-badge ma-year-nowrap" style="white-space:nowrap;flex-shrink:0;">${formatYear(a.year)}</span>` : ''}
+                </div>
               </div>
-            </a>
-          `).join('')}
+            </a>`;
+          }).join('')}
         </div>
       `;
+
+      mainEl.querySelectorAll('.ma-sort-btn').forEach(btn => {
+        btn.onclick = () => {
+          articleSortMode = btn.dataset.sort === 'alpha' ? 'alpha' : 'chrono';
+          renderEncyclopedia();
+        };
+      });
+      mainEl.querySelectorAll('.ma-card-thumb').forEach(img => {
+        img.onerror = () => {
+          const fb = document.createElement('div');
+          fb.className = 'ma-card-thumb-fallback';
+          fb.setAttribute('aria-hidden', 'true');
+          fb.textContent = '📜';
+          img.replaceWith(fb);
+        };
+      });
       return;
     }
+
+    if (layoutEl) layoutEl.classList.remove('no-infobox');
 
     // Render full article
     const processedBody = processWikiLinks(article.body || '');
@@ -2418,10 +2732,16 @@ body.lg-scrolled .topbar {
 
     mainEl.innerHTML = `
       <header class="article-header">
+        <nav class="ma-breadcrumb" aria-label="Зам">
+          <a href="#article/" class="ma-bc-link" data-bc-home="1">Нүүр</a>
+          ${article.era ? `<span class="ma-bc-sep">/</span><a href="#article/" class="ma-bc-link" data-bc-era="${escHtml(article.era)}">${escHtml(article.era)}</a>` : ''}
+          <span class="ma-bc-sep">/</span>
+          <span class="ma-bc-current">${escHtml(article.title)}</span>
+        </nav>
         <h1 class="article-title">${escHtml(article.title)}</h1>
         <div class="article-meta">
           ${article.era ? `<span class="era-badge">${escHtml(article.era)}</span>` : ''}
-          ${article.year !== null && article.year !== undefined && article.year !== '' ? `<span class="year-badge">${formatYear(article.year)}</span>` : ''}
+          ${article.year !== null && article.year !== undefined && article.year !== '' ? `<span class="year-badge ma-year-nowrap" style="white-space:nowrap;flex-shrink:0;">${formatYear(article.year)}</span>` : ''}
           <span>Зохиогч: ${escHtml(article.author || 'Админ')}</span>
           <span>Шинэчилсэн: ${escHtml(article.updatedAt || '-')}</span>
         </div>
@@ -2430,10 +2750,22 @@ body.lg-scrolled .topbar {
       ${refsLines.length ? `
         <section class="references-box" id="sec-references">
           <h2>Эх сурвалж</h2>
-          <ol>${refsLines.map(r => `<li>${escHtml(r)}</li>`).join('')}</ol>
+          <ol>${refsLines.map(r => `<li>${linkifyReference(r)}</li>`).join('')}</ol>
         </section>
       ` : ''}
     `;
+
+    // Wire breadcrumb navigation
+    mainEl.querySelectorAll('.ma-bc-link').forEach(link => {
+      link.onclick = (e) => {
+        e.preventDefault();
+        activeEraFilter = link.dataset.bcEra || null;
+        activeArticleSlug = null;
+        if (location.hash !== '#article/') location.hash = '#article/';
+        renderEncyclopedia();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+    });
 
     // Image fallback placeholder on broken inline images
     mainEl.querySelectorAll('img').forEach(img => {
@@ -2469,6 +2801,7 @@ body.lg-scrolled .topbar {
     const prevArt = db.articles.find(a => a.id === article.prevId);
     const nextArt = db.articles.find(a => a.id === article.nextId);
     const kvRows = Array.isArray(article.kvRows) ? article.kvRows.filter(r => r.k || r.v) : [];
+    const hasBothSymbols = Boolean(article.flagUrl && article.emblemUrl);
 
     infoEl.style.display = 'block';
     infoEl.innerHTML = `
@@ -2479,7 +2812,7 @@ body.lg-scrolled .topbar {
         </div>
       ` : ''}
       ${(article.flagUrl || article.emblemUrl) ? `
-        <div class="infobox-symbols">
+        <div class="infobox-symbols${hasBothSymbols ? '' : ' single'}">
           ${article.flagUrl ? `<div><img src="${escHtml(article.flagUrl)}" alt="Төрийн далбаа"><span>Төрийн далбаа</span></div>` : ''}
           ${article.emblemUrl ? `<div><img src="${escHtml(article.emblemUrl)}" alt="Төрийн сүлд"><span>Төрийн сүлд</span></div>` : ''}
         </div>` : ''}
