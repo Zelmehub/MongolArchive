@@ -2275,6 +2275,255 @@ body.lg-scrolled .topbar {
   object-position: center 12%;
   display: block;
 }
+
+/* Header Random Button */
+.btn-header-random {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 720px) {
+  .btn-header-random span { display: none; }
+  .btn-header-random { padding: 0 8px; min-width: 38px; justify-content: center; }
+}
+
+/* Did You Know Widget */
+.ma-dyk-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  margin: 0 0 18px;
+  border-radius: var(--radius-lg);
+  border: 0.5px solid var(--separator-strong);
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.08), rgba(37, 99, 235, 0.06));
+}
+.ma-dyk-body { flex: 1; min-width: 0; }
+.ma-dyk-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #b45309;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+[data-theme="dark"] .ma-dyk-label { color: #fbbf24; }
+.ma-dyk-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.ma-dyk-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  align-self: center;
+}
+@media (max-width: 680px) {
+  .ma-dyk-card { flex-direction: column; align-items: stretch; }
+  .ma-dyk-actions { align-self: flex-start; }
+}
+
+/* Bookmarks & Proposals */
+.ma-bookmark-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 0.5px solid var(--separator-strong);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ma-bookmark-btn.saved {
+  background: rgba(217, 119, 6, 0.14);
+  border-color: rgba(217, 119, 6, 0.45);
+  color: #b45309;
+}
+[data-theme="dark"] .ma-bookmark-btn.saved { color: #fbbf24; }
+.ma-card { position: relative; }
+.ma-card-bookmark {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0.5px solid rgba(255,255,255,0.5);
+  background: rgba(17, 24, 39, 0.55);
+  color: #ffffff;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.ma-card-bookmark.saved { background: #d97706; border-color: #fbbf24; }
+.sidebar-link.ma-bm-link { font-weight: 600; }
+
+/* Interactive Quiz View */
+.quiz-container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 20px 18px 40px;
+}
+.quiz-card {
+  border-radius: var(--radius-lg);
+  border: 0.5px solid var(--separator-strong);
+  background: var(--surface);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.quiz-era-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+.quiz-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.quiz-progress-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.28s var(--ease-apple);
+}
+.quiz-q-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.quiz-q-title {
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--text);
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.quiz-opt {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--separator-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+.quiz-opt:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); }
+.quiz-opt.correct {
+  background: rgba(5, 150, 105, 0.16);
+  border-color: #059669;
+  color: #065f46;
+  font-weight: 600;
+}
+[data-theme="dark"] .quiz-opt.correct { color: #6ee7b7; }
+.quiz-opt.wrong {
+  background: rgba(220, 38, 38, 0.14);
+  border-color: #dc2626;
+  color: #991b1b;
+  font-weight: 600;
+}
+[data-theme="dark"] .quiz-opt.wrong { color: #fca5a5; }
+.quiz-explanation {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  border-left: 3px solid var(--primary);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.quiz-summary {
+  text-align: center;
+  padding: 12px 4px;
+}
+.quiz-score-num {
+  font-size: 46px;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 8px 0;
+}
+
+/* Map Empire Borders Legend */
+.ma-empire-legend {
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 0.5px solid var(--separator-strong);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  font-family: var(--font);
+  font-size: 12px;
+  line-height: 1.45;
+  min-width: 158px;
+}
+.ma-empire-legend-title { font-weight: 700; margin-bottom: 6px; font-size: 12px; }
+.ma-empire-legend-row { display: flex; align-items: center; gap: 7px; margin: 3px 0; }
+.ma-empire-swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.15); }
+
+/* Admin Pending Submissions */
+.admin-badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+.submission-card {
+  border: 0.5px solid var(--separator-strong);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.submission-card h4 { margin: 0 0 6px; font-size: 15px; }
+.submission-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 10px; }
+.submission-preview { font-size: 13px; color: var(--text-secondary); line-height: 1.5; max-height: 140px; overflow-y: auto; white-space: pre-wrap; margin-bottom: 10px; padding: 8px 10px; border-radius: 8px; background: var(--surface); }
+.submission-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .ma-filter-search {
   height: 34px;
   min-width: 190px;
@@ -2342,11 +2591,13 @@ body.lg-scrolled .topbar {
     <input type="text" id="global-search" class="search-input" placeholder="Түүхээс хайх..." autocomplete="off">
     <div class="search-results" id="search-results"></div>
   </div>
+  <button type="button" class="btn btn-sm btn-header-random" id="btn-header-random" title="Санамсаргүй нийтлэл">🎲 <span>Санамсаргүй</span></button>
 
   <nav class="nav-tabs" id="nav-tabs">
     <button class="nav-tab active" data-view="encyclopedia">Нэвтэрхий толь</button>
     <button class="nav-tab" data-view="timeline">Он цагийн хэлхээс</button>
     <button class="nav-tab" data-view="map">Түүхэн газрын зураг</button>
+    <button class="nav-tab" data-view="quiz">Түүхэн сорил</button>
     <button class="nav-tab" data-view="chat">Хэлэлцүүлэг</button>
   </nav>
 
@@ -2364,6 +2615,7 @@ body.lg-scrolled .topbar {
           <button type="button" data-drawer-view="encyclopedia">Нэвтэрхий толь</button>
           <button type="button" data-drawer-view="timeline">Он цагийн хэлхээс</button>
           <button type="button" data-drawer-view="map">Түүхэн газрын зураг</button>
+          <button type="button" data-drawer-view="quiz">Түүхэн сорил</button>
           <button type="button" data-drawer-view="chat">Хэлэлцүүлэг</button>
           <div id="mobile-drawer-auth"></div>
         </nav>
@@ -2423,6 +2675,11 @@ body.lg-scrolled .topbar {
         <div id="member-list"></div>
       </aside>
     </div>
+  </section>
+
+  <!-- 5. HISTORICAL QUIZ VIEW -->
+  <section class="view-section" id="view-quiz">
+    <div class="quiz-container" id="quiz-content"></div>
   </section>
 
 </main>
@@ -2528,6 +2785,7 @@ body.lg-scrolled .topbar {
       <button class="admin-tab" data-atab="chat">4. Чат ба Суваг</button>
       <button class="admin-tab" data-atab="users">5. Хэрэглэгчид</button>
       <button class="admin-tab" data-atab="backup">6. Нөөцлөлт</button>
+      <button class="admin-tab" data-atab="submissions">7. Ирсэн саналууд <span class="admin-badge-count" id="admin-sub-badge" style="display:none;">0</span></button>
     </div>
     <div class="modal-body">
 
@@ -2729,6 +2987,59 @@ body.lg-scrolled .topbar {
         </div>
       </div>
 
+      <!-- TAB 7: PENDING SUBMISSIONS -->
+      <div class="admin-pane" id="apane-submissions">
+        <p style="font-size:12.5px;color:var(--text-muted);margin-top:0;">Хэрэглэгчдээс ирсэн нийтлэл болон засварын саналууд. Батлахад шууд нийтлэл болж нийтлэгдэнэ.</p>
+        <div id="admin-submissions-list"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- COMMUNITY ARTICLE / EDIT PROPOSAL MODAL -->
+<div class="modal-backdrop" id="modal-submit-article">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-sub-title" style="max-width:620px;">
+    <div class="modal-header">
+      <h3 id="modal-sub-title">Нийтлэл санал болгох</h3>
+      <button type="button" class="modal-close" data-close="modal-submit-article">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="submit-article-form">
+        <input type="hidden" id="sub-edit-slug" value="">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Гарчиг *</label>
+            <input type="text" class="form-control" id="sub-title" required placeholder="Жишээ: Хэрэйдийн ханлиг">
+          </div>
+          <div class="form-group">
+            <label>Түүхэн үе *</label>
+            <select class="form-control" id="sub-era" required></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Он цаг (МЭӨ бол хасах)</label>
+            <input type="number" class="form-control" id="sub-year" placeholder="1206">
+          </div>
+          <div class="form-group">
+            <label>Зохиогч / Хоч *</label>
+            <input type="text" class="form-control" id="sub-author" required placeholder="Таны нэр эсвэл хоч">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Агуулга *</label>
+          <textarea class="form-control" id="sub-body" rows="6" required placeholder="Түүхэн баримт, үйл явдал, он цагийн мэдээллийг бичнэ үү..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Эх сурвалж / Лавлагаа</label>
+          <textarea class="form-control" id="sub-refs" rows="2" placeholder="Ном, судалгаа, эх сурвалжийн нэр"></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+          <button type="button" class="btn" data-close="modal-submit-article">Болих</button>
+          <button type="submit" class="btn btn-primary">Илгээх</button>
+        </div>
+      </form>
     </div>
   </div>
 </div>
@@ -3149,7 +3460,8 @@ body.lg-scrolled .topbar {
     pins: DEFAULT_MAP_PINS.map(p => ({ ...p })),
     channels: [],
     messages: [],
-    users: []
+    users: [],
+    pending_submissions: []
   });
 
   let db = emptyDB();
@@ -3400,7 +3712,7 @@ body.lg-scrolled .topbar {
         pill.textContent = 'Cloud';
         pill.classList.add('cloud');
 
-        for (const col of ['articles', 'eras', 'pins', 'channels', 'messages', 'users']) {
+        for (const col of ['articles', 'eras', 'pins', 'channels', 'messages', 'users', 'pending_submissions']) {
           fsMod.onSnapshot(
             fsMod.collection(fb.store, col),
             (snap) => {
@@ -3528,15 +3840,17 @@ body.lg-scrolled .topbar {
   // =========================================================================
   function switchView(viewName, updateHash = true) {
     document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+    document.querySelectorAll('[data-drawer-view]').forEach(b => b.classList.toggle('active', b.dataset.drawerView === viewName));
     document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `view-${viewName}`));
     document.getElementById('nav-tabs').classList.remove('mobile-open');
     document.getElementById('wiki-sidebar').classList.remove('drawer-open');
     document.getElementById('chat-sidebar').classList.remove('drawer-open');
+    document.getElementById('drawer-backdrop')?.classList.remove('open');
 
     if (updateHash) {
-      if (viewName === 'encyclopedia' && activeArticleSlug) location.hash = `#article/${activeArticleSlug}`;
-      else if (viewName === 'encyclopedia') location.hash = '#article/';
-      else location.hash = `#${viewName}`;
+      if (viewName === 'encyclopedia' && activeArticleSlug) location.hash = `#/article/${activeArticleSlug}`;
+      else if (viewName === 'encyclopedia') location.hash = '#/';
+      else location.hash = `#/${viewName}`;
     }
 
     if (viewName === 'map') {
@@ -3548,6 +3862,7 @@ body.lg-scrolled .topbar {
       setTimeout(() => { if (mainMap) mainMap.invalidateSize(); }, 340);
     }
     if (viewName === 'timeline') renderTimeline();
+    if (viewName === 'quiz') renderQuiz();
     if (viewName === 'chat') renderChat();
     if (viewName === 'encyclopedia') renderEncyclopedia();
   }
@@ -3557,6 +3872,7 @@ body.lg-scrolled .topbar {
     const h = raw.replace(/^\/+/, '');
     if (h === 'timeline') switchView('timeline', false);
     else if (h === 'map') switchView('map', false);
+    else if (h === 'quiz') switchView('quiz', false);
     else if (h === 'chat') switchView('chat', false);
     else if (h === 'article' || h === 'article/') {
       activeArticleSlug = null;
@@ -3737,6 +4053,338 @@ body.lg-scrolled .topbar {
     });
   }
 
+  // =========================================================================
+  // 7B. BOOKMARKS, DID YOU KNOW, QUIZ ENGINE & COMMUNITY SUBMISSIONS
+  // =========================================================================
+  const BOOKMARKS_KEY = 'mongolarchive_bookmarks';
+  let bookmarksOnlyFilter = false;
+  let dykIndex = Math.floor(Math.random() * 14);
+
+  function getBookmarks() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed.filter(Boolean) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+  function isBookmarked(slug) {
+    return !!slug && getBookmarks().includes(slug);
+  }
+  function toggleBookmark(slug) {
+    if (!slug) return false;
+    const list = getBookmarks();
+    const idx = list.indexOf(slug);
+    let saved = false;
+    if (idx >= 0) {
+      list.splice(idx, 1);
+      saved = false;
+      toast('Хадгалсан жагсаалтаас хаслаа.');
+    } else {
+      list.push(slug);
+      saved = true;
+      toast('Хадгалсан нийтлэлд нэмлээ.');
+    }
+    try { localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(list)); } catch (_) {}
+    return saved;
+  }
+
+  const DID_YOU_KNOW_FACTS = [
+    { text: 'Их Монгол Улсын өртөөний тогтолцоо нь Ази, Европыг холбосон тухайн үеийн хамгийн хурдан шуудан, мэдээллийн сүлжээ байв.', slug: 'ikh-mongol-uls' },
+    { text: 'Хүннү гүрэн (МЭӨ 209 он) нь Төв Азийн нүүдэлчдийн байгуулсан хамгийн анхны төрт улс хэмээн түүхэнд тэмдэглэгдсэн.', slug: 'khunnu-guren' },
+    { text: 'Өгөөдэй хааны 1235 онд барьсан Хархорум хотод бөө, будда, несториан христ, лалын сүм хийдүүд зэрэгцэн оршиж байв.', slug: 'ikh-mongol-uls' },
+    { text: 'Юань гүрний үед дэлхийн түүхэнд анх удаа цаасан мөнгийг улс даяар албан ёсны гүйлгээнд өргөнөөр нэвтрүүлжээ.', slug: 'yuan-guren' },
+    { text: 'Алтан Ордны улсын нийслэл Сарай-Берке нь 14-р зуунд Европын хамгийн том хотуудын нэг байв.', slug: 'altan-ordny-uls' },
+    { text: 'Ил Хаант Улсын нийслэл Марагад Хүлэгү хаан тухайн үеийн хамгийн том одон орны оргилыг байгуулсан.', slug: 'il-khaant-uls' },
+    { text: 'Уйгурын хаант улсын нийслэл Орду-Балык (Хар балгас) хот нь Орхоны хөндийд 25 орчим хавтгай дөрвөлжин км талбай эзэлж байв.', slug: 'uiguryin-khaant-uls' },
+    { text: 'Өлзийт хааны байгуулсан Солтание бунханы бөмбөгөр орой нь дэлхийн хамгийн том тоосгон бөмбөгөр оройн нэг юм.', slug: 'il-khaant-uls' },
+    { text: 'Монголын эзэнт гүрэн нь үндэсний болон шашны эрх чөлөөг хуулиар хамгаалж, их худалдааны замыг (Pax Mongolica) аюулгүй болгожээ.', slug: 'ikh-mongol-uls' },
+    { text: '1206 оны Их Хуралдайгаар Тэмүжинд Чингис хаан цол өргөмжилж, Их Монгол Улс байгуулагдсаныг тунхаглав.', slug: 'ikh-mongol-uls' },
+    { text: 'Юань гүрний зуны нийслэл Шанду хотод Марко Поло Хубилай хаантай уулзсан хэмээн аян замын тэмдэглэлдээ бичсэн байдаг.', slug: 'yuan-guren' },
+    { text: 'Цагадайн улс нь Төв Азийн Торгоны замын зангилаа нутагт оршиж, дорно-өрнийн соёлын гүүр болж байв.', slug: 'tsagada-in-uls' },
+    { text: 'Халх Монголын шашин, соёлын төв Их Хүрээ нь 1639 онд Өндөр гэгээн Занабазарын өргөөнөөс эхлэлтэй.', slug: 'uls-toriin-butraliin-ue' },
+    { text: 'Самарканд дахь Улугбекийн одон орны ордонд оддын байршлыг гайхалтай нарийвчлалтай тооцоолсон каталог зохиогджээ.', slug: 'tomoriin-ezent-guren' }
+  ];
+
+  // Header Random Article Button
+  const hdrRandBtn = document.getElementById('btn-header-random');
+  if (hdrRandBtn) {
+    hdrRandBtn.onclick = () => {
+      const pool = db.articles.filter(a => a && a.slug);
+      if (!pool.length) { toast('Нийтлэл олдсонгүй.'); return; }
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      bookmarksOnlyFilter = false;
+      activeEraFilter = null;
+      activeArticleSlug = pick.slug;
+      location.hash = '#/article/' + encodeURIComponent(pick.slug);
+      switchView('encyclopedia', false);
+    };
+  }
+
+  // Interactive Quiz Engine (28 accurate Mongolian history questions)
+  const QUIZ_ERAS = ['Бүх үе', 'Их Монгол улс', 'Эртний нүүдэлчид', 'Залгамж гүрнүүд'];
+  const QUIZ_QUESTIONS = [
+    { era: 'Эртний нүүдэлчид', q: 'Хүннү гүрнийг хэн, хэдэн онд байгуулсан бэ?', opts: ['Модун шаньюй, МЭӨ 209 он', 'Атилла, МЭ 434 он', 'Буман хаган, МЭ 552 он', 'Таньшихуай, МЭ 156 он'], ans: 0, exp: 'МЭӨ 209 онд Модун шаньюй олон аймгийг нэгтгэн Төв Азийн анхны төрт улс Хүннү гүрнийг байгуулжээ.' },
+    { era: 'Эртний нүүдэлчид', q: 'Хүннү гүрний хаадын их тахилга, хуралдай хийдэг байсан түүхэн төв хаана байсан бэ?', opts: ['Луут хот (Лунчэн)', 'Дайду хот', 'Шанду хот', 'Бахчисарай хот'], ans: 0, exp: 'Луут хот буюу Лунчэн нь Хүннүгийн хаадын тэнгэр тахих, их хуралдай хийх төв байсан.' },
+    { era: 'Эртний нүүдэлчид', q: 'Сяньби улсын алдарт хаан хэн байсан бэ?', opts: ['Таньшихуай', 'Бөртэ-Чино', 'Моянчур', 'Культегин'], ans: 0, exp: 'Таньшихуай нь 2-р зуунд Сяньбигийн аймгуудыг нэгтгэн хүчирхэг улс болгосон удирдагч юм.' },
+    { era: 'Эртний нүүдэлчид', q: 'Уйгурын хаант улсын нийслэл хотын нэр юу вэ?', opts: ['Орду-Балык (Хар Балгас)', 'Хархорум', 'Солтание', 'Аварга орд'], ans: 0, exp: 'Орду-Балык буюу Хар Балгас нь Орхоны хөндийд оршиж байсан Уйгурын хаант улсын нийслэл.' },
+    { era: 'Эртний нүүдэлчид', q: 'Түрэгийн хаант улсын түүхэнд алдартай хөшөө дурсгалууд аль хөндийд байдаг вэ?', opts: ['Орхоны хөндийд', 'Говийн өмнөдэд', 'Хархорумын умард талд', 'Ижил мөрний хөндийд'], ans: 0, exp: 'Культегин, Билгэ хаан, Тоньюкукын бичээсүүд Орхон-Туулын сав газарт оршдог.' },
+    { era: 'Эртний нүүдэлчид', q: 'Монгол нутаг дээр оршиж байсан Түрэгийн хаант улс хэдэн онд байгуулагдсан бэ?', opts: ['552 он', '744 он', '916 он', '1206 он'], ans: 0, exp: '552 онд Буман хаган Жужаны улсыг ялан Түрэгийн хаант улсыг байгуулжээ.' },
+    { era: 'Эртний нүүдэлчид', q: 'Хятаны (Ляо) улсыг үндэслэгч хэн бэ?', opts: ['Елюй Амбагян', 'Чингис хаан', 'Модун шаньюй', 'Тогрул хан'], ans: 0, exp: '916 онд Елюй Амбагян Хятаны (Их Ляо) улсыг байгуулсан.' },
+    { era: 'Эртний нүүдэлчид', q: 'Жужаны хаант улсад "Хаган" цолыг анх хэрэглэсэн удирдагч хэн бэ?', opts: ['Шэлунь', 'Культегин', 'Таньшихуай', 'Хүлэгү'], ans: 0, exp: 'Шэлунь хаган МЭ 402 онд Жужаны улсыг нэгтгэж "Хаган" хэмээх цолыг анх авчээ.' },
+    { era: 'Эртний нүүдэлчид', q: 'Монгол нутагт олдсон буган чулуун хөшөө нь аль үед хамаардаг вэ?', opts: ['Хүрэл болон төмөр зэвсгийн эхэн үе', 'Их Монгол Улсын үе', 'Юань гүрний үе', 'Манж Чин улсын үе'], ans: 0, exp: 'Буган чулуун хөшөөнүүд нь МЭӨ 2-1 дүгээр мянганд хамаарах эртний нүүдэлчдийн дурсгал.' },
+    { era: 'Их Монгол улс', q: 'Их Монгол Улс хэдэн онд байгуулагдсан бэ?', opts: ['1206 он', '1211 он', '1227 он', '1260 он'], ans: 0, exp: '1206 онд Онон мөрний эхэнд болсон Их Хуралдайгаар Их Монгол Улс байгуулагдав.' },
+    { era: 'Их Монгол улс', q: 'Хархорум хотыг Их Монгол Улсын нийслэл болгон байгуулсан хаан хэн бэ?', opts: ['Өгөөдэй хаан', 'Мөнх хаан', 'Гүюг хаан', 'Хубилай хаан'], ans: 0, exp: '1235 онд Өгөөдэй хаан Хархорум хотын хэрэм, Түмэн амгалант ордныг байгуулжээ.' },
+    { era: 'Их Монгол улс', q: 'Чингис хааны анхны их орд өргөө болох түүхэн газар аль нь вэ?', opts: ['Аварга орд', 'Сарай-Бат', 'Дайду', 'Табриз'], ans: 0, exp: 'Хэнтий аймагт орших Аварга орд нь Чингис хааны анхны их орд, Хуралдайн төв байв.' },
+    { era: 'Их Монгол улс', q: 'Их Монгол Улсын үндсэн хууль хэмээн нэрлэгддэг цааз бичиг юу вэ?', opts: ['Их Засаг хууль', 'Халх журам', 'Дөрвөн Ойрадын хууль', 'Алтан товч'], ans: 0, exp: 'Их Засаг хууль нь төрийн зохион байгуулалт, цэрэг, нийгмийн харилцааг зохицуулсан.' },
+    { era: 'Их Монгол улс', q: 'Монголын нууц товчоо хэдий үед бичигдэж дууссан бэ?', opts: ['1240 он (Хулгана жил)', '1206 он', '1271 он', '1368 он'], ans: 0, exp: 'Нууц товчооны төгсгөлд 1240 оны хулгана жилийн долдугаар сард бичиж дууссаныг дурджээ.' },
+    { era: 'Их Монгол улс', q: 'Чингис хаан Монгол бичгийг төрийн бичиг болгон авахад хэнийг томилж байсан бэ?', opts: ['Тататунга', 'Шихихутуг', 'Мухулай', 'Сүбээдэй'], ans: 0, exp: 'Найман аймгийн тамгачин Тататунгад уйгуржин монгол бичгийг зааж сургахыг даалгажээ.' },
+    { era: 'Их Монгол улс', q: 'Их Монгол Улсын дээд заргачаар хэн ажиллаж байсан бэ?', opts: ['Шихихутуг', 'Зэв', 'Боорчи', 'Хархиру'], ans: 0, exp: 'Шихихутуг нь Их Засаг хуулийн хэрэгжилтийг хянаж, Хөх дэвтэрт шүүхийн шийдвэр бүртгэдэг байв.' },
+    { era: 'Их Монгол улс', q: 'Өрнө зүгт хийсэн аян дайнд оролцож Калка голын тулааныг удирдсан жанжид хэн бэ?', opts: ['Зэв, Сүбээдэй', 'Мухулай, Боорчи', 'Зэлмэ, Чулуун', 'Хүлэгү, Бат'], ans: 0, exp: '1223 онд Зэв, Сүбээдэй нар Калка голын тулаанд Орос-Кипчакийн цэргийг ялжээ.' },
+    { era: 'Их Монгол улс', q: 'Мөнх хаан хэдэн онд Их Монгол Улсын их хаан суусан бэ?', opts: ['1251 он', '1246 он', '1260 он', '1229 он'], ans: 0, exp: '1251 оны Их Хуралдайгаар Тулуйн хүү Мөнх их хаан болж, Бат хаан түүнийг дэмжжээ.' },
+    { era: 'Залгамж гүрнүүд', q: 'Хубилай хаан Их Юань гүрнийг хэдэн онд тунхаглан байгуулсан бэ?', opts: ['1271 он', '1260 он', '1279 он', '1294 он'], ans: 0, exp: '1271 онд Хубилай хаан улсын нэрийг Их Юань хэмээн тунхаглаж Дайдуг нийслэлээ болгожээ.' },
+    { era: 'Залгамж гүрнүүд', q: 'Юань гүрний зуны нийслэл хот аль нь вэ?', opts: ['Шанду (Дээд нийслэл)', 'Дайду', 'Хархорум', 'Табриз'], ans: 0, exp: 'Шанду хотод Хубилай хаан зуны улиралд заларч, Марко Поло тэнд уулзсан түүхтэй.' },
+    { era: 'Залгамж гүрнүүд', q: 'Алтан Ордны улсыг үндэслэгч хэн бэ?', opts: ['Бат хаан', 'Цагадай', 'Хүлэгү', 'Өзбек хаан'], ans: 0, exp: 'Бат хаан 1242 онд Ижил мөрний адагт Сарай-Бат хотыг байгуулж Алтан Ордны улсыг үндэслэжээ.' },
+    { era: 'Залгамж гүрнүүд', q: 'Ил Хаант Улсыг хэн, хэдэн онд байгуулсан бэ?', opts: ['Хүлэгү хаан, 1256 он', 'Өлзийт хаан, 1304 он', 'Берке хаан, 1257 он', 'Бабур, 1526 он'], ans: 0, exp: 'Мөнх хааны зарлигаар Хүлэгү хаан Ираны өндөрлөгт Ил Хаант Улсыг байгуулсан.' },
+    { era: 'Залгамж гүрнүүд', q: 'Ил Хаант Улсын хамгийн алдартай бунхан аль хотод оршдог вэ?', opts: ['Солтание хот', 'Багдад хот', 'Бухар хот', 'Херат хот'], ans: 0, exp: 'Өлзийт хааны байгуулсан Солтаниегийн бунхан нь дэлхийн архитектурын гайхамшиг юм.' },
+    { era: 'Залгамж гүрнүүд', q: 'Цагадайн улсын анхны нийслэл хот аль нь байсан бэ?', opts: ['Алмалык хот', 'Агра хот', 'Бахчисарай хот', 'Болгар хот'], ans: 0, exp: 'Ил мөрний хөндий дэх Алмалык хот нь Цагадайн улсын эхэн үеийн нийслэл байв.' },
+    { era: 'Залгамж гүрнүүд', q: 'Доголон Төмөрийн эзэнт гүрний нийслэл, Мавераннахрын сувд гэж алдаршсан хот аль нь вэ?', opts: ['Самарканд хот', 'Хархорум хот', 'Луут хот', 'Аварга орд'], ans: 0, exp: 'Самарканд хотод Төмөрийн үеийн гайхамшигт барилга, Улугбекийн оргил байгуулагджээ.' },
+    { era: 'Залгамж гүрнүүд', q: 'Бабур хаан Энэтхэгт аль гүрнийг үндэслэсэн бэ?', opts: ['Их Моголын эзэнт гүрэн', 'Алтан Ордны улс', 'Ил Хаант Улс', 'Юань гүрэн'], ans: 0, exp: '1526 онд Бабур хаан Панипатын тулаанд ялж Их Моголын эзэнт гүрнийг байгуулсан.' },
+    { era: 'Залгамж гүрнүүд', q: 'Их Моголын эзэнт гүрний үед Шах Жахан хааны бариулсан дэлхийн алдартай дурсгал аль нь вэ?', opts: ['Таж Махал', 'Солтание бунхан', 'Регистан талбай', 'Хар Балгас'], ans: 0, exp: 'Таж Махал нь Агра хотод орших Их Моголын архитектурын оргил бүтээл юм.' },
+    { era: 'Залгамж гүрнүүд', q: 'Алтан Ордны залгамж Крымийн ханлигийн нийслэл аль хот вэ?', opts: ['Бахчисарай хот', 'Марага хот', 'Дайду хот', 'Шанду хот'], ans: 0, exp: 'Бахчисарай хот нь Крымийн ханлигийн Хансарай ордон бүхий түүхэн нийслэл.' }
+  ];
+
+  let quizEra = 'Бүх үе';
+  let quizSession = [];
+  let quizIdx = 0;
+  let quizScore = 0;
+  let quizAnswered = false;
+  let quizSelectedOpt = -1;
+
+  function shuffleArr(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startQuizSession(era) {
+    quizEra = era || quizEra || 'Бүх үе';
+    const pool = quizEra === 'Бүх үе' ? QUIZ_QUESTIONS : QUIZ_QUESTIONS.filter(q => q.era === quizEra);
+    quizSession = shuffleArr(pool).slice(0, Math.min(10, pool.length)).map(item => {
+      const correctText = item.opts[item.ans];
+      const shuffledOpts = shuffleArr(item.opts);
+      return { ...item, opts: shuffledOpts, ans: shuffledOpts.indexOf(correctText) };
+    });
+    quizIdx = 0;
+    quizScore = 0;
+    quizAnswered = false;
+    quizSelectedOpt = -1;
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    const wrap = document.getElementById('quiz-content');
+    if (!wrap) return;
+    if (!quizSession.length) startQuizSession(quizEra);
+
+    const pillsHtml = `<div class="quiz-era-pills" role="group" aria-label="Сорилын түүхэн үе">${
+      QUIZ_ERAS.map(e => `<button type="button" class="ma-filter-pill ${quizEra === e ? 'active' : ''}" data-quiz-era="${escHtml(e)}">${escHtml(e)}</button>`).join('')
+    }</div>`;
+
+    if (quizIdx >= quizSession.length) {
+      const total = quizSession.length;
+      const pct = Math.round((quizScore / total) * 100);
+      const msg = pct >= 90 ? 'Гайхалтай! Та Монголын түүхийг гүнзгий мэддэг байна.'
+        : pct >= 70 ? 'Сайн байна! Түүхийн мэдлэг тань маш сайн түвшинд байна.'
+        : pct >= 50 ? 'Боломжийн үр дүн! Нэвтэрхий толиосоо дахин уншаад сориорой.'
+        : 'Сайн оролдлого! Алхам алхмаар түүхээ улам сайн судлаарай.';
+      wrap.innerHTML = `
+        <h2 style="font-family:var(--font-serif);margin:0 0 4px;">Түүхэн сорил</h2>
+        <p style="margin:0;color:var(--text-muted);font-size:13.5px;">Сонгосон үеээр 10 санамсаргүй асуултаар мэдлэгээ шалгаарай.</p>
+        ${pillsHtml}
+        <div class="quiz-card quiz-summary">
+          <div style="font-size:40px;">🏆</div>
+          <div class="quiz-score-num">${quizScore} / ${total}</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:8px;">${pct}% зөв хариуллаа</div>
+          <p style="color:var(--text-secondary);max-width:440px;margin:0 auto 18px;">${msg}</p>
+          <button type="button" class="btn btn-primary" id="btn-quiz-restart">Дахин эхлэх</button>
+        </div>
+      `;
+      wrap.querySelectorAll('[data-quiz-era]').forEach(b => b.onclick = () => startQuizSession(b.dataset.quizEra));
+      const rBtn = document.getElementById('btn-quiz-restart');
+      if (rBtn) rBtn.onclick = () => startQuizSession(quizEra);
+      return;
+    }
+
+    const cur = quizSession[quizIdx];
+    const pct = Math.round(((quizIdx + (quizAnswered ? 1 : 0)) / quizSession.length) * 100);
+    wrap.innerHTML = `
+      <h2 style="font-family:var(--font-serif);margin:0 0 4px;">Түүхэн сорил</h2>
+      <p style="margin:0;color:var(--text-muted);font-size:13.5px;">Сонгосон үеээр 10 санамсаргүй асуултаар мэдлэгээ шалгаарай.</p>
+      ${pillsHtml}
+      <div class="quiz-card">
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-track"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+          <span style="font-size:12.5px;font-weight:600;white-space:nowrap;">${quizIdx + 1} / ${quizSession.length}</span>
+        </div>
+        <div class="quiz-q-meta">
+          <span class="era-badge">${escHtml(cur.era)}</span>
+          <span>Оноо: <strong>${quizScore}</strong></span>
+        </div>
+        <h3 class="quiz-q-title">${escHtml(cur.q)}</h3>
+        <div class="quiz-options">
+          ${cur.opts.map((opt, idx) => {
+            let cls = 'quiz-opt';
+            if (quizAnswered) {
+              if (idx === cur.ans) cls += ' correct';
+              else if (idx === quizSelectedOpt) cls += ' wrong';
+            }
+            return `<button type="button" class="${cls}" data-quiz-opt="${idx}" ${quizAnswered ? 'disabled' : ''}>${escHtml(opt)}</button>`;
+          }).join('')}
+        </div>
+        ${quizAnswered ? `
+          <div class="quiz-explanation">
+            <strong>${quizSelectedOpt === cur.ans ? 'Зөв хариуллаа!' : 'Буруу хариуллаа.'}</strong> ${escHtml(cur.exp)}
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+            <button type="button" class="btn btn-primary" id="btn-quiz-next">${quizIdx + 1 === quizSession.length ? 'Дүн харах' : 'Дараагийн асуулт →'}</button>
+          </div>
+        ` : ''}
+      </div>
+    `;
+    wrap.querySelectorAll('[data-quiz-era]').forEach(b => b.onclick = () => startQuizSession(b.dataset.quizEra));
+    wrap.querySelectorAll('[data-quiz-opt]').forEach(b => {
+      b.onclick = () => {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        quizSelectedOpt = Number(b.dataset.quizOpt);
+        if (quizSelectedOpt === cur.ans) quizScore++;
+        renderQuiz();
+      };
+    });
+    const nextBtn = document.getElementById('btn-quiz-next');
+    if (nextBtn) nextBtn.onclick = () => {
+      quizIdx++;
+      quizAnswered = false;
+      quizSelectedOpt = -1;
+      renderQuiz();
+    };
+  }
+
+  // Community Article & Edit Proposals
+  function openSubmitModal(articleToEdit = null) {
+    const eraSel = document.getElementById('sub-era');
+    const eras = db.eras.length ? db.eras.map(e => e.name) : ['Эртний нүүдэлчид', 'Их Монгол улс', 'Залгамж гүрнүүд', 'Улс төрийн бутралын үе', 'Шинэ үе'];
+    eraSel.innerHTML = eras.map(name => `<option value="${escHtml(name)}">${escHtml(name)}</option>`).join('');
+    document.getElementById('modal-sub-title').textContent = articleToEdit ? 'Засвар санал болгох' : 'Нийтлэл санал болгох';
+    document.getElementById('sub-edit-slug').value = articleToEdit ? (articleToEdit.slug || '') : '';
+    document.getElementById('sub-title').value = articleToEdit ? (articleToEdit.title || '') : '';
+    if (articleToEdit && articleToEdit.era) eraSel.value = articleToEdit.era;
+    document.getElementById('sub-year').value = articleToEdit && articleToEdit.year !== undefined && articleToEdit.year !== null ? articleToEdit.year : '';
+    document.getElementById('sub-author').value = currentUser ? (currentUser.username || '') : '';
+    document.getElementById('sub-body').value = articleToEdit ? (articleToEdit.body || '') : '';
+    document.getElementById('sub-refs').value = articleToEdit ? (articleToEdit.references || '') : '';
+    openModal('modal-submit-article');
+  }
+
+  const subForm = document.getElementById('submit-article-form');
+  if (subForm) {
+    subForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!Array.isArray(db.pending_submissions)) db.pending_submissions = [];
+      const item = {
+        id: uid('sub'),
+        title: document.getElementById('sub-title').value.trim(),
+        era: document.getElementById('sub-era').value,
+        year: document.getElementById('sub-year').value !== '' ? Number(document.getElementById('sub-year').value) : null,
+        author: document.getElementById('sub-author').value.trim() || 'Уншигч',
+        body: document.getElementById('sub-body').value.trim(),
+        references: document.getElementById('sub-refs').value.trim(),
+        editSlug: document.getElementById('sub-edit-slug').value.trim(),
+        status: 'pending',
+        createdAt: new Date().toISOString().slice(0, 10)
+      };
+      await persistDoc('pending_submissions', item);
+      try { saveLocal(); } catch (_) {}
+      updateSubmissionBadge();
+      closeModal('modal-submit-article');
+      subForm.reset();
+      toast('Таны санал амжилттай илгээгдлээ! Админ хянасны дараа нийтлэгдэнэ.');
+    });
+  }
+
+  function updateSubmissionBadge() {
+    const badge = document.getElementById('admin-sub-badge');
+    if (!badge) return;
+    const count = (Array.isArray(db.pending_submissions) ? db.pending_submissions : []).length;
+    badge.textContent = String(count);
+    badge.style.display = count > 0 ? 'inline-flex' : 'none';
+  }
+
+  function renderAdminSubmissions() {
+    updateSubmissionBadge();
+    const wrap = document.getElementById('admin-submissions-list');
+    if (!wrap) return;
+    const list = Array.isArray(db.pending_submissions) ? db.pending_submissions : [];
+    if (!list.length) {
+      wrap.innerHTML = `<div class="empty-state" style="padding:28px 16px;"><p>Шинэ санал байхгүй байна.</p></div>`;
+      return;
+    }
+    wrap.innerHTML = list.map(s => `
+      <div class="submission-card">
+        <h4>${escHtml(s.title)} ${s.editSlug ? '<span class="era-badge">Засвар</span>' : '<span class="era-badge">Шинэ</span>'}</h4>
+        <div class="submission-meta">
+          <span>Үе: <strong>${escHtml(s.era || '-')}</strong></span>
+          <span>Он: <strong>${s.year !== null && s.year !== undefined ? formatYear(s.year) : '-'}</strong></span>
+          <span>Зохиогч: <strong>${escHtml(s.author || 'Уншигч')}</strong></span>
+          <span>Огноо: ${escHtml(s.createdAt || '-')}</span>
+        </div>
+        <div class="submission-preview">${escHtml(s.body || '')}</div>
+        ${s.references ? `<div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;"><strong>Эх сурвалж:</strong> ${escHtml(s.references)}</div>` : ''}
+        <div class="submission-actions">
+          <button type="button" class="btn btn-sm btn-primary" data-approve-sub="${escHtml(s.id)}">Батлах ба Нийтлэх</button>
+          <button type="button" class="btn btn-sm" style="color:var(--danger);" data-reject-sub="${escHtml(s.id)}">Татгалзах</button>
+        </div>
+      </div>
+    `).join('');
+
+    wrap.querySelectorAll('[data-approve-sub]').forEach(btn => {
+      btn.onclick = async () => {
+        const sub = (db.pending_submissions || []).find(x => x.id === btn.dataset.approveSub);
+        if (!sub) return;
+        const existing = sub.editSlug ? db.articles.find(a => a.slug === sub.editSlug) : null;
+        const slug = existing ? existing.slug : (jsSlugify(sub.title) || uid('art'));
+        const art = {
+          ...(existing || {}),
+          id: existing ? existing.id : uid('art'),
+          slug,
+          title: sub.title,
+          era: sub.era || (existing ? existing.era : ''),
+          year: sub.year !== null && sub.year !== undefined ? sub.year : (existing ? existing.year : null),
+          author: sub.author || (existing ? existing.author : 'Уншигч'),
+          body: sub.body,
+          references: sub.references || (existing ? existing.references : ''),
+          updatedAt: new Date().toISOString().slice(0, 10)
+        };
+        await persistDoc('articles', art);
+        await deleteDocById('pending_submissions', sub.id);
+        renderAdminTables();
+        renderAll();
+        toast('Санал батлагдаж нийтлэгдлээ!');
+      };
+    });
+    wrap.querySelectorAll('[data-reject-sub]').forEach(btn => {
+      btn.onclick = async () => {
+        await deleteDocById('pending_submissions', btn.dataset.rejectSub);
+        renderAdminTables();
+        toast('Саналыг татгалзлаа.');
+      };
+    });
+  }
+
   function renderEncyclopedia() {
     const layoutEl = document.getElementById('wiki-layout');
     const eraList = document.getElementById('era-list');
@@ -3764,13 +4412,22 @@ body.lg-scrolled .topbar {
       const eraItems = sortedEras
         .map(e => ({ e, cnt: db.articles.filter(a => a.era === e.name).length }))
         .filter(({ e, cnt }) => !hideEmptyEras || cnt > 0 || activeEraFilter === e.name);
-      eraList.innerHTML = `<li><a class="sidebar-link ${!activeEraFilter ? 'active' : ''}" data-era="">Бүх нийтлэл (${db.articles.length})</a></li>` +
+      const bmList = getBookmarks();
+      eraList.innerHTML =
+        `<li><a class="sidebar-link ma-bm-link ${bookmarksOnlyFilter ? 'active' : ''}" data-bm="1">★ Хадгалсан (${bmList.length})</a></li>` +
+        `<li><a class="sidebar-link ${!activeEraFilter && !bookmarksOnlyFilter ? 'active' : ''}" data-era="">Бүх нийтлэл (${db.articles.length})</a></li>` +
         eraItems.map(({ e, cnt }) =>
-          `<li><a class="sidebar-link ${activeEraFilter === e.name ? 'active' : ''}" data-era="${escHtml(e.name)}">${escHtml(e.name)} (${cnt})</a></li>`
+          `<li><a class="sidebar-link ${activeEraFilter === e.name && !bookmarksOnlyFilter ? 'active' : ''}" data-era="${escHtml(e.name)}">${escHtml(e.name)} (${cnt})</a></li>`
         ).join('');
       eraList.querySelectorAll('.sidebar-link').forEach(a => {
         a.onclick = () => {
-          activeEraFilter = a.dataset.era || null;
+          if (a.dataset.bm === '1') {
+            bookmarksOnlyFilter = true;
+            activeEraFilter = null;
+          } else {
+            bookmarksOnlyFilter = false;
+            activeEraFilter = a.dataset.era || null;
+          }
           activeArticleSlug = null;
           if (location.hash !== '#/' && typeof history !== 'undefined' && history.replaceState) {
             history.replaceState(null, '', '#/');
@@ -3786,7 +4443,10 @@ body.lg-scrolled .topbar {
     }
 
     // Determine active article
-    const filtered = activeEraFilter ? db.articles.filter(a => a.era === activeEraFilter) : db.articles;
+    const bmSlugs = getBookmarks();
+    const filtered = bookmarksOnlyFilter
+      ? db.articles.filter(a => bmSlugs.includes(a.slug))
+      : (activeEraFilter ? db.articles.filter(a => a.era === activeEraFilter) : db.articles);
     let article = activeArticleSlug ? db.articles.find(a =>
       a.slug === activeArticleSlug ||
       a.id === activeArticleSlug ||
@@ -3800,7 +4460,13 @@ body.lg-scrolled .topbar {
       if (layoutEl) layoutEl.classList.add('no-infobox');
 
       if (!filtered.length) {
-        mainEl.innerHTML = `
+        mainEl.innerHTML = bookmarksOnlyFilter ? `
+          <div class="empty-state">
+            <div class="empty-icon">★</div>
+            <h3>Хадгалсан нийтлэл алга байна</h3>
+            <p>Нийтлэл унших үедээ ☆ Хадгалах товч дээр дарж дараа унших жагсаалтаа бүрдүүлээрэй.</p>
+          </div>
+        ` : `
           <div class="empty-state">
             <div class="empty-icon">📜</div>
             <h3>Нэвтэрхий толь хоосон байна</h3>
@@ -3813,7 +4479,8 @@ body.lg-scrolled .topbar {
       const ordered = sortArticlesForIndex(filtered);
       const activeSearchVal = (document.getElementById('global-search')?.value || '').trim();
       let spotlightHtml = '';
-      if (!activeEraFilter && !activeSearchVal && ordered.length) {
+      let dykHtml = '';
+      if (!activeEraFilter && !bookmarksOnlyFilter && !activeSearchVal && ordered.length) {
         const spot =
           ordered.find(a => a.featured) ||
           [...ordered].sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))).find(a => getArticleThumb(a)) ||
@@ -3844,23 +4511,40 @@ body.lg-scrolled .topbar {
             </div>
           `;
         }
+        const fact = DID_YOU_KNOW_FACTS[dykIndex % DID_YOU_KNOW_FACTS.length];
+        const factArt = fact && fact.slug ? db.articles.find(a => a.slug === fact.slug) : null;
+        dykHtml = `
+          <div class="ma-dyk-card" id="ma-dyk-card">
+            <div class="ma-dyk-body">
+              <div class="ma-dyk-label">💡 Та мэдэх үү?</div>
+              <p class="ma-dyk-text" id="ma-dyk-text">${escHtml(fact.text)}</p>
+            </div>
+            <div class="ma-dyk-actions">
+              ${factArt ? `<a href="#/article/${encodeURIComponent(factArt.slug)}" class="btn btn-sm" id="ma-dyk-link" style="text-decoration:none;">Унших</a>` : ''}
+              <button type="button" class="btn btn-sm btn-primary" id="btn-next-dyk">Дараагийн баримт →</button>
+            </div>
+          </div>
+        `;
       }
 
       mainEl.innerHTML = `
         ${spotlightHtml}
+        ${dykHtml}
         <div class="ma-list-header">
-          <h2 class="ma-list-title">${activeEraFilter ? escHtml(activeEraFilter) : 'Нийтлэлийн жагсаалт'}</h2>
+          <h2 class="ma-list-title">${bookmarksOnlyFilter ? '★ Хадгалсан нийтлэлүүд' : (activeEraFilter ? escHtml(activeEraFilter) : 'Нийтлэлийн жагсаалт')}</h2>
           <div class="ma-index-controls"><div class="ma-sort-bar" role="group" aria-label="Эрэмбэлэх">
             <button type="button" class="ma-sort-btn ${articleSortMode === 'chrono' ? 'active' : ''}" data-sort="chrono">Он цагаар</button>
             <button type="button" class="ma-sort-btn ${articleSortMode === 'alpha' ? 'active' : ''}" data-sort="alpha">Үсгийн дарааллаар</button>
-          </div><button type="button" class="btn btn-sm" id="btn-random-article">Санамсаргүй</button></div>
+          </div><button type="button" class="btn btn-sm btn-primary" id="btn-propose-article">+ Нийтлэл санал болгох</button><button type="button" class="btn btn-sm" id="btn-random-article">Санамсаргүй</button></div>
         </div>
         <div class="ma-card-grid">
           ${ordered.map(a => {
             const thumb = getArticleThumb(a);
             const imgPos = a.imagePosition || 'center 12%';
+            const saved = isBookmarked(a.slug);
             return `
             <a href="#article/${encodeURIComponent(a.slug)}" class="ma-card">
+              <button type="button" class="ma-card-bookmark ${saved ? 'saved' : ''}" data-bm-slug="${escHtml(a.slug)}" title="${saved ? 'Хадгалсан' : 'Хадгалах'}" aria-label="${saved ? 'Хадгалсан' : 'Хадгалах'}">${saved ? '★' : '☆'}</button>
               ${thumb
                 ? `<img src="${escHtml(thumb)}" alt="${escHtml(a.title)}" class="ma-card-thumb" style="object-position:${escHtml(imgPos)};" loading="lazy">`
                 : `<div class="ma-card-thumb-fallback" aria-hidden="true">📜</div>`}
@@ -3876,11 +4560,28 @@ body.lg-scrolled .topbar {
         </div>
       `;
 
+      const nextDykBtn = document.getElementById('btn-next-dyk');
+      if (nextDykBtn) nextDykBtn.onclick = () => {
+        dykIndex = (dykIndex + 1) % DID_YOU_KNOW_FACTS.length;
+        renderEncyclopedia();
+      };
+      const proposeBtn = document.getElementById('btn-propose-article');
+      if (proposeBtn) proposeBtn.onclick = () => openSubmitModal(null);
+      mainEl.querySelectorAll('.ma-card-bookmark').forEach(b => {
+        b.onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleBookmark(b.dataset.bmSlug);
+          renderEncyclopedia();
+        };
+      });
+
       const randBtn = document.getElementById('btn-random-article');
       if (randBtn) randBtn.onclick = () => {
         const pool = db.articles.filter(a => a && a.slug);
         if (!pool.length) return;
         const pick = pool[Math.floor(Math.random() * pool.length)];
+        bookmarksOnlyFilter = false;
         activeEraFilter = null;
         activeArticleSlug = pick.slug;
         location.hash = '#article/' + encodeURIComponent(pick.slug);
@@ -3956,6 +4657,8 @@ body.lg-scrolled .topbar {
           <span>Унших хугацаа: ~${readMins} мин</span>
           <span>Зохиогч: ${escHtml(article.author || 'Админ')}</span>
           <span>Шинэчилсэн: ${escHtml(article.updatedAt || '-')}</span>
+          <button type="button" class="ma-bookmark-btn ${isBookmarked(article.slug) ? 'saved' : ''}" id="btn-bookmark-article">${isBookmarked(article.slug) ? '★ Хадгалсан' : '☆ Хадгалах'}</button>
+          <button type="button" class="ma-cite-btn" id="btn-suggest-edit">Засвар санал болгох</button>
           <button type="button" class="ma-cite-btn" id="btn-open-cite">Эш татах</button>
           <span class="ma-reader-controls" role="group" aria-label="Унших тохиргоо">
             <button type="button" class="ma-ctrl-btn" id="btn-font-dec" title="Үсэг багасгах">А-</button>
@@ -4015,6 +4718,16 @@ body.lg-scrolled .topbar {
     if (window.innerWidth < 1024) window.scrollTo({ top: 0 });
 
     // Wire Citation button
+    const bmArtBtn = document.getElementById('btn-bookmark-article');
+    if (bmArtBtn) bmArtBtn.onclick = () => {
+      const saved = toggleBookmark(article.slug);
+      bmArtBtn.classList.toggle('saved', saved);
+      bmArtBtn.textContent = saved ? '★ Хадгалсан' : '☆ Хадгалах';
+      const sideBm = document.querySelector('#era-list [data-bm="1"]');
+      if (sideBm) sideBm.textContent = `★ Хадгалсан (${getBookmarks().length})`;
+    };
+    const sugEditBtn = document.getElementById('btn-suggest-edit');
+    if (sugEditBtn) sugEditBtn.onclick = () => openSubmitModal(article);
     const citeBtn = document.getElementById('btn-open-cite');
     if (citeBtn) {
       citeBtn.onclick = () => {
@@ -4260,6 +4973,9 @@ body.lg-scrolled .topbar {
   let mapCategoryFilter = 'all';
   let mapZoomScope = 'empire';
   let mainMapFittedOnce = false;
+  let showEmpireBorders = true;
+  let empireBordersLayer = null;
+  let empireLegendControl = null;
   const MAP_CATEGORIES = [
     { id: 'all', label: 'Бүх дурсгал' },
     { id: 'city', label: 'Эртний хот суурин' },
@@ -4268,6 +4984,126 @@ body.lg-scrolled .topbar {
   ];
   const MAP_MONGOLIA_BOUNDS = [[41.5, 87.5], [52.2, 120.0]];
   const MAP_EMPIRE_BOUNDS = [[25.0, 31.0], [56.5, 118.5]];
+
+  // Approximate Mongol Empire successor states circa 1300 CE (GeoJSON)
+  const EMPIRE_BORDERS_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: {
+          name: 'Юань гүрэн',
+          capital: 'Дайду хот (Бээжин)',
+          dynasty: 'Хубилайн удам (Боржигин)',
+          color: '#2563eb',
+          slug: 'yuan-guren',
+          period: '1271-1368'
+        },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[[88, 52], [118, 53], [131, 46], [124, 38], [121, 30], [114, 22], [100, 21], [96, 28], [89, 28], [80, 34], [84, 42], [88, 52]]]
+        }
+      },
+      {
+        type: 'Feature',
+        properties: {
+          name: 'Алтан Ордны улс',
+          capital: 'Сарай-Бат / Сарай-Берке хот',
+          dynasty: 'Зүчийн удам (Боржигин)',
+          color: '#d97706',
+          slug: 'altan-ordny-uls',
+          period: '1242-1502'
+        },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[[28, 51], [40, 58], [62, 59], [76, 54], [74, 45], [58, 43], [48, 44], [41, 42], [33, 44], [28, 46], [28, 51]]]
+        }
+      },
+      {
+        type: 'Feature',
+        properties: {
+          name: 'Ил Хаант Улс',
+          capital: 'Марага / Табриз / Солтание хот',
+          dynasty: 'Хүлэгүгийн удам (Боржигин)',
+          color: '#059669',
+          slug: 'il-khaant-uls',
+          period: '1256-1335'
+        },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[[30, 41], [42, 42], [52, 41], [63, 38], [66, 32], [62, 26], [52, 26], [44, 30], [36, 34], [30, 37], [30, 41]]]
+        }
+      },
+      {
+        type: 'Feature',
+        properties: {
+          name: 'Цагадайн улс',
+          capital: 'Алмалык хот',
+          dynasty: 'Цагадайн удам (Боржигин)',
+          color: '#7c3aed',
+          slug: 'tsagada-in-uls',
+          period: '1225-1347'
+        },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[[58, 43], [74, 45], [88, 47], [92, 42], [85, 36], [76, 34], [67, 36], [62, 38], [56, 40], [58, 43]]]
+        }
+      }
+    ]
+  };
+
+  function syncEmpireBordersLayer() {
+    if (!mainMap || typeof L === 'undefined') return;
+    if (empireBordersLayer) {
+      mainMap.removeLayer(empireBordersLayer);
+      empireBordersLayer = null;
+    }
+    if (empireLegendControl) {
+      mainMap.removeControl(empireLegendControl);
+      empireLegendControl = null;
+    }
+    if (!showEmpireBorders) return;
+
+    empireBordersLayer = L.geoJSON(EMPIRE_BORDERS_GEOJSON, {
+      style: (f) => ({
+        color: f.properties.color,
+        weight: 2,
+        opacity: 0.9,
+        fillColor: f.properties.color,
+        fillOpacity: 0.18
+      }),
+      onEachFeature: (f, layer) => {
+        const p = f.properties || {};
+        const artExists = p.slug && db.articles.some(a => a.slug === p.slug);
+        const linkHtml = artExists
+          ? `<a class="btn btn-sm btn-primary" style="color:#fff;display:inline-flex;align-items:center;text-decoration:none;margin-top:6px;" href="#/article/${encodeURIComponent(p.slug)}">Дэлгэрэнгүй унших →</a>`
+          : '';
+        layer.bindTooltip(`<strong>${escHtml(p.name)}</strong> (${escHtml(p.period || '')})`, { sticky: true });
+        layer.bindPopup(`
+          <div class="popup-card">
+            <h4 style="color:${escHtml(p.color)};margin-bottom:4px;">${escHtml(p.name)}</h4>
+            <p style="margin:2px 0;"><strong>Нийслэл:</strong> ${escHtml(p.capital || '-')}</p>
+            <p style="margin:2px 0;"><strong>Удирдагч удам:</strong> ${escHtml(p.dynasty || '-')}</p>
+            <p style="margin:2px 0;"><strong>Он цаг:</strong> ${escHtml(p.period || '-')}</p>
+            ${linkHtml}
+          </div>
+        `);
+      }
+    }).addTo(mainMap);
+    if (empireBordersLayer.bringToBack) empireBordersLayer.bringToBack();
+
+    empireLegendControl = L.control({ position: 'bottomleft' });
+    empireLegendControl.onAdd = () => {
+      const div = L.DomUtil.create('div', 'ma-empire-legend');
+      div.innerHTML = `<div class="ma-empire-legend-title">Их Эзэнт Гүрэн (~1300 он)</div>` +
+        EMPIRE_BORDERS_GEOJSON.features.map(f => {
+          const p = f.properties;
+          return `<div class="ma-empire-legend-row"><span class="ma-empire-swatch" style="background:${p.color};"></span><span>${escHtml(p.name)}</span></div>`;
+        }).join('');
+      return div;
+    };
+    empireLegendControl.addTo(mainMap);
+  }
 
   function classifyPinCategory(p) {
     const raw = String(p.category || '').toLowerCase();
@@ -4282,6 +5118,7 @@ body.lg-scrolled .topbar {
 
   function focusMapScope(scope, animate = true) {
     mapZoomScope = scope === 'mongolia' ? 'mongolia' : 'empire';
+    if (mapZoomScope === 'empire') showEmpireBorders = true;
     if (mainMap) {
       if (mapZoomScope === 'mongolia') {
         if (animate && mainMap.flyToBounds) mainMap.flyToBounds(MAP_MONGOLIA_BOUNDS, { padding: [24, 24], duration: 0.65 });
@@ -4295,6 +5132,7 @@ body.lg-scrolled .topbar {
         if (animate && mainMap.flyToBounds) mainMap.flyToBounds(target, { padding: [28, 28], duration: 0.65, maxZoom: 6 });
         else mainMap.fitBounds(target, { padding: [28, 28], maxZoom: 6 });
       }
+      syncEmpireBordersLayer();
     }
     renderMapFilterBar();
   }
@@ -4319,6 +5157,7 @@ body.lg-scrolled .topbar {
       <div class="ma-map-zoom-group" role="group" aria-label="Газрын зургийн хамрах хүрээ">
         <button type="button" class="ma-filter-pill ${mapZoomScope === 'mongolia' ? 'active' : ''}" data-map-zoom="mongolia">Монгол орон</button>
         <button type="button" class="ma-filter-pill ${mapZoomScope === 'empire' ? 'active' : ''}" data-map-zoom="empire">Их Эзэнт Гүрэн</button>
+        <button type="button" class="ma-filter-pill ${showEmpireBorders ? 'active' : ''}" id="btn-toggle-borders" aria-pressed="${showEmpireBorders ? 'true' : 'false'}">🗺️ Эзэнт гүрний хил</button>
       </div>`;
     bar.querySelectorAll('[data-map-cat]').forEach(btn => {
       btn.onclick = () => {
@@ -4330,6 +5169,14 @@ body.lg-scrolled .topbar {
     bar.querySelectorAll('[data-map-zoom]').forEach(btn => {
       btn.onclick = () => focusMapScope(btn.dataset.mapZoom, true);
     });
+    const borderBtn = document.getElementById('btn-toggle-borders');
+    if (borderBtn) {
+      borderBtn.onclick = () => {
+        showEmpireBorders = !showEmpireBorders;
+        syncEmpireBordersLayer();
+        renderMapFilterBar();
+      };
+    }
   }
 
   function initMainMap() {
@@ -4342,6 +5189,7 @@ body.lg-scrolled .topbar {
       }).addTo(mainMap);
       mainMarkersLayer = L.layerGroup().addTo(mainMap);
     }
+    syncEmpireBordersLayer();
     mainMarkersLayer.clearLayers();
     const visibleCoords = [];
     for (const p of db.pins) {
@@ -4508,6 +5356,7 @@ body.lg-scrolled .topbar {
     renderTimeline();
     if (mainMap) initMainMap();
     renderChat();
+    if (typeof updateSubmissionBadge === 'function') updateSubmissionBadge();
   }
 
   // =========================================================================
@@ -4929,6 +5778,7 @@ body.lg-scrolled .topbar {
   });
 
   function renderAdminTables() {
+    if (typeof renderAdminSubmissions === 'function') renderAdminSubmissions();
     // Articles table
     document.getElementById('admin-articles-table').innerHTML = `
       <tr><th>Гарчиг</th><th>Түүхэн үе</th><th>Он</th><th>Үйлдэл</th></tr>
