@@ -1,6 +1,38 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head>
+<script>
+/* === FIREFOX STRICT PRIVACY / FIREBASE SHIM === */
+(function(){
+  try {
+    if (!window.performance) {
+      Object.defineProperty(window, 'performance', {
+        configurable: true,
+        value: {
+          now: function(){ return Date.now(); },
+          getEntriesByType: function(){ return []; },
+          getEntriesByName: function(){ return []; },
+          mark: function(){},
+          measure: function(){}
+        }
+      });
+    } else if (typeof window.performance.getEntriesByType !== 'function') {
+      try {
+        window.performance.getEntriesByType = function(){ return []; };
+      } catch(e) {}
+    }
+  } catch(e) {}
+  if (typeof window.closeDrawers !== 'function') {
+    window.closeDrawers = function(){
+      var els = document.querySelectorAll('.open, .drawer-open');
+      for (var i = 0; i < els.length; i++) {
+        els[i].classList.remove('open', 'drawer-open');
+      }
+    };
+  }
+})();
+</script>
+
 <!--
 ================================================================================
 MONGOLARCHIVE — GitHub Pages Static App + C++ Wasm + Triple-Mode Storage
