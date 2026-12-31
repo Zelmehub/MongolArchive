@@ -4332,8 +4332,30 @@ body.lg-scrolled .topbar {
                 } catch (_) {}
                 resolveAllMapPinImages();
               } else if (col === 'articles') {
-                const artMerged = migrateAndMergeArticles(rows);
+                let cached = {};
+                try { cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (_) {}
+                const localArts = Array.isArray(cached.articles) ? cached.articles : [];
+                const mergedCloudArts = rows.map(ca => {
+                  const localMatch = localArts.find(la => (la.id && ca.id && la.id === ca.id) || (la.slug && ca.slug && la.slug === ca.slug));
+                  const cloudImg = String(ca.infoboxImage || ca.image || ca.mapImage || ca.thumbnail || (ca.infobox && ca.infobox.mapImage) || '').trim();
+                  const localImg = localMatch ? String(localMatch.infoboxImage || localMatch.image || localMatch.mapImage || localMatch.thumbnail || (localMatch.infobox && localMatch.infobox.mapImage) || '').trim() : '';
+                  const finalImg = cloudImg || localImg || '';
+                  const cloudCap = String(ca.infoboxCaption || '').trim();
+                  const localCap = localMatch ? String(localMatch.infoboxCaption || '').trim() : '';
+                  const out = { ...ca };
+                  if (finalImg) {
+                    out.infoboxImage = out.infoboxImage || finalImg;
+                    out.image = out.image || finalImg;
+                    out.mapImage = out.mapImage || finalImg;
+                  }
+                  if (!cloudCap && localCap) out.infoboxCaption = localCap;
+                  return out;
+                });
+                const artMerged = migrateAndMergeArticles(mergedCloudArts);
                 db.articles = artMerged.list;
+                try {
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...cached, articles: artMerged.list }));
+                } catch (_) {}
               } else {
                 db[col] = rows;
               }
@@ -4650,10 +4672,10 @@ body.lg-scrolled .topbar {
     'togon-uls': ['Tuyuhun', 'Qinghai_Lake'],
     'khunnu-guren': ['Xiongnu'],
     'syanbi-guren': ['Xianbei'],
-    'toba-wei': ['Northern_Wei'],
+    'toba-wei': ['Northern_Wei', 'Yungang_Grottoes'],
     'jujany-khaant-uls': ['Rouran_Khaganate'],
     'turegiin-khaant-uls': ['First_Turkic_Khaganate'],
-    'avaryn-khaant-uls': ['Avar_Khaganate'],
+    'avaryn-khaant-uls': ['Pannonian_Avars'],
     'khazaryn-khaant-uls': ['Khazars'],
     'kidan-guren': ['Liao_dynasty'],
     'ikh-mongol-uls': ['Mongol_Empire'],
@@ -4685,14 +4707,44 @@ body.lg-scrolled .topbar {
     'sakha-yakut': 'Саха (Якут) улсын газар нутаг'
   };
   const articleWikiInFlight = new Set();
+  const articleWikiAttempted = new Set();
+  let articlePrefetchRunning = false;
+
+  function updateArticleCardThumbInDOM(slug, url, title, imgPos) {
+    if (!slug || !url) return;
+    const escSel = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(slug) : slug;
+    document.querySelectorAll(`[data-art-card-thumb="${escSel}"]`).forEach(el => {
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = title || '';
+      img.className = 'ma-card-thumb';
+      img.loading = 'lazy';
+      img.style.objectPosition = el.dataset.imgPos || imgPos || 'center 12%';
+      img.onerror = () => {
+        const fb = document.createElement('div');
+        fb.className = 'ma-card-thumb-fallback';
+        fb.setAttribute('aria-hidden', 'true');
+        fb.textContent = '📜';
+        img.replaceWith(fb);
+      };
+      el.replaceWith(img);
+    });
+  }
 
   async function resolveArticleInfoboxImage(article) {
-    if (!article || !article.slug) return;
-    const existingImg = String(article.infoboxImage || article.mapImage || article.image || '').trim();
-    if (existingImg) return;
+    if (!article || !article.slug) return '';
+    const existingImg = String(
+      article.infoboxImage || article.image || article.thumbnail || article.mapImage || (article.infobox && article.infobox.mapImage) || ''
+    ).trim();
+    if (existingImg) {
+      if (!article.infoboxImage) article.infoboxImage = existingImg;
+      if (!article.image) article.image = existingImg;
+      if (!article.mapImage) article.mapImage = existingImg;
+      return existingImg;
+    }
     const topics = ARTICLE_WIKI_MAP[article.slug];
-    if (!topics || !topics.length) return;
-    if (articleWikiInFlight.has(article.slug)) return;
+    if (!topics || !topics.length) return '';
+    if (articleWikiInFlight.has(article.slug)) return '';
     articleWikiInFlight.add(article.slug);
 
     try {
@@ -4711,19 +4763,23 @@ body.lg-scrolled .topbar {
           }
         } catch (_) {}
       }
-      if (!fetchedUrl) return;
+      if (!fetchedUrl) return '';
 
       const caption = (article.infoboxCaption && article.infoboxCaption.trim())
         || ARTICLE_WIKI_CAPTIONS[article.slug]
         || `${article.title} - газар нутаг`;
 
       article.infoboxImage = fetchedUrl;
+      article.image = fetchedUrl;
+      article.mapImage = fetchedUrl;
       article.infoboxCaption = caption;
 
       // Persist in db & localStorage
       const idx = db.articles.findIndex(a => a.id === article.id || a.slug === article.slug);
       if (idx >= 0) {
         db.articles[idx].infoboxImage = fetchedUrl;
+        db.articles[idx].image = fetchedUrl;
+        db.articles[idx].mapImage = fetchedUrl;
         db.articles[idx].infoboxCaption = caption;
       }
       try {
@@ -4736,6 +4792,8 @@ body.lg-scrolled .topbar {
           const fsMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
           await fsMod.setDoc(fsMod.doc(fb.store, 'articles', article.id), {
             infoboxImage: fetchedUrl,
+            image: fetchedUrl,
+            mapImage: fetchedUrl,
             infoboxCaption: caption
           }, { merge: true });
         } catch (_) {}
@@ -4752,8 +4810,32 @@ body.lg-scrolled .topbar {
             </div>`;
         }
       }
+      // Update any visible Home article card placeholder immediately
+      updateArticleCardThumbInDOM(article.slug, fetchedUrl, article.title, article.imagePosition || 'center 12%');
+      return fetchedUrl;
     } finally {
       articleWikiInFlight.delete(article.slug);
+    }
+  }
+
+  async function prefetchArticleThumbnails(articleList) {
+    if (articlePrefetchRunning || !Array.isArray(articleList) || !articleList.length) return;
+    const queue = articleList.filter(a =>
+      a && a.slug && ARTICLE_WIKI_MAP[a.slug] && !getArticleThumb(a) && !articleWikiAttempted.has(a.slug)
+    );
+    if (!queue.length) return;
+    articlePrefetchRunning = true;
+    try {
+      for (let i = 0; i < queue.length; i++) {
+        const art = queue[i];
+        articleWikiAttempted.add(art.slug);
+        await resolveArticleInfoboxImage(art);
+        if (i < queue.length - 1) {
+          await new Promise(r => setTimeout(r, 250));
+        }
+      }
+    } finally {
+      articlePrefetchRunning = false;
     }
   }
 
@@ -4776,6 +4858,9 @@ body.lg-scrolled .topbar {
     if (!a) return '';
     if (a.infoboxImage) return a.infoboxImage;
     if (a.image) return a.image;
+    if (a.thumbnail) return a.thumbnail;
+    if (a.mapImage) return a.mapImage;
+    if (a.infobox && a.infobox.mapImage) return a.infobox.mapImage;
     if (Array.isArray(a.gallery) && a.gallery.length) {
       const first = a.gallery[0];
       if (typeof first === 'string' && first) return first;
@@ -5321,7 +5406,7 @@ body.lg-scrolled .topbar {
               <button type="button" class="ma-card-bookmark ${saved ? 'saved' : ''}" data-bm-slug="${escHtml(a.slug)}" title="${saved ? 'Хадгалсан' : 'Хадгалах'}" aria-label="${saved ? 'Хадгалсан' : 'Хадгалах'}">${saved ? '★' : '☆'}</button>
               ${thumb
                 ? `<img src="${escHtml(thumb)}" alt="${escHtml(a.title)}" class="ma-card-thumb" style="object-position:${escHtml(imgPos)};" loading="lazy">`
-                : `<div class="ma-card-thumb-fallback" aria-hidden="true">📜</div>`}
+                : `<div class="ma-card-thumb-fallback" data-art-card-thumb="${escHtml(a.slug)}" data-img-pos="${escHtml(imgPos)}" aria-hidden="true">📜</div>`}
               <div class="ma-card-body">
                 <div class="ma-card-title">${escHtml(a.title)}</div>
                 <div class="ma-card-meta">
@@ -5384,6 +5469,7 @@ body.lg-scrolled .topbar {
           img.replaceWith(fb);
         };
       });
+      prefetchArticleThumbnails(db.articles);
       return;
     }
 
@@ -5471,7 +5557,7 @@ body.lg-scrolled .topbar {
                 <a href="#/article/${encodeURIComponent(r.slug)}" class="ma-card">
                   ${rThumb
                     ? `<img src="${escHtml(rThumb)}" alt="${escHtml(r.title)}" class="ma-card-thumb" style="object-position:${escHtml(rPos)};" loading="lazy">`
-                    : `<div class="ma-card-thumb-fallback" aria-hidden="true">📜</div>`}
+                    : `<div class="ma-card-thumb-fallback" data-art-card-thumb="${escHtml(r.slug)}" data-img-pos="${escHtml(rPos)}" aria-hidden="true">📜</div>`}
                   <div class="ma-card-body">
                     <div class="ma-card-title">${escHtml(r.title)}</div>
                     <div class="ma-card-meta">
