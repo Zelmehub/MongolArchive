@@ -2,7 +2,6 @@
 <html lang="mn">
 <head>
 <script>
-/* === FIREFOX STRICT PRIVACY / FIREBASE SHIM === */
 (function(){
   try {
     if (!window.performance) {
@@ -17,17 +16,13 @@
         }
       });
     } else if (typeof window.performance.getEntriesByType !== 'function') {
-      try {
-        window.performance.getEntriesByType = function(){ return []; };
-      } catch(e) {}
+      try { window.performance.getEntriesByType = function(){ return []; }; } catch(e){}
     }
-  } catch(e) {}
+  } catch(e){}
   if (typeof window.closeDrawers !== 'function') {
     window.closeDrawers = function(){
       var els = document.querySelectorAll('.open, .drawer-open');
-      for (var i = 0; i < els.length; i++) {
-        els[i].classList.remove('open', 'drawer-open');
-      }
+      for (var i = 0; i < els.length; i++) els[i].classList.remove('open', 'drawer-open');
     };
   }
 })();
@@ -3302,103 +3297,171 @@ GITHUB PAGES DEPLOYMENT:
       .footer { display: none !important; }
     }
 
-/* === NATIVE APPLE SYSTEM THEME (macOS + iOS) === */
+/* === MONGOLARCHIVE: UNIFIED APPLE DESIGN SYSTEM (macOS + iOS) === */
 :root {
-  --sys-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Noto Sans Mongolian", system-ui, sans-serif;
-  --sys-bg: #f2f2f7;
-  --sys-surface: #ffffff;
-  --sys-surface-2: #f9f9fb;
-  --sys-chrome: rgba(248, 248, 250, 0.80);
-  --sys-sidebar: rgba(242, 242, 247, 0.84);
-  --sys-label: #1c1c1e;
-  --sys-secondary: #636366;
-  --sys-tertiary: #8e8e93;
-  --sys-sep: rgba(60, 60, 67, 0.14);
-  --sys-fill: rgba(118, 118, 128, 0.12);
-  --sys-accent: #007aff;
-  --sys-accent-bg: rgba(0, 122, 255, 0.12);
-  --sys-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(60, 60, 67, 0.12);
-  --sys-shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.10), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  --ap-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Noto Sans Mongolian", system-ui, sans-serif;
+  --ap-bg: #f5f5f7;
+  --ap-surface: #ffffff;
+  --ap-surface-2: #fafafa;
+  --ap-chrome: rgba(255, 255, 255, 0.78);
+  --ap-label: #1d1d1f;
+  --ap-secondary: #6e6e73;
+  --ap-tertiary: #86868b;
+  --ap-sep: rgba(0, 0, 0, 0.09);
+  --ap-sep-strong: rgba(0, 0, 0, 0.14);
+  --ap-fill: rgba(120, 120, 128, 0.10);
+  --ap-fill-hover: rgba(120, 120, 128, 0.16);
+  --ap-accent: #0071e3;
+  --ap-accent-soft: rgba(0, 113, 227, 0.10);
+  --ap-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 16px rgba(0, 0, 0, 0.035), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --ap-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.04), 0 10px 26px rgba(0, 0, 0, 0.07), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  --ap-shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.09), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  --ap-radius: 16px;
 }
 
 [data-theme="dark"], body.dark, html.dark {
-  --sys-bg: #000000;
-  --sys-surface: #1c1c1e;
-  --sys-surface-2: #2c2c2e;
-  --sys-chrome: rgba(28, 28, 30, 0.80);
-  --sys-sidebar: rgba(22, 22, 24, 0.84);
-  --sys-label: #f2f2f7;
-  --sys-secondary: #aeaeb2;
-  --sys-tertiary: #8e8e93;
-  --sys-sep: rgba(84, 84, 88, 0.38);
-  --sys-fill: rgba(118, 118, 128, 0.24);
-  --sys-accent: #0a84ff;
-  --sys-accent-bg: rgba(10, 132, 255, 0.18);
-  --sys-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
-  --sys-shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+  --ap-bg: #000000;
+  --ap-surface: #1c1c1e;
+  --ap-surface-2: #242426;
+  --ap-chrome: rgba(28, 28, 30, 0.78);
+  --ap-label: #f5f5f7;
+  --ap-secondary: #a1a1a6;
+  --ap-tertiary: #8e8e93;
+  --ap-sep: rgba(255, 255, 255, 0.10);
+  --ap-sep-strong: rgba(255, 255, 255, 0.16);
+  --ap-fill: rgba(120, 120, 128, 0.24);
+  --ap-fill-hover: rgba(120, 120, 128, 0.34);
+  --ap-accent: #0a84ff;
+  --ap-accent-soft: rgba(10, 132, 255, 0.18);
+  --ap-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --ap-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.4), 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  --ap-shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
 }
 
+/* Skeleton-ийг бүрэн нуух */
+#ma-boot-loader {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Суурь цэвэрлэгээ + fixed эцэг эвдрэлгүй байх */
 html, body {
-  font-family: var(--sys-font) !important;
-  background: var(--sys-bg) !important;
+  font-family: var(--ap-font) !important;
+  background: var(--ap-bg) !important;
   background-image: none !important;
-  color: var(--sys-label) !important;
+  color: var(--ap-label) !important;
+  margin: 0 !important;
+  padding: 0 !important;
   height: auto !important;
   min-height: 100vh !important;
   -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  contain: none !important;
+  transform: none !important;
   animation: none !important;
 }
-
 body::before, body::after, .lg-aurora, .aurora-bg {
   display: none !important;
-  animation: none !important;
+}
+main, .main, #app, .app, .app-shell, .content-wrap {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  contain: none !important;
+  transform: none !important;
 }
 
+/* --- CHROME: Нэгдмэл 52px Apple Toolbar --- */
 .topbar {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
   right: 0 !important;
   height: 52px !important;
+  padding: 0 20px !important;
   margin: 0 !important;
-  border-radius: 0 !important;
-  padding: 0 14px !important;
-  background: var(--sys-chrome) !important;
+  display: flex !important;
+  align-items: center !important;
+  background: var(--ap-chrome) !important;
   backdrop-filter: saturate(180%) blur(28px) !important;
   -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
   border: none !important;
-  border-bottom: 0.5px solid var(--sys-sep) !important;
-  box-shadow: inset 0 -0.5px 0 var(--sys-sep) !important;
+  border-bottom: 0.5px solid var(--ap-sep-strong) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
   z-index: 1000 !important;
 }
 .topbar::before, .topbar::after { display: none !important; }
 
 .brand, .brand-name {
-  font-family: var(--sys-font) !important;
+  font-family: var(--ap-font) !important;
   font-weight: 600 !important;
+  font-size: 16px !important;
   letter-spacing: -0.02em !important;
-  color: var(--sys-label) !important;
+  color: var(--ap-label) !important;
 }
-.brand-mark { border-radius: 8px !important; }
+.brand-mark {
+  border-radius: 8px !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.12) !important;
+}
 
+/* Хайлт: алдаагүй, үсрэхгүй 32px Spotlight талбар */
+.search-wrap {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 32px !important;
+  overflow: visible !important;
+}
 .search-input, #global-search {
-  font-family: var(--sys-font) !important;
-  background: var(--sys-fill) !important;
-  color: var(--sys-label) !important;
-  border: none !important;
-  border-radius: 10px !important;
-  box-shadow: none !important;
-  padding: 6px 12px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  padding: 0 12px 0 32px !important;
+  margin: 0 !important;
+  font-family: var(--ap-font) !important;
   font-size: 13px !important;
+  color: var(--ap-label) !important;
+  background: var(--ap-fill) !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  transition: background 0.14s ease, border-color 0.14s ease !important;
 }
 .search-input:focus, #global-search:focus {
-  outline: none !important;
-  background: var(--sys-surface) !important;
-  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.28), 0 0 0 0.5px var(--sys-accent) !important;
+  background: var(--ap-surface) !important;
+  border-color: var(--ap-accent) !important;
+  box-shadow: 0 0 0 3px var(--ap-accent-soft) !important;
+}
+.search-wrap svg, .search-wrap .search-icon {
+  position: absolute !important;
+  left: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  pointer-events: none !important;
+}
+#search-results {
+  position: absolute !important;
+  top: calc(100% + 8px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  min-width: 280px !important;
+  max-height: 60vh !important;
+  overflow-y: auto !important;
+  background: var(--ap-surface) !important;
+  color: var(--ap-label) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.14), 0 0 0 0.5px var(--ap-sep-strong) !important;
+  z-index: 2500 !important;
 }
 
+/* Segmented Control Tabs */
 .nav-tabs {
-  background: var(--sys-fill) !important;
+  background: var(--ap-fill) !important;
   padding: 3px !important;
   border-radius: 9px !important;
   border: none !important;
@@ -3406,39 +3469,86 @@ body::before, body::after, .lg-aurora, .aurora-bg {
   gap: 2px !important;
 }
 .nav-tab {
-  font-family: var(--sys-font) !important;
-  font-size: 13px !important;
+  font-family: var(--ap-font) !important;
+  font-size: 12.5px !important;
   font-weight: 500 !important;
-  color: var(--sys-secondary) !important;
+  color: var(--ap-secondary) !important;
   background: transparent !important;
   border: none !important;
   border-radius: 7px !important;
   padding: 5px 12px !important;
   box-shadow: none !important;
-  transition: background 0.18s cubic-bezier(0.32, 0.72, 0, 1), color 0.15s ease, transform 0.1s ease !important;
+  white-space: nowrap !important;
+  transition: background 0.18s cubic-bezier(0.32, 0.72, 0, 1), color 0.14s ease, transform 0.1s ease !important;
 }
-.nav-tab:hover { color: var(--sys-label) !important; }
+.nav-tab:hover { color: var(--ap-label) !important; }
 .nav-tab.active {
-  background: var(--sys-surface) !important;
-  color: var(--sys-label) !important;
+  background: var(--ap-surface) !important;
+  color: var(--ap-label) !important;
   font-weight: 600 !important;
-  box-shadow: var(--sys-shadow-thumb) !important;
+  box-shadow: var(--ap-shadow-thumb) !important;
 }
-.nav-tab:active, .hamburger:active, .theme-toggle:active, button:active {
-  transform: scale(0.96) !important;
-}
+.nav-tab:active, button:active { transform: scale(0.96) !important; }
 
-.hamburger, .theme-toggle, .topbar button, .lang-toggle-wrap select {
-  font-family: var(--sys-font) !important;
+/* Товчнууд & Auth: нэг жигд 32px */
+.auth-area, #auth-area {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+.auth-area button, #auth-area button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 32px !important;
+  min-width: 94px !important;
+  padding: 0 12px !important;
+  font-family: var(--ap-font) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
   border-radius: 8px !important;
   border: none !important;
   box-shadow: none !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: background 0.14s ease, opacity 0.14s ease, transform 0.1s ease !important;
 }
-.hamburger:hover, .theme-toggle:hover { background: var(--sys-fill) !important; }
+.auth-area button:first-child, #auth-area button:first-child {
+  background: var(--ap-fill) !important;
+  color: var(--ap-label) !important;
+}
+.auth-area button:first-child:hover, #auth-area button:first-child:hover {
+  background: var(--ap-fill-hover) !important;
+}
+.auth-area button:last-child, #auth-area button:last-child {
+  background: var(--ap-accent) !important;
+  color: #ffffff !important;
+}
+.auth-area button:last-child:hover, #auth-area button:last-child:hover {
+  opacity: 0.90 !important;
+}
+.auth-area button:only-child, #auth-area button:only-child {
+  background: var(--ap-fill) !important;
+  color: var(--ap-label) !important;
+  min-width: auto !important;
+}
 
+.hamburger, .theme-toggle, .lang-toggle-wrap select {
+  height: 32px !important;
+  background: var(--ap-fill) !important;
+  color: var(--ap-label) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-family: var(--ap-font) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+}
+.lang-toggle-wrap select { padding: 0 10px !important; }
 .status-pills .pill, #pill-engine, #pill-storage {
-  background: var(--sys-fill) !important;
-  color: var(--sys-secondary) !important;
+  background: var(--ap-fill) !important;
+  color: var(--ap-secondary) !important;
   border: none !important;
   border-radius: 999px !important;
   font-size: 11px !important;
@@ -3446,744 +3556,19 @@ body::before, body::after, .lg-aurora, .aurora-bg {
   box-shadow: none !important;
 }
 
-#view-encyclopedia, .wiki-layout {
-  padding-top: 64px !important;
-  background: transparent !important;
-}
-
-.wiki-sidebar {
-  background: var(--sys-sidebar) !important;
-  backdrop-filter: saturate(180%) blur(28px) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
-  border: none !important;
-  border-right: 0.5px solid var(--sys-sep) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  top: 52px !important;
-}
-.sidebar-title {
-  font-family: var(--sys-font) !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  text-transform: none !important;
-  letter-spacing: 0 !important;
-  color: var(--sys-tertiary) !important;
-  padding: 12px 10px 4px !important;
-  border: none !important;
-}
-.sidebar-link {
-  font-family: var(--sys-font) !important;
-  font-size: 13px !important;
-  color: var(--sys-label) !important;
-  border-radius: 7px !important;
-  padding: 6px 10px !important;
-  margin: 1px 0 !important;
-  border: none !important;
-  background: transparent !important;
-}
-.sidebar-link:hover { background: var(--sys-fill) !important; }
-.sidebar-link.active {
-  background: var(--sys-accent-bg) !important;
-  color: var(--sys-accent) !important;
-  font-weight: 600 !important;
-}
-
-.wiki-content, .article-card {
-  background: var(--sys-surface) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: none !important;
-  border-radius: 14px !important;
-  box-shadow: var(--sys-shadow-card) !important;
-  color: var(--sys-label) !important;
-  padding: 28px 32px !important;
-}
-.article-header {
-  border-bottom: 0.5px solid var(--sys-sep) !important;
-  padding-bottom: 14px !important;
-  margin-bottom: 20px !important;
-}
-.article-title {
-  font-family: var(--sys-font) !important;
-  font-size: 30px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.025em !important;
-  line-height: 1.18 !important;
-  color: var(--sys-label) !important;
-  border: none !important;
-}
-.article-body {
-  font-family: var(--sys-font) !important;
-  font-size: 16px !important;
-  line-height: 1.62 !important;
-  color: var(--sys-label) !important;
-}
-.article-body h2, .article-body h3 {
-  font-family: var(--sys-font) !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.015em !important;
-  color: var(--sys-label) !important;
-  border-bottom: 0.5px solid var(--sys-sep) !important;
-  padding-bottom: 6px !important;
-}
-.article-body a, a.wiki-link { color: var(--sys-accent) !important; text-decoration: none !important; }
-.article-body a:hover, a.wiki-link:hover { text-decoration: underline !important; }
-
-.wiki-infobox {
-  background: var(--sys-surface) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: none !important;
-  border-radius: 14px !important;
-  box-shadow: var(--sys-shadow-card) !important;
-  overflow: hidden !important;
-  top: 64px !important;
-}
-.infobox-header {
-  background: var(--sys-surface-2) !important;
-  color: var(--sys-label) !important;
-  font-size: 14px !important;
-  font-weight: 600 !important;
-  border-bottom: 0.5px solid var(--sys-sep) !important;
-  padding: 10px 14px !important;
-}
-.infobox-table { border-collapse: collapse !important; width: 100% !important; }
-.infobox-table tr { border-bottom: 0.5px solid var(--sys-sep) !important; }
-.infobox-table tr:last-child { border-bottom: none !important; }
-.infobox-table th { font-size: 12px !important; font-weight: 500 !important; color: var(--sys-secondary) !important; background: transparent !important; padding: 8px 12px !important; }
-.infobox-table td { font-size: 13px !important; color: var(--sys-label) !important; background: transparent !important; padding: 8px 12px !important; }
-
-.ma-card, .references-box {
-  background: var(--sys-surface) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: none !important;
-  border-radius: 12px !important;
-  box-shadow: var(--sys-shadow-card) !important;
-}
-.ma-card-title { font-weight: 600 !important; color: var(--sys-label) !important; }
-.ma-card-meta { color: var(--sys-secondary) !important; }
-
-.modal {
-  background: var(--sys-surface) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: none !important;
-  border-radius: 16px !important;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22), 0 0 0 0.5px var(--sys-sep) !important;
-  color: var(--sys-label) !important;
-}
-
-@media (max-width: 768px) {
-  .topbar { height: 50px !important; padding: 0 10px !important; }
-  #view-encyclopedia, .wiki-layout { padding-top: 56px !important; padding-bottom: 76px !important; }
-  .wiki-content, .article-card { border-radius: 12px !important; padding: 18px 16px !important; margin: 0 8px !important; }
-  .article-title { font-size: 24px !important; }
-  .wiki-infobox { margin: 12px 8px !important; border-radius: 12px !important; }
-  .nav-tabs { min-height: 44px !important; }
-  .nav-tab { min-height: 36px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }
-}
-
-@supports not (backdrop-filter: blur(1px)) {
-  .topbar, .wiki-sidebar { background: var(--sys-surface) !important; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .topbar, .wiki-sidebar { background: var(--sys-surface) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-}
-/* === END NATIVE APPLE SYSTEM THEME === */
-
-/* === SYMMETRICAL 3-COLUMN APPLE LAYOUT === */
-@media (min-width: 1025px) {
-  #view-encyclopedia, .wiki-layout {
-    padding: 64px 0 32px 0 !important;
-    max-width: none !important;
-    margin: 0 !important;
-    position: relative !important;
-  }
-
-  .wiki-sidebar,
-  .wiki-infobox {
-    position: fixed !important;
-    top: 64px !important;
-    bottom: 16px !important;
-    width: 272px !important;
-    max-height: calc(100vh - 80px) !important;
-    height: auto !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    border-radius: 14px !important;
-    border: none !important;
-    background: var(--sys-surface) !important;
-    box-shadow: var(--sys-shadow-card) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-    z-index: 40 !important;
-    scrollbar-width: thin;
-  }
-
-  .wiki-sidebar {
-    left: 16px !important;
-    right: auto !important;
-    padding: 12px 10px 16px !important;
-  }
-
-  .wiki-infobox {
-    right: 16px !important;
-    left: auto !important;
-    padding: 0 0 12px 0 !important;
-  }
-
-  .wiki-content,
-  .article-card {
-    margin: 0 304px !important;
-    width: auto !important;
-    max-width: none !important;
-    min-height: calc(100vh - 80px) !important;
-    border-radius: 14px !important;
-    padding: 28px 34px !important;
-    box-sizing: border-box !important;
-  }
-
-  /* Нийтлэл доторх гарчиг, баруун зүүн цэвэр хэмнэл */
-  .wiki-sidebar::-webkit-scrollbar,
-  .wiki-infobox::-webkit-scrollbar {
-    width: 6px;
-  }
-  .wiki-sidebar::-webkit-scrollbar-thumb,
-  .wiki-infobox::-webkit-scrollbar-thumb {
-    background: var(--sys-fill);
-    border-radius: 999px;
-  }
-}
-
-/* Жижиг зөөврийн компьютер (1025px–1240px) дээр адил тэгш хэмтэй нарийсгах */
-@media (min-width: 1025px) and (max-width: 1240px) {
-  .wiki-sidebar,
-  .wiki-infobox {
-    width: 232px !important;
-  }
-  .wiki-content,
-  .article-card {
-    margin: 0 264px !important;
-    padding: 24px 26px !important;
-  }
-}
-/* === END SYMMETRICAL 3-COLUMN APPLE LAYOUT === */
-
-/* === ALIGN 3 COLUMNS ON SAME TOP LINE === */
-@media (min-width: 1025px) {
-  #view-encyclopedia {
-    padding: 64px 0 32px 0 !important;
-    margin: 0 !important;
-  }
-  .wiki-layout {
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-  .wiki-content,
-  .article-card {
-    margin-top: 0 !important;
-  }
-  .wiki-sidebar,
-  .wiki-infobox {
-    top: 64px !important;
-  }
-}
-/* === END ALIGN 3 COLUMNS === */
-
-/* === ALIGN 3 COLUMNS ON SAME TOP LINE === */
-@media (min-width: 1025px) {
-  #view-encyclopedia {
-    padding: 64px 0 32px 0 !important;
-    margin: 0 !important;
-  }
-  .wiki-layout {
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-  .wiki-content,
-  .article-card {
-    margin-top: 0 !important;
-  }
-  .wiki-sidebar,
-  .wiki-infobox {
-    top: 64px !important;
-  }
-}
-/* === END ALIGN 3 COLUMNS === */
-
-/* === EXACT 1-LINE TOP ALIGNMENT (FIX DOUBLE PADDING) === */
-@media (min-width: 1025px) {
-  html,
-  body,
-  main,
-  .main,
-  #app,
-  .app,
-  .app-shell,
-  .content-wrap {
-    padding-top: 0 !important;
-    margin-top: 0 !important;
-  }
-
-  #view-encyclopedia {
-    padding: 64px 0 32px 0 !important;
-    margin: 0 !important;
-  }
-
-  .wiki-layout {
-    padding: 0 !important;
-    margin: 0 !important;
-    position: relative !important;
-  }
-
-  .wiki-content,
-  .article-card {
-    margin: 0 304px !important;
-    position: relative !important;
-    top: 0 !important;
-  }
-
-  .wiki-sidebar,
-  .wiki-infobox {
-    top: 64px !important;
-    margin-top: 0 !important;
-  }
-}
-@media (min-width: 1025px) and (max-width: 1240px) {
-  .wiki-content,
-  .article-card {
-    margin: 0 264px !important;
-  }
-}
-/* === END EXACT 1-LINE TOP ALIGNMENT === */
-
-/* === FOOTER INSIDE ARTICLE & ALIGNED BOTTOM LINE === */
-.ma-inner-footer {
-  margin-top: 32px !important;
-  padding: 16px 0 4px 0 !important;
-  border-top: 0.5px solid var(--sys-sep) !important;
-  text-align: center !important;
-  font-size: 12px !important;
-  color: var(--sys-tertiary) !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  width: 100% !important;
-}
-
-@media (min-width: 1025px) {
-  #view-encyclopedia {
-    padding: 64px 0 16px 0 !important;
-  }
-  .wiki-content,
-  .article-card {
-    display: flex !important;
-    flex-direction: column !important;
-    min-height: calc(100vh - 80px) !important;
-    padding-bottom: 20px !important;
-  }
-  .ma-inner-footer {
-    margin-top: auto !important;
-    padding-top: 20px !important;
-  }
-  .wiki-sidebar,
-  .wiki-infobox {
-    top: 64px !important;
-    bottom: 16px !important;
-  }
-}
-/* === END FOOTER INSIDE ARTICLE === */
-
-/* === FOOTER INSIDE ARTICLE & ALIGNED BOTTOM LINE === */
-.ma-inner-footer {
-  margin-top: 32px !important;
-  padding: 16px 0 4px 0 !important;
-  border-top: 0.5px solid var(--sys-sep) !important;
-  text-align: center !important;
-  font-size: 12px !important;
-  color: var(--sys-tertiary) !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  width: 100% !important;
-}
-
-@media (min-width: 1025px) {
-  #view-encyclopedia {
-    padding: 64px 0 16px 0 !important;
-  }
-  .wiki-content,
-  .article-card {
-    display: flex !important;
-    flex-direction: column !important;
-    min-height: calc(100vh - 80px) !important;
-    padding-bottom: 20px !important;
-  }
-  .ma-inner-footer {
-    margin-top: auto !important;
-    padding-top: 20px !important;
-  }
-  .wiki-sidebar,
-  .wiki-infobox {
-    top: 64px !important;
-    bottom: 16px !important;
-  }
-}
-/* === END FOOTER INSIDE ARTICLE === */
-
-/* === UNIFORM AUTH BUTTONS & GLITCH-FREE SEARCH === */
-.topbar {
-  display: flex !important;
-  align-items: center !important;
-  overflow: visible !important;
-  z-index: 1000 !important;
-}
-
-/* Нэвтрэх / Бүртгүүлэх товч яг ижил өндөр, фонт, булан, зай */
-.auth-area,
-#auth-area {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  flex-shrink: 0 !important;
-}
-
-.auth-area button,
-#auth-area button,
-.auth-area a,
-#auth-area a {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  height: 32px !important;
-  min-width: 96px !important;
-  padding: 0 12px !important;
-  font-family: var(--sys-font) !important;
-  font-size: 12.5px !important;
-  font-weight: 500 !important;
-  line-height: 1 !important;
-  white-space: nowrap !important;
-  border-radius: 8px !important;
-  border: 0.5px solid transparent !important;
-  box-sizing: border-box !important;
-  box-shadow: none !important;
-  text-decoration: none !important;
-  cursor: pointer !important;
-  flex-shrink: 0 !important;
-  transition: background 0.14s ease, opacity 0.14s ease, transform 0.1s ease !important;
-}
-
-.auth-area button:first-child,
-#auth-area button:first-child {
-  background: var(--sys-fill) !important;
-  color: var(--sys-label) !important;
-}
-.auth-area button:first-child:hover,
-#auth-area button:first-child:hover {
-  background: rgba(118, 118, 128, 0.20) !important;
-}
-
-.auth-area button:last-child,
-#auth-area button:last-child {
-  background: var(--sys-accent) !important;
-  color: #ffffff !important;
-}
-.auth-area button:last-child:hover,
-#auth-area button:last-child:hover {
-  opacity: 0.90 !important;
-}
-
-/* Хэрэв ганцхан товч (жишээ нь Гарах / Admin) байвал цэвэрхэн саарал болгох */
-.auth-area button:only-child,
-#auth-area button:only-child {
-  background: var(--sys-fill) !important;
-  color: var(--sys-label) !important;
-  min-width: auto !important;
-}
-
-/* Хайлтын талбар: border солихгүй, үсрэхгүй, цэвэрхэн 32px */
-.search-wrap {
-  position: relative !important;
-  display: flex !important;
-  align-items: center !important;
-  overflow: visible !important;
-  height: 32px !important;
-  box-sizing: border-box !important;
-}
-
-.search-input,
-#global-search {
-  height: 32px !important;
-  line-height: 32px !important;
-  padding: 0 12px 0 32px !important;
+/* --- VIEW SWITCHING (display-г JS өөрөө удирдана) --- */
+#view-encyclopedia {
+  padding: 68px 0 20px 0 !important;
   margin: 0 !important;
-  font-family: var(--sys-font) !important;
-  font-size: 13px !important;
-  font-weight: 400 !important;
-  color: var(--sys-label) !important;
-  background: var(--sys-fill) !important;
-  border: 1px solid transparent !important;
-  border-radius: 9px !important;
-  box-shadow: none !important;
-  box-sizing: border-box !important;
-  outline: none !important;
-  transition: background 0.14s ease, border-color 0.14s ease !important;
-}
-
-.search-input:focus,
-#global-search:focus {
-  background: var(--sys-surface) !important;
-  border-color: var(--sys-accent) !important;
-  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.22) !important;
-}
-
-/* Хайлтын icon голд нь яг тэгш */
-.search-wrap svg,
-.search-wrap .search-icon {
-  position: absolute !important;
-  left: 10px !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-  pointer-events: none !important;
-}
-
-/* Хайлтын үр дүн popover: бүх зүйлийн дээр цул цагаан/хар */
-#search-results {
-  position: absolute !important;
-  top: calc(100% + 6px) !important;
-  left: 0 !important;
-  right: 0 !important;
-  min-width: 260px !important;
-  max-height: 60vh !important;
-  overflow-y: auto !important;
-  background: var(--sys-surface) !important;
-  color: var(--sys-label) !important;
-  border: none !important;
-  border-radius: 12px !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16), 0 0 0 0.5px var(--sys-sep) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  z-index: 2500 !important;
-  box-sizing: border-box !important;
-}
-/* === END UNIFORM AUTH BUTTONS & GLITCH-FREE SEARCH === */
-
-/* === MATCHED NATIVE APPLE 3-COLUMN SKELETON === */
-#ma-boot-loader {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 9999 !important;
-  background: var(--sys-bg) !important;
-  background-image: none !important;
-  padding: 64px 16px 16px 16px !important;
-  display: flex !important;
-  gap: 16px !important;
-  box-sizing: border-box !important;
-  overflow: hidden !important;
-  transition: opacity 0.22s ease !important;
-}
-
-#ma-boot-loader::before {
-  content: "" !important;
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: 52px !important;
-  background: var(--sys-chrome) !important;
-  backdrop-filter: saturate(180%) blur(28px) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
-  border-bottom: 0.5px solid var(--sys-sep) !important;
-  z-index: 10000 !important;
-}
-
-#ma-boot-loader .ma-sk-topbar,
-#ma-boot-loader .sk-topbar {
-  display: none !important;
-}
-
-#ma-boot-loader .ma-sk-grid,
-#ma-boot-loader .sk-grid,
-#ma-boot-loader > div {
   background: transparent !important;
-  box-shadow: none !important;
-  border: none !important;
 }
-
-@media (min-width: 1025px) {
-  #ma-boot-loader .ma-sk-side,
-  #ma-boot-loader .ma-sk-info,
-  #ma-boot-loader .sk-sidebar,
-  #ma-boot-loader .sk-infobox {
-    position: fixed !important;
-    top: 64px !important;
-    bottom: 16px !important;
-    width: 272px !important;
-    border-radius: 14px !important;
-    background: var(--sys-surface) !important;
-    box-shadow: var(--sys-shadow-card) !important;
-    padding: 16px !important;
-    box-sizing: border-box !important;
-  }
-  #ma-boot-loader .ma-sk-side,
-  #ma-boot-loader .sk-sidebar {
-    left: 16px !important;
-    right: auto !important;
-  }
-  #ma-boot-loader .ma-sk-info,
-  #ma-boot-loader .sk-infobox {
-    right: 16px !important;
-    left: auto !important;
-  }
-  #ma-boot-loader .ma-sk-main,
-  #ma-boot-loader .sk-content {
-    position: fixed !important;
-    top: 64px !important;
-    bottom: 16px !important;
-    left: 304px !important;
-    right: 304px !important;
-    border-radius: 14px !important;
-    background: var(--sys-surface) !important;
-    box-shadow: var(--sys-shadow-card) !important;
-    padding: 28px 34px !important;
-    box-sizing: border-box !important;
-  }
-}
-
-/* Shimmer мөрүүд: Apple саарал зөөлөн долгион */
-#ma-boot-loader .ma-sk-line,
-#ma-boot-loader .sk-line,
-#ma-boot-loader .ma-sk-block,
-#ma-boot-loader .sk-block {
-  background: linear-gradient(90deg, var(--sys-fill) 25%, var(--sys-surface-2) 50%, var(--sys-fill) 75%) !important;
-  background-size: 200% 100% !important;
-  animation: maSysShimmer 1.3s ease-in-out infinite !important;
-  border-radius: 7px !important;
-}
-
-@keyframes maSysShimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-@media (max-width: 768px) {
-  #ma-boot-loader {
-    padding: 56px 8px 76px 8px !important;
-  }
-  #ma-boot-loader::before {
-    height: 50px !important;
-  }
-  #ma-boot-loader .ma-sk-side,
-  #ma-boot-loader .ma-sk-info,
-  #ma-boot-loader .sk-sidebar,
-  #ma-boot-loader .sk-infobox {
-    display: none !important;
-  }
-  #ma-boot-loader .ma-sk-main,
-  #ma-boot-loader .sk-content {
-    width: 100% !important;
-    height: 100% !important;
-    border-radius: 12px !important;
-    background: var(--sys-surface) !important;
-    box-shadow: var(--sys-shadow-card) !important;
-    padding: 18px 16px !important;
-    box-sizing: border-box !important;
-  }
-}
-/* === END MATCHED SKELETON === */
-
-/* === FIX TAB SWITCHING (LET JS HIDE/SHOW VIEWS) === */
 #view-encyclopedia[hidden],
 #view-encyclopedia[style*="display: none"],
 #view-encyclopedia[style*="display:none"] {
   display: none !important;
 }
-/* === END FIX TAB SWITCHING === */
 
-/* === LOCK FIXED SIDEBARS TO VIEWPORT + SOFT TABLE BORDERS === */
-@media (min-width: 1025px) {
-  html,
-  body,
-  main,
-  #app,
-  #view-encyclopedia,
-  .wiki-layout {
-    contain: none !important;
-    transform: none !important;
-    filter: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    perspective: none !important;
-    will-change: auto !important;
-    overflow-x: visible !important;
-  }
-
-  .wiki-sidebar,
-  .wiki-infobox {
-    position: fixed !important;
-    top: 64px !important;
-    bottom: 16px !important;
-    max-height: calc(100vh - 80px) !important;
-    height: auto !important;
-    overflow-y: auto !important;
-    z-index: 40 !important;
-  }
-  .wiki-sidebar {
-    left: 16px !important;
-    right: auto !important;
-    width: 272px !important;
-  }
-  .wiki-infobox {
-    right: 16px !important;
-    left: auto !important;
-    width: 272px !important;
-  }
-}
-
-@media (min-width: 1025px) and (max-width: 1240px) {
-  .wiki-sidebar,
-  .wiki-infobox {
-    width: 232px !important;
-  }
-}
-
-/* Нийтлэл доторх хүснэгтийг Apple цэвэрхэн hairline болгох */
-.article-body table {
-  width: 100% !important;
-  border-collapse: separate !important;
-  border-spacing: 0 !important;
-  border: 0.5px solid var(--sys-sep) !important;
-  border-radius: 10px !important;
-  overflow: hidden !important;
-  margin: 16px 0 !important;
-}
-.article-body th,
-.article-body td {
-  border: none !important;
-  border-bottom: 0.5px solid var(--sys-sep) !important;
-  padding: 10px 14px !important;
-  text-align: left !important;
-}
-.article-body th {
-  background: var(--sys-surface-2) !important;
-  color: var(--sys-label) !important;
-  font-weight: 600 !important;
-  font-size: 13px !important;
-}
-.article-body th + th,
-.article-body td + td {
-  border-left: 0.5px solid var(--sys-sep) !important;
-}
-.article-body tr:last-child td {
-  border-bottom: none !important;
-}
-/* === END LOCK FIXED SIDEBARS === */
-
-/* === FIX DOUBLE-SQUISHED CENTER ARTICLE === */
+/* --- DESKTOP: ЯГ ТЭГШ ХЭМТЭЙ 3 БАГАНА (68px дээр, 20px доор, 20px зай) --- */
 @media (min-width: 1025px) {
   .wiki-layout {
     display: block !important;
@@ -4192,814 +3577,39 @@ body::before, body::after, .lg-aurora, .aurora-bg {
     max-width: none !important;
     padding: 0 !important;
     margin: 0 !important;
-    gap: 0 !important;
-  }
-
-  .wiki-content,
-  .article-card {
-    display: flex !important;
-    flex-direction: column !important;
-    width: calc(100% - 608px) !important;
-    max-width: none !important;
-    margin: 0 304px !important;
-    box-sizing: border-box !important;
-  }
-
-  .wiki-sidebar {
-    position: fixed !important;
-    left: 16px !important;
-    right: auto !important;
-    top: 64px !important;
-    bottom: 16px !important;
-    width: 272px !important;
-  }
-
-  .wiki-infobox {
-    position: fixed !important;
-    right: 16px !important;
-    left: auto !important;
-    top: 64px !important;
-    bottom: 16px !important;
-    width: 272px !important;
-  }
-}
-
-@media (min-width: 1025px) and (max-width: 1240px) {
-  .wiki-content,
-  .article-card {
-    width: calc(100% - 528px) !important;
-    margin: 0 264px !important;
-  }
-  .wiki-sidebar,
-  .wiki-infobox {
-    width: 232px !important;
-  }
-}
-/* === END FIX DOUBLE-SQUISHED CENTER ARTICLE === */
-
-/* === FINAL APPLE DESIGN POLISH & INFOBOX VISIBILITY === */
-/* Infobox нуугдсан үед (Нийтлэлийн жагсаалт) үнэхээр нуугдах */
-.wiki-infobox[hidden],
-.wiki-infobox:empty,
-.wiki-infobox[style*="display: none"],
-.wiki-infobox[style*="display:none"] {
-  display: none !important;
-}
-
-@media (min-width: 1025px) {
-  /* Infobox нуугдсан бол голын карт баруун тийш жигд тэлж хоосон зай гаргахгүй */
-  .wiki-layout:has(.wiki-infobox[style*="display: none"]) .wiki-content,
-  .wiki-layout:has(.wiki-infobox[style*="display:none"]) .wiki-content,
-  .wiki-layout:has(.wiki-infobox:empty) .wiki-content,
-  .wiki-layout:has(.wiki-infobox[hidden]) .wiki-content {
-    width: calc(100% - 320px) !important;
-    margin-left: 304px !important;
-    margin-right: 16px !important;
-  }
-}
-
-/* Нийтлэлийн жагсаалтын картууд: ижил өндөр, цэвэрхэн Apple байрлал */
-.ma-card-grid {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)) !important;
-  gap: 12px !important;
-  margin-top: 16px !important;
-}
-
-.ma-card {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  min-height: 112px !important;
-  padding: 16px 18px !important;
-  background: var(--sys-surface-2) !important;
-  border-radius: 12px !important;
-  border: none !important;
-  box-shadow: 0 0 0 0.5px var(--sys-sep) !important;
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background 0.16s ease !important;
-  cursor: pointer !important;
-  box-sizing: border-box !important;
-}
-.ma-card:hover {
-  background: var(--sys-surface) !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08), 0 0 0 0.5px var(--sys-sep) !important;
-}
-.ma-card:active {
-  transform: scale(0.985) !important;
-}
-
-.ma-card-title {
-  font-size: 15px !important;
-  font-weight: 600 !important;
-  line-height: 1.32 !important;
-  letter-spacing: -0.015em !important;
-  color: var(--sys-label) !important;
-  margin-bottom: 12px !important;
-}
-
-.ma-card-meta {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  gap: 6px !important;
-  margin-top: auto !important;
-}
-
-/* Өнгийг хязгаарлах (Apple HIG: зөөлөн саарал + ганц accent цэнхэр) */
-.ma-card .badge,
-.ma-card .era-badge,
-.ma-card-meta span:first-child {
-  background: var(--sys-fill) !important;
-  color: var(--sys-secondary) !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
-  padding: 3px 8px !important;
-  border-radius: 6px !important;
-  line-height: 1.3 !important;
-}
-.ma-card-meta span:last-child {
-  background: var(--sys-accent-bg) !important;
-  color: var(--sys-accent) !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  padding: 3px 8px !important;
-  border-radius: 6px !important;
-  line-height: 1.3 !important;
-}
-
-/* Infobox доторх газрын зураг/зургийн буланг зөөллөж дугуйлах */
-.infobox-img-wrap {
-  padding: 8px 12px !important;
-}
-.infobox-img-wrap img {
-  border-radius: 10px !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
-}
-.infobox-symbols img {
-  border-radius: 4px !important;
-}
-
-/* Topbar баруун талын бүх товч/сонголт нэг жигд 32px өндөр */
-.theme-toggle,
-.lang-toggle-wrap select {
-  height: 32px !important;
-  box-sizing: border-box !important;
-  display: inline-flex !important;
-  align-items: center !important;
-}
-.lang-toggle-wrap select {
-  background: var(--sys-fill) !important;
-  color: var(--sys-label) !important;
-  padding: 0 10px !important;
-  font-size: 12.5px !important;
-  font-weight: 500 !important;
-}
-
-/* Нийтлэлийн жагсаалтын гарчиг */
-.ma-list-title {
-  font-size: 26px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.025em !important;
-  margin-bottom: 4px !important;
-  color: var(--sys-label) !important;
-}
-/* === END FINAL APPLE DESIGN POLISH === */
-
-/* === EXACT APPLE 3-COLUMN SKELETON (.ma-boot-card / .ma-skel-bar) === */
-#ma-boot-loader {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 9999 !important;
-  background: var(--sys-bg) !important;
-  background-image: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  display: block !important;
-  overflow: hidden !important;
-}
-
-#ma-boot-loader::before {
-  content: "" !important;
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: 52px !important;
-  background: var(--sys-chrome) !important;
-  backdrop-filter: saturate(180%) blur(28px) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
-  border-bottom: 0.5px solid var(--sys-sep) !important;
-  z-index: 10000 !important;
-}
-
-#ma-boot-loader > div {
-  position: fixed !important;
-  top: 64px !important;
-  bottom: 16px !important;
-  left: 16px !important;
-  right: 16px !important;
-  display: grid !important;
-  grid-template-columns: 272px minmax(0, 1fr) 272px !important;
-  gap: 16px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  max-width: none !important;
-  width: auto !important;
-  height: auto !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  border: none !important;
-  box-sizing: border-box !important;
-}
-
-#ma-boot-loader .ma-boot-card {
-  position: relative !important;
-  top: auto !important;
-  bottom: auto !important;
-  left: auto !important;
-  right: auto !important;
-  width: 100% !important;
-  height: 100% !important;
-  margin: 0 !important;
-  padding: 20px 18px !important;
-  border-radius: 14px !important;
-  border: none !important;
-  background: var(--sys-surface) !important;
-  box-shadow: var(--sys-shadow-card) !important;
-  box-sizing: border-box !important;
-  overflow: hidden !important;
-}
-
-#ma-boot-loader .ma-boot-card:nth-child(2) {
-  padding: 28px 34px !important;
-}
-
-#ma-boot-loader .ma-skel-bar {
-  background: linear-gradient(90deg, var(--sys-fill) 25%, var(--sys-surface-2) 50%, var(--sys-fill) 75%) !important;
-  background-size: 200% 100% !important;
-  animation: maSysShimmer 1.25s ease-in-out infinite !important;
-  border-radius: 7px !important;
-  box-shadow: none !important;
-  border: none !important;
-}
-
-#ma-boot-loader .ma-skel-title {
-  height: 30px !important;
-  border-radius: 8px !important;
-  margin-bottom: 14px !important;
-}
-
-#ma-boot-loader .ma-skel-sub {
-  height: 20px !important;
-  width: 48% !important;
-  margin: 22px 0 12px !important;
-}
-
-#ma-boot-loader .ma-skel-pills {
-  display: flex !important;
-  gap: 8px !important;
-  margin-bottom: 20px !important;
-}
-
-#ma-boot-loader .ma-skel-pill {
-  height: 22px !important;
-  border-radius: 6px !important;
-}
-
-@media (min-width: 1025px) and (max-width: 1240px) {
-  #ma-boot-loader > div {
-    grid-template-columns: 232px minmax(0, 1fr) 232px !important;
-  }
-}
-
-@media (max-width: 1024px) {
-  #ma-boot-loader > div {
-    top: 56px !important;
-    bottom: 76px !important;
-    left: 8px !important;
-    right: 8px !important;
-    grid-template-columns: 1fr !important;
-  }
-  #ma-boot-loader .ma-boot-card:first-child,
-  #ma-boot-loader .ma-boot-card:last-child {
-    display: none !important;
-  }
-  #ma-boot-loader .ma-boot-card {
-    border-radius: 12px !important;
-    padding: 18px 16px !important;
-  }
-  #ma-boot-loader::before {
-    height: 50px !important;
-  }
-}
-/* === END EXACT APPLE 3-COLUMN SKELETON === */
-
-/* === NATIVE APPLE STYLE: TIMELINE + MAP + CHAT === */
-/* Бүх tab-ийг 52px topbar-ын доор яг тэгш эхлүүлэх (display-г огт дарахгүй!) */
-#view-timeline,
-#view-map,
-#view-community,
-#view-chat {
-  padding: 64px 16px 20px 16px !important;
-  background: var(--sys-bg) !important;
-  box-sizing: border-box !important;
-}
-
-/* ---------------- 1. TIMELINE ---------------- */
-.timeline-container,
-.timeline-wrap,
-#timeline-container,
-#timeline-list {
-  max-width: 1040px !important;
-  margin: 0 auto !important;
-}
-
-.timeline-card,
-.timeline-item,
-.tl-item,
-.tl-card {
-  background: var(--sys-surface) !important;
-  color: var(--sys-label) !important;
-  border: none !important;
-  border-radius: 14px !important;
-  box-shadow: var(--sys-shadow-card) !important;
-  padding: 16px 20px !important;
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease !important;
-}
-.timeline-card:hover,
-.timeline-item:hover,
-.tl-item:hover,
-.tl-card:hover {
-  transform: translateY(-2px) !important;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08), 0 0 0 0.5px var(--sys-sep) !important;
-}
-
-.timeline-year,
-.tl-year,
-.timeline-date,
-.tl-date {
-  display: inline-flex !important;
-  align-items: center !important;
-  background: var(--sys-accent-bg) !important;
-  color: var(--sys-accent) !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  padding: 3px 9px !important;
-  border-radius: 6px !important;
-  border: none !important;
-}
-
-.timeline-dot,
-.tl-dot {
-  background: var(--sys-accent) !important;
-  border: 3px solid var(--sys-surface) !important;
-  box-shadow: 0 0 0 2px var(--sys-accent-bg) !important;
-}
-
-.timeline-line,
-.tl-line,
-#view-timeline .timeline::before {
-  background: var(--sys-sep) !important;
-}
-
-/* ---------------- 2. MAP (Apple Maps feel) ---------------- */
-#map,
-.map-container,
-.map-wrap,
-.leaflet-container {
-  border-radius: 14px !important;
-  overflow: hidden !important;
-  box-shadow: var(--sys-shadow-card) !important;
-  border: none !important;
-  font-family: var(--sys-font) !important;
-}
-
-.map-sidebar,
-.map-panel,
-.map-list,
-.map-controls {
-  background: var(--sys-surface) !important;
-  color: var(--sys-label) !important;
-  border: none !important;
-  border-radius: 14px !important;
-  box-shadow: var(--sys-shadow-card) !important;
-}
-
-/* Leaflet товчнууд: Apple Maps дугуй товч */
-.leaflet-control-zoom {
-  border: none !important;
-  border-radius: 10px !important;
-  overflow: hidden !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14), 0 0 0 0.5px var(--sys-sep) !important;
-}
-.leaflet-control-zoom a {
-  background: var(--sys-chrome) !important;
-  backdrop-filter: saturate(180%) blur(20px) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
-  color: var(--sys-label) !important;
-  border: none !important;
-  border-bottom: 0.5px solid var(--sys-sep) !important;
-  font-weight: 500 !important;
-  width: 34px !important;
-  height: 34px !important;
-  line-height: 34px !important;
-}
-.leaflet-control-zoom a:last-child {
-  border-bottom: none !important;
-}
-.leaflet-control-zoom a:hover {
-  background: var(--sys-surface) !important;
-  color: var(--sys-accent) !important;
-}
-
-/* Leaflet Popup: Apple Maps цул карт */
-.leaflet-popup-content-wrapper {
-  background: var(--sys-surface) !important;
-  color: var(--sys-label) !important;
-  border-radius: 12px !important;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16), 0 0 0 0.5px var(--sys-sep) !important;
-  font-family: var(--sys-font) !important;
-}
-.leaflet-popup-tip {
-  background: var(--sys-surface) !important;
-}
-.leaflet-popup-content a {
-  color: var(--sys-accent) !important;
-  font-weight: 600 !important;
-  text-decoration: none !important;
-}
-
-/* ---------------- 3. CHAT / COMMUNITY (Apple Messages feel) ---------------- */
-.chat-layout,
-.community-layout {
-  gap: 16px !important;
-}
-
-.chat-sidebar,
-.channels-panel,
-.chat-main,
-.chat-panel,
-.community-card,
-.insta-post,
-.feed-card {
-  background: var(--sys-surface) !important;
-  color: var(--sys-label) !important;
-  border: none !important;
-  border-radius: 14px !important;
-  box-shadow: var(--sys-shadow-card) !important;
-}
-
-.chat-header,
-.chat-panel-header {
-  border-bottom: 0.5px solid var(--sys-sep) !important;
-  background: var(--sys-surface) !important;
-}
-
-.channel-item,
-.channel-btn,
-.chat-channel {
-  border-radius: 8px !important;
-  border: none !important;
-  color: var(--sys-label) !important;
-  font-family: var(--sys-font) !important;
-  font-size: 13.5px !important;
-  padding: 7px 10px !important;
-  transition: background 0.12s ease !important;
-}
-.channel-item:hover,
-.channel-btn:hover,
-.chat-channel:hover {
-  background: var(--sys-fill) !important;
-}
-.channel-item.active,
-.channel-btn.active,
-.chat-channel.active {
-  background: var(--sys-accent-bg) !important;
-  color: var(--sys-accent) !important;
-  font-weight: 600 !important;
-}
-
-/* Мессеж ба пост */
-.chat-msg,
-.msg-item,
-.message-item {
-  border-bottom: 0.5px solid var(--sys-sep) !important;
-  padding: 10px 14px !important;
-  background: transparent !important;
-}
-.chat-msg img,
-.msg-item img,
-.insta-post img,
-.feed-card img {
-  border-radius: 12px !important;
-}
-
-/* iMessage style input бар */
-.chat-composer,
-.chat-input-bar,
-#insta-composer-wrap {
-  border-top: 0.5px solid var(--sys-sep) !important;
-  background: var(--sys-surface) !important;
-  padding: 10px 12px !important;
-  border-radius: 0 0 14px 14px !important;
-  gap: 8px !important;
-}
-
-#chat-input,
-.chat-input {
-  font-family: var(--sys-font) !important;
-  background: var(--sys-fill) !important;
-  color: var(--sys-label) !important;
-  border: 1px solid transparent !important;
-  border-radius: 999px !important;
-  padding: 8px 16px !important;
-  font-size: 14px !important;
-  outline: none !important;
-  box-shadow: none !important;
-  transition: background 0.14s ease, border-color 0.14s ease !important;
-}
-#chat-input:focus,
-.chat-input:focus {
-  background: var(--sys-surface) !important;
-  border-color: var(--sys-accent) !important;
-  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.22) !important;
-}
-
-#chat-send,
-.chat-send-btn,
-.chat-composer button[type="submit"],
-#insta-send-btn {
-  background: var(--sys-accent) !important;
-  color: #ffffff !important;
-  border: none !important;
-  border-radius: 999px !important;
-  font-family: var(--sys-font) !important;
-  font-weight: 600 !important;
-  font-size: 13px !important;
-  padding: 8px 16px !important;
-  cursor: pointer !important;
-  transition: opacity 0.14s ease, transform 0.1s ease !important;
-}
-#chat-send:hover,
-.chat-send-btn:hover {
-  opacity: 0.90 !important;
-}
-#chat-send:active,
-.chat-send-btn:active {
-  transform: scale(0.96) !important;
-}
-
-/* Гар утас (<= 768px) */
-@media (max-width: 768px) {
-  #view-timeline,
-  #view-map,
-  #view-community,
-  #view-chat {
-    padding: 56px 8px 76px 8px !important;
-  }
-}
-/* === END NATIVE APPLE STYLE: TIMELINE + MAP + CHAT === */
-
-/* === WIKIPEDIA VECTOR 2022 + MODERN EDITORIAL FONTS === */
-:root {
-  --wk-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans Mongolian", system-ui, sans-serif;
-  --wk-serif: "Noto Serif", Georgia, "Times New Roman", serif;
-  --wk-bg: #ffffff;
-  --wk-surface: #ffffff;
-  --wk-subtle: #f8f9fa;
-  --wk-header-bg: #eaecf0;
-  --wk-text: #202122;
-  --wk-muted: #54595d;
-  --wk-border: #a2a9b1;
-  --wk-border-soft: #c8ccd1;
-  --wk-border-faint: #eaecf0;
-  --wk-link: #3366cc;
-  --wk-link-hover: #2a4b8d;
-  --wk-accent-bg: #eaf3ff;
-}
-
-[data-theme="dark"], body.dark, html.dark {
-  --wk-bg: #101418;
-  --wk-surface: #101418;
-  --wk-subtle: #181d23;
-  --wk-header-bg: #20252b;
-  --wk-text: #eaecf0;
-  --wk-muted: #a2a9b1;
-  --wk-border: #54595d;
-  --wk-border-soft: #3a4046;
-  --wk-border-faint: #272c31;
-  --wk-link: #88a3e8;
-  --wk-link-hover: #a8bcf0;
-  --wk-accent-bg: #1d293a;
-}
-
-html, body {
-  font-family: var(--wk-sans) !important;
-  background: var(--wk-bg) !important;
-  background-image: none !important;
-  color: var(--wk-text) !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  height: auto !important;
-  min-height: 100vh !important;
-  -webkit-font-smoothing: antialiased !important;
-  contain: none !important;
-  transform: none !important;
-}
-
-/* --- Толгой хэсэг: Wikipedia Vector 2022 --- */
-.topbar {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: 54px !important;
-  padding: 0 20px !important;
-  margin: 0 !important;
-  background: var(--wk-bg) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: none !important;
-  border-bottom: 1px solid var(--wk-border-soft) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  display: flex !important;
-  align-items: center !important;
-  z-index: 1000 !important;
-}
-
-.brand, .brand-name {
-  font-family: var(--wk-serif) !important;
-  font-size: 19px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.01em !important;
-  color: var(--wk-text) !important;
-}
-.brand-mark {
-  border-radius: 2px !important;
-  box-shadow: none !important;
-}
-
-/* Хайлт: цэвэрхэн Wikipedia дөрвөлжин хүрээтэй */
-.search-wrap {
-  height: 32px !important;
-  position: relative !important;
-  display: flex !important;
-  align-items: center !important;
-}
-.search-input, #global-search {
-  height: 32px !important;
-  line-height: 32px !important;
-  font-family: var(--wk-sans) !important;
-  font-size: 13.5px !important;
-  color: var(--wk-text) !important;
-  background: var(--wk-subtle) !important;
-  border: 1px solid var(--wk-border) !important;
-  border-radius: 2px !important;
-  box-shadow: none !important;
-  padding: 0 12px 0 32px !important;
-  outline: none !important;
-}
-.search-input:focus, #global-search:focus {
-  background: var(--wk-surface) !important;
-  border-color: var(--wk-link) !important;
-  box-shadow: inset 0 0 0 1px var(--wk-link) !important;
-}
-#search-results {
-  background: var(--wk-surface) !important;
-  border: 1px solid var(--wk-border) !important;
-  border-radius: 2px !important;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.12) !important;
-  z-index: 2500 !important;
-}
-
-/* Табууд: Wikipedia доогуур зураастай */
-.nav-tabs {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-  gap: 18px !important;
-  box-shadow: none !important;
-}
-.nav-tab {
-  font-family: var(--wk-sans) !important;
-  font-size: 13.5px !important;
-  font-weight: 500 !important;
-  color: var(--wk-link) !important;
-  background: transparent !important;
-  border: none !important;
-  border-bottom: 2px solid transparent !important;
-  border-radius: 0 !important;
-  padding: 16px 2px 14px 2px !important;
-  box-shadow: none !important;
-}
-.nav-tab:hover {
-  color: var(--wk-link-hover) !important;
-  border-bottom-color: var(--wk-border-soft) !important;
-}
-.nav-tab.active {
-  background: transparent !important;
-  color: var(--wk-text) !important;
-  font-weight: 600 !important;
-  border-bottom: 2px solid var(--wk-text) !important;
-  box-shadow: none !important;
-}
-
-/* Нэвтрэх / Бүртгүүлэх: ижил хэмжээтэй Wikipedia товч */
-.auth-area button, #auth-area button {
-  height: 32px !important;
-  min-width: 96px !important;
-  padding: 0 12px !important;
-  font-family: var(--wk-sans) !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  border-radius: 2px !important;
-  box-shadow: none !important;
-}
-.auth-area button:first-child, #auth-area button:first-child {
-  background: var(--wk-subtle) !important;
-  color: var(--wk-text) !important;
-  border: 1px solid var(--wk-border) !important;
-}
-.auth-area button:last-child, #auth-area button:last-child {
-  background: var(--wk-link) !important;
-  color: #ffffff !important;
-  border: 1px solid var(--wk-link) !important;
-}
-.auth-area button:only-child, #auth-area button:only-child {
-  background: var(--wk-subtle) !important;
-  color: var(--wk-text) !important;
-  border: 1px solid var(--wk-border) !important;
-  min-width: auto !important;
-}
-
-.hamburger, .theme-toggle, .lang-toggle-wrap select {
-  background: var(--wk-subtle) !important;
-  color: var(--wk-text) !important;
-  border: 1px solid var(--wk-border-soft) !important;
-  border-radius: 2px !important;
-  box-shadow: none !important;
-  height: 32px !important;
-}
-
-/* --- 3 багана: Цэвэр хавтгай Wikipedia Vector 2022 --- */
-#view-encyclopedia {
-  padding: 54px 0 24px 0 !important;
-  margin: 0 !important;
-  background: var(--wk-bg) !important;
-}
-#view-encyclopedia[hidden],
-#view-encyclopedia[style*="display: none"],
-#view-encyclopedia[style*="display:none"] {
-  display: none !important;
-}
-
-@media (min-width: 1025px) {
-  .wiki-layout {
-    display: block !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    width: 100% !important;
     contain: none !important;
     transform: none !important;
   }
 
-  .wiki-sidebar {
-    position: fixed !important;
-    top: 54px !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    right: auto !important;
-    width: 248px !important;
-    padding: 16px 14px !important;
-    background: var(--wk-bg) !important;
-    border: none !important;
-    border-right: 1px solid var(--wk-border-faint) !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    overflow-y: auto !important;
-  }
-
+  .wiki-sidebar,
   .wiki-infobox {
     position: fixed !important;
-    top: 70px !important;
-    bottom: 16px !important;
-    right: 20px !important;
-    left: auto !important;
-    width: 280px !important;
-    max-height: calc(100vh - 86px) !important;
-    padding: 0 !important;
-    background: var(--wk-subtle) !important;
-    border: 1px solid var(--wk-border) !important;
-    border-radius: 2px !important;
-    box-shadow: none !important;
+    top: 68px !important;
+    bottom: 20px !important;
+    width: 268px !important;
+    max-height: calc(100vh - 88px) !important;
+    height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background: var(--ap-surface) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    overflow-y: auto !important;
+    border: none !important;
+    border-radius: var(--ap-radius) !important;
+    box-shadow: var(--ap-shadow-card) !important;
+    box-sizing: border-box !important;
+    z-index: 40 !important;
+    scrollbar-width: thin;
+  }
+  .wiki-sidebar {
+    left: 20px !important;
+    right: auto !important;
+    padding: 14px 12px 18px !important;
+  }
+  .wiki-infobox {
+    right: 20px !important;
+    left: auto !important;
+    padding: 0 0 12px 0 !important;
   }
   .wiki-infobox[hidden],
   .wiki-infobox:empty,
@@ -5011,216 +3621,323 @@ html, body {
   .wiki-content, .article-card {
     display: flex !important;
     flex-direction: column !important;
-    width: calc(100% - 568px) !important;
+    width: calc(100% - 616px) !important;
     max-width: none !important;
-    margin: 0 316px 0 248px !important;
-    padding: 20px 36px 28px 36px !important;
-    background: var(--wk-bg) !important;
+    margin: 0 308px !important;
+    min-height: calc(100vh - 88px) !important;
+    padding: 32px 38px 24px !important;
+    background: var(--ap-surface) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    min-height: calc(100vh - 78px) !important;
+    border-radius: var(--ap-radius) !important;
+    box-shadow: var(--ap-shadow-card) !important;
+    box-sizing: border-box !important;
   }
 
+  /* Infobox нуугдсан бол (Нийтлэлийн жагсаалт) голын карт баруун тийш жигд тэлнэ */
   .wiki-layout:has(.wiki-infobox[style*="display: none"]) .wiki-content,
   .wiki-layout:has(.wiki-infobox[style*="display:none"]) .wiki-content,
   .wiki-layout:has(.wiki-infobox:empty) .wiki-content,
   .wiki-layout:has(.wiki-infobox[hidden]) .wiki-content {
-    width: calc(100% - 268px) !important;
-    margin: 0 20px 0 248px !important;
+    width: calc(100% - 328px) !important;
+    margin-left: 308px !important;
+    margin-right: 20px !important;
   }
 }
 
-/* --- Sidebar линк --- */
-.sidebar-title {
-  font-family: var(--wk-sans) !important;
-  font-size: 12.5px !important;
-  font-weight: 700 !important;
-  color: var(--wk-text) !important;
-  padding: 10px 4px 6px 4px !important;
-  margin-bottom: 4px !important;
-  border-bottom: 1px solid var(--wk-border-faint) !important;
-}
-.sidebar-link {
-  font-family: var(--wk-sans) !important;
-  font-size: 13px !important;
-  color: var(--wk-link) !important;
-  background: transparent !important;
-  border: none !important;
-  border-radius: 2px !important;
-  padding: 4px 6px !important;
-}
-.sidebar-link:hover {
-  background: var(--wk-subtle) !important;
-  text-decoration: underline !important;
-}
-.sidebar-link.active {
-  background: transparent !important;
-  color: var(--wk-text) !important;
-  font-weight: 700 !important;
+@media (min-width: 1025px) and (max-width: 1240px) {
+  .wiki-sidebar, .wiki-infobox { width: 232px !important; }
+  .wiki-content, .article-card {
+    width: calc(100% - 544px) !important;
+    margin: 0 272px !important;
+    padding: 26px 28px 22px !important;
+  }
+  .wiki-layout:has(.wiki-infobox[style*="display: none"]) .wiki-content,
+  .wiki-layout:has(.wiki-infobox[style*="display:none"]) .wiki-content,
+  .wiki-layout:has(.wiki-infobox:empty) .wiki-content,
+  .wiki-layout:has(.wiki-infobox[hidden]) .wiki-content {
+    width: calc(100% - 292px) !important;
+    margin-left: 272px !important;
+    margin-right: 20px !important;
+  }
 }
 
-/* --- Нийтлэлийн гоё Wikipedia типографи --- */
+/* --- Sidebar --- */
+.sidebar-title {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--ap-tertiary) !important;
+  padding: 10px 10px 4px !important;
+  border: none !important;
+}
+.sidebar-link {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--ap-label) !important;
+  border-radius: 8px !important;
+  padding: 6px 10px !important;
+  margin: 1px 0 !important;
+  background: transparent !important;
+  border: none !important;
+  transition: background 0.12s ease !important;
+}
+.sidebar-link:hover { background: var(--ap-fill) !important; }
+.sidebar-link.active {
+  background: var(--ap-accent-soft) !important;
+  color: var(--ap-accent) !important;
+  font-weight: 600 !important;
+}
+
+/* --- Нийтлэлийн типографи ба контент --- */
 .article-header {
-  border-bottom: 1px solid var(--wk-border) !important;
-  padding-bottom: 6px !important;
-  margin-bottom: 16px !important;
+  border-bottom: 0.5px solid var(--ap-sep) !important;
+  padding-bottom: 16px !important;
+  margin-bottom: 22px !important;
 }
 .article-title, .ma-list-title {
-  font-family: var(--wk-serif) !important;
-  font-size: 30px !important;
-  font-weight: 600 !important;
-  line-height: 1.25 !important;
-  letter-spacing: -0.01em !important;
-  color: var(--wk-text) !important;
+  font-family: var(--ap-font) !important;
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.15 !important;
+  color: var(--ap-label) !important;
   border: none !important;
 }
 .article-body {
-  font-family: var(--wk-sans) !important;
-  font-size: 15.5px !important;
-  line-height: 1.68 !important;
-  color: var(--wk-text) !important;
+  font-family: var(--ap-font) !important;
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+  color: var(--ap-label) !important;
 }
-.article-body h2 {
-  font-family: var(--wk-serif) !important;
-  font-size: 22px !important;
+.article-body h2, .article-body h3 {
+  font-family: var(--ap-font) !important;
   font-weight: 600 !important;
-  color: var(--wk-text) !important;
-  border-bottom: 1px solid var(--wk-border-soft) !important;
-  padding-bottom: 4px !important;
-  margin: 26px 0 12px 0 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ap-label) !important;
+  border-bottom: 0.5px solid var(--ap-sep) !important;
+  padding-bottom: 6px !important;
+  margin-top: 28px !important;
 }
-.article-body h3 {
-  font-family: var(--wk-sans) !important;
-  font-size: 16.5px !important;
-  font-weight: 700 !important;
-  color: var(--wk-text) !important;
-  border: none !important;
-  margin: 18px 0 8px 0 !important;
-}
-.article-body a, a.wiki-link {
-  color: var(--wk-link) !important;
-  text-decoration: none !important;
-}
-.article-body a:hover, a.wiki-link:hover {
-  color: var(--wk-link-hover) !important;
-  text-decoration: underline !important;
-}
+.article-body a, a.wiki-link { color: var(--ap-accent) !important; text-decoration: none !important; }
+.article-body a:hover, a.wiki-link:hover { text-decoration: underline !important; }
+
 .article-body blockquote {
-  background: var(--wk-subtle) !important;
-  border-left: 3px solid var(--wk-border) !important;
-  border-radius: 0 !important;
-  padding: 12px 16px !important;
-  color: var(--wk-text) !important;
+  background: var(--ap-accent-soft) !important;
+  border-left: 3px solid var(--ap-accent) !important;
+  border-radius: 0 10px 10px 0 !important;
+  padding: 14px 18px !important;
+  color: var(--ap-label) !important;
 }
 
-/* Хүснэгт: Жинхэнэ wikitable */
 .article-body table {
-  border-collapse: collapse !important;
-  border: 1px solid var(--wk-border) !important;
-  border-radius: 0 !important;
-  background: var(--wk-subtle) !important;
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 0.5px solid var(--ap-sep-strong) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  margin: 18px 0 !important;
 }
 .article-body th, .article-body td {
-  border: 1px solid var(--wk-border) !important;
-  padding: 7px 11px !important;
-  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 0.5px solid var(--ap-sep) !important;
+  padding: 10px 14px !important;
+  text-align: left !important;
 }
 .article-body th {
-  background: var(--wk-header-bg) !important;
-  color: var(--wk-text) !important;
-  font-weight: 700 !important;
+  background: var(--ap-surface-2) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
 }
+.article-body th + th, .article-body td + td {
+  border-left: 0.5px solid var(--ap-sep) !important;
+}
+.article-body tr:last-child td { border-bottom: none !important; }
 
-/* Infobox доторх хэсэг */
+/* Infobox */
 .infobox-header {
-  background: var(--wk-header-bg) !important;
-  color: var(--wk-text) !important;
-  font-family: var(--wk-sans) !important;
+  background: var(--ap-surface-2) !important;
+  color: var(--ap-label) !important;
   font-size: 14px !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
+  border-bottom: 0.5px solid var(--ap-sep) !important;
+  padding: 12px 14px !important;
   text-align: center !important;
-  padding: 8px 10px !important;
-  border-bottom: 1px solid var(--wk-border-soft) !important;
 }
-.infobox-img-wrap img {
-  border-radius: 0 !important;
-  box-shadow: none !important;
-}
-.infobox-table th, .infobox-table td {
-  border-bottom: 1px solid var(--wk-border-faint) !important;
-  padding: 6px 10px !important;
-  font-size: 12.5px !important;
-}
-.infobox-table th {
-  color: var(--wk-text) !important;
-  font-weight: 700 !important;
-}
+.infobox-img-wrap { padding: 10px 12px !important; }
+.infobox-img-wrap img { border-radius: 10px !important; }
+.infobox-table { width: 100% !important; border-collapse: collapse !important; }
+.infobox-table tr { border-bottom: 0.5px solid var(--ap-sep) !important; }
+.infobox-table tr:last-child { border-bottom: none !important; }
+.infobox-table th { font-size: 12px !important; font-weight: 500 !important; color: var(--ap-secondary) !important; padding: 8px 12px !important; background: transparent !important; }
+.infobox-table td { font-size: 13px !important; color: var(--ap-label) !important; padding: 8px 12px !important; background: transparent !important; }
 
-/* Нийтлэлийн жагсаалтын картууд: цэвэр хавтгай Wikipedia хайрцаг */
+/* Нийтлэлийн жагсаалтын картууд */
+.ma-card-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)) !important;
+  gap: 14px !important;
+  margin-top: 18px !important;
+}
 .ma-card {
-  background: var(--wk-subtle) !important;
-  border: 1px solid var(--wk-border-soft) !important;
-  border-radius: 2px !important;
-  box-shadow: none !important;
-  transform: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  min-height: 118px !important;
+  padding: 18px 20px !important;
+  background: var(--ap-surface-2) !important;
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: 0 0 0 0.5px var(--ap-sep) !important;
+  cursor: pointer !important;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background 0.18s ease !important;
 }
 .ma-card:hover {
-  background: var(--wk-surface) !important;
-  border-color: var(--wk-link) !important;
-  transform: none !important;
-  box-shadow: none !important;
+  background: var(--ap-surface) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--ap-shadow-hover) !important;
+}
+.ma-card:active { transform: scale(0.985) !important; }
+.ma-card-title {
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.32 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--ap-label) !important;
+  margin-bottom: 14px !important;
+}
+.ma-card-meta {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-top: auto !important;
 }
 .ma-card-meta span:first-child {
-  background: var(--wk-header-bg) !important;
-  color: var(--wk-muted) !important;
-  border-radius: 2px !important;
+  background: var(--ap-fill) !important;
+  color: var(--ap-secondary) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
 }
 .ma-card-meta span:last-child {
-  background: var(--wk-accent-bg) !important;
-  color: var(--wk-link) !important;
-  border-radius: 2px !important;
+  background: var(--ap-accent-soft) !important;
+  color: var(--ap-accent) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
 }
 
 .references-box {
-  background: var(--wk-subtle) !important;
-  border: 1px solid var(--wk-border-soft) !important;
-  border-radius: 2px !important;
-  box-shadow: none !important;
+  background: var(--ap-surface-2) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 0 0 0.5px var(--ap-sep) !important;
+  padding: 16px 20px !important;
 }
 
-/* Бусад tab-ууд: Timeline, Map, Chat */
+/* --- Timeline, Map, Chat, Modal --- */
 #view-timeline, #view-map, #view-community, #view-chat {
   padding: 68px 20px 24px 20px !important;
-  background: var(--wk-bg) !important;
+  background: transparent !important;
 }
 .timeline-card, .timeline-item, .tl-item, .tl-card,
-.map-sidebar, .map-panel, .chat-sidebar, .chat-main, .modal {
-  background: var(--wk-surface) !important;
-  border: 1px solid var(--wk-border) !important;
-  border-radius: 2px !important;
-  box-shadow: none !important;
+.map-sidebar, .map-panel, .chat-sidebar, .chat-main,
+.community-card, .insta-post, .feed-card, .leaflet-container {
+  background: var(--ap-surface) !important;
+  color: var(--ap-label) !important;
+  border: none !important;
+  border-radius: var(--ap-radius) !important;
+  box-shadow: var(--ap-shadow-card) !important;
 }
+.leaflet-container { overflow: hidden !important; }
+.leaflet-control-zoom {
+  border: none !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.14), 0 0 0 0.5px var(--ap-sep) !important;
+}
+.leaflet-control-zoom a {
+  background: var(--ap-chrome) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  color: var(--ap-label) !important;
+  border: none !important;
+  border-bottom: 0.5px solid var(--ap-sep) !important;
+}
+.leaflet-popup-content-wrapper {
+  background: var(--ap-surface) !important;
+  color: var(--ap-label) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.16), 0 0 0 0.5px var(--ap-sep) !important;
+}
+.leaflet-popup-tip { background: var(--ap-surface) !important; }
+
+#chat-input, .chat-input {
+  background: var(--ap-fill) !important;
+  color: var(--ap-label) !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  padding: 8px 16px !important;
+  outline: none !important;
+}
+#chat-input:focus, .chat-input:focus {
+  background: var(--ap-surface) !important;
+  border-color: var(--ap-accent) !important;
+  box-shadow: 0 0 0 3px var(--ap-accent-soft) !important;
+}
+#chat-send, .chat-send-btn {
+  background: var(--ap-accent) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
 .modal {
-  box-shadow: 0 12px 32px rgba(0,0,0,0.22) !important;
+  background: var(--ap-surface) !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 18px !important;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.22), 0 0 0 0.5px var(--ap-sep-strong) !important;
+  color: var(--ap-label) !important;
 }
 
-/* Хөл хэсэг */
+/* Хөл хэсэг карт дотор */
 .ma-inner-footer {
-  border-top: 1px solid var(--wk-border-soft) !important;
-  color: var(--wk-muted) !important;
+  margin-top: auto !important;
+  padding: 20px 0 4px 0 !important;
+  border-top: 0.5px solid var(--ap-sep) !important;
+  text-align: center !important;
   font-size: 12px !important;
+  color: var(--ap-tertiary) !important;
+  background: transparent !important;
 }
 
-/* Гар утас: Wikipedia Minerva */
+/* iOS Гар утас */
 @media (max-width: 768px) {
   .topbar { height: 50px !important; padding: 0 10px !important; }
-  #view-encyclopedia { padding: 50px 0 70px 0 !important; }
-  .wiki-content, .article-card { padding: 14px 16px !important; margin: 0 !important; }
+  #view-encyclopedia { padding: 58px 8px 76px 8px !important; }
+  #view-timeline, #view-map, #view-community, #view-chat { padding: 58px 8px 76px 8px !important; }
+  .wiki-content, .article-card { border-radius: 14px !important; padding: 18px 16px !important; }
   .article-title { font-size: 24px !important; }
-  .wiki-infobox { margin: 12px 16px !important; border: 1px solid var(--wk-border) !important; border-radius: 2px !important; }
+  .wiki-infobox { margin: 12px 0 !important; border-radius: 14px !important; }
 }
-/* === END WIKIPEDIA VECTOR 2022 + MODERN FONTS === */
+
+/* Accessibility & fallback */
+@supports not (backdrop-filter: blur(1px)) {
+  .topbar { background: var(--ap-surface) !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .topbar { background: var(--ap-surface) !important; backdrop-filter: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+/* === END UNIFIED APPLE DESIGN SYSTEM === */
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
@@ -8366,7 +7083,7 @@ function googleTranslateElementInit() {
 
 <script>
 (function(){
-  function moveFooterInside(){
+  function moveFooter(){
     var article = document.querySelector('.wiki-content');
     if (!article) return;
     var footer = document.querySelector('footer');
@@ -8374,57 +7091,18 @@ function googleTranslateElementInit() {
       var nodes = document.querySelectorAll('div, p');
       for (var i = nodes.length - 1; i >= 0; i--) {
         if ((nodes[i].textContent || '').indexOf('2026 MongolArchive') !== -1 && nodes[i].children.length <= 2) {
-          footer = nodes[i];
-          break;
+          footer = nodes[i]; break;
         }
       }
     }
     if (footer && !article.contains(footer)) {
       footer.classList.add('ma-inner-footer');
-      footer.style.margin = '';
-      footer.style.border = '';
       article.appendChild(footer);
     }
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', moveFooterInside);
-  } else {
-    moveFooterInside();
-  }
-  setTimeout(moveFooterInside, 400);
-  setTimeout(moveFooterInside, 1200);
-})();
-</script>
-
-<script>
-(function(){
-  function moveFooterInside(){
-    var article = document.querySelector('.wiki-content');
-    if (!article) return;
-    var footer = document.querySelector('footer');
-    if (!footer) {
-      var nodes = document.querySelectorAll('div, p');
-      for (var i = nodes.length - 1; i >= 0; i--) {
-        if ((nodes[i].textContent || '').indexOf('2026 MongolArchive') !== -1 && nodes[i].children.length <= 2) {
-          footer = nodes[i];
-          break;
-        }
-      }
-    }
-    if (footer && !article.contains(footer)) {
-      footer.classList.add('ma-inner-footer');
-      footer.style.margin = '';
-      footer.style.border = '';
-      article.appendChild(footer);
-    }
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', moveFooterInside);
-  } else {
-    moveFooterInside();
-  }
-  setTimeout(moveFooterInside, 400);
-  setTimeout(moveFooterInside, 1200);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', moveFooter);
+  else moveFooter();
+  setTimeout(moveFooter, 500);
 })();
 </script>
 </body>
