@@ -2038,10 +2038,19 @@ body { top: 0 !important; }
         pill.classList.add('cloud');
 
         for (const col of ['articles', 'eras', 'pins', 'channels', 'messages', 'users']) {
-          fsMod.onSnapshot(fsMod.collection(fb.store, col), (snap) => {
-            db[col] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderAll();
-          });
+          fsMod.onSnapshot(
+            fsMod.collection(fb.store, col),
+            (snap) => {
+              db[col] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+              renderAll();
+            },
+            (err) => {
+              console.error('Firestore snapshot error [' + col + ']:', err);
+              if (col === 'articles') {
+                toast('Өгөгдөл татахад алдаа гарлаа: ' + (err && err.code ? err.code : err.message || 'unknown'));
+              }
+            }
+          );
         }
         authMod.onAuthStateChanged(fb.auth, (user) => {
           if (user) {
