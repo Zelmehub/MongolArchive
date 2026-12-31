@@ -844,7 +844,7 @@ body.lg-scrolled .topbar {
 
 .article-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 22px 0; }
 .article-gallery figure { margin: 0; background: var(--surface-alt); border-radius: var(--radius); overflow: hidden; border: 0.5px solid var(--separator); }
-.article-gallery img { width: 100%; height: 150px; object-fit: cover; display: block; border-radius: 0; box-shadow: none; }
+.article-gallery img { width: 100%; height: 150px; object-fit: cover; display: block; border-radius: 0; box-shadow: none; cursor: zoom-in; }
 .article-gallery figcaption { padding: 8px 10px; font-size: 12px; color: var(--text-muted); }
 
 .references-box {
@@ -941,9 +941,90 @@ body.lg-scrolled .topbar {
   width: 100%;
   height: 110px;
   object-fit: cover;
+  object-position: center 15%;
   border-radius: 8px 8px 0 0;
   display: block;
   background: var(--surface-muted);
+}
+.ma-spotlight {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 0;
+  background: var(--surface-alt);
+  border: 0.5px solid var(--separator);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple);
+}
+.ma-spotlight:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.ma-spotlight-media {
+  position: relative;
+  min-height: 170px;
+  background: linear-gradient(135deg, var(--gold-bg) 0%, var(--primary-soft) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.ma-spotlight-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+.ma-spotlight-fallback {
+  font-size: 46px;
+  color: var(--gold);
+}
+.ma-spotlight-body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.ma-spotlight-eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.ma-spotlight-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--text);
+}
+.ma-spotlight-excerpt {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ma-spotlight-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+@media (max-width: 768px) {
+  .ma-spotlight { grid-template-columns: 1fr; }
+  .ma-spotlight-media { height: 150px; min-height: 150px; }
+  .ma-spotlight-body { padding: 16px; }
+  .ma-spotlight-title { font-size: 19px; }
 }
 .ma-card-thumb-fallback {
   width: 100%;
@@ -1323,9 +1404,62 @@ body.lg-scrolled .topbar {
 .gallery-builder { display: flex; flex-direction: column; gap: 8px; }
 .gallery-builder-actions { display: flex; gap: 8px; margin-top: 8px; }
 
-.lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 3000; cursor: zoom-out; }
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 20px;
+  z-index: 3000;
+  cursor: zoom-out;
+}
 .lightbox.open { display: flex; }
-.lightbox img { max-width: 94vw; max-height: 92vh; border-radius: var(--radius); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); }
+.lightbox img {
+  max-width: 92vw;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  cursor: default;
+}
+.lightbox-caption {
+  max-width: min(760px, 90vw);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13.5px;
+  line-height: 1.45;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  cursor: default;
+}
+.lightbox-caption:empty { display: none; }
+.lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0.5px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3005;
+  transition: background 0.16s var(--ease-apple);
+}
+.lightbox-close:hover { background: rgba(255, 255, 255, 0.26); }
 
 .toast {
   position: fixed;
@@ -1937,6 +2071,12 @@ body.lg-scrolled .topbar {
             <div class="form-group">
               <label>Зургийн тайлбар</label>
               <input type="text" class="form-control" id="af-img-cap">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Зургийн фокус (object-position)</label>
+              <input type="text" class="form-control" id="af-img-pos" value="center 15%" placeholder="center 15%">
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">
@@ -2678,7 +2818,43 @@ body.lg-scrolled .topbar {
       }
 
       const ordered = sortArticlesForIndex(filtered);
+      const activeSearchVal = (document.getElementById('global-search')?.value || '').trim();
+      let spotlightHtml = '';
+      if (!activeEraFilter && !activeSearchVal && ordered.length) {
+        const spot =
+          ordered.find(a => a.featured) ||
+          [...ordered].sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))).find(a => getArticleThumb(a)) ||
+          ordered[0];
+        if (spot) {
+          const spotThumb = getArticleThumb(spot);
+          const spotPos = spot.imagePosition || 'center 15%';
+          const spotExcerpt = stripHtml(spot.body || '').replace(/\s+/g, ' ').trim().slice(0, 180);
+          spotlightHtml = `
+            <div class="ma-spotlight">
+              <div class="ma-spotlight-media">
+                ${spotThumb
+                  ? `<img src="${escHtml(spotThumb)}" alt="${escHtml(spot.title)}" class="ma-spotlight-img" style="object-position:${escHtml(spotPos)};" loading="lazy">`
+                  : `<div class="ma-spotlight-fallback" aria-hidden="true">📜</div>`}
+              </div>
+              <div class="ma-spotlight-body">
+                <div class="ma-spotlight-eyebrow">Онцлох нийтлэл</div>
+                <h3 class="ma-spotlight-title">${escHtml(spot.title)}</h3>
+                ${spotExcerpt ? `<p class="ma-spotlight-excerpt">${escHtml(spotExcerpt)}${spotExcerpt.length >= 180 ? '...' : ''}</p>` : ''}
+                <div class="ma-spotlight-footer">
+                  <div class="ma-card-meta" style="margin-top:0;">
+                    ${spot.era ? `<span class="era-badge">${escHtml(spot.era)}</span>` : ''}
+                    ${spot.year !== null && spot.year !== undefined && spot.year !== '' ? `<span class="year-badge ma-year-nowrap" style="white-space:nowrap;flex-shrink:0;">${formatYear(spot.year)}</span>` : ''}
+                  </div>
+                  <a href="#article/${encodeURIComponent(spot.slug)}" class="btn btn-sm btn-primary" style="text-decoration:none;">Унших →</a>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
       mainEl.innerHTML = `
+        ${spotlightHtml}
         <div class="ma-list-header">
           <h2 class="ma-list-title">${activeEraFilter ? escHtml(activeEraFilter) : 'Нийтлэлийн жагсаалт'}</h2>
           <div class="ma-sort-bar" role="group" aria-label="Эрэмбэлэх">
@@ -2689,10 +2865,11 @@ body.lg-scrolled .topbar {
         <div class="ma-card-grid">
           ${ordered.map(a => {
             const thumb = getArticleThumb(a);
+            const imgPos = a.imagePosition || 'center 15%';
             return `
             <a href="#article/${encodeURIComponent(a.slug)}" class="ma-card">
               ${thumb
-                ? `<img src="${escHtml(thumb)}" alt="${escHtml(a.title)}" class="ma-card-thumb" loading="lazy">`
+                ? `<img src="${escHtml(thumb)}" alt="${escHtml(a.title)}" class="ma-card-thumb" style="object-position:${escHtml(imgPos)};" loading="lazy">`
                 : `<div class="ma-card-thumb-fallback" aria-hidden="true">📜</div>`}
               <div class="ma-card-body">
                 <div class="ma-card-title">${escHtml(a.title)}</div>
@@ -2716,6 +2893,15 @@ body.lg-scrolled .topbar {
         img.onerror = () => {
           const fb = document.createElement('div');
           fb.className = 'ma-card-thumb-fallback';
+          fb.setAttribute('aria-hidden', 'true');
+          fb.textContent = '📜';
+          img.replaceWith(fb);
+        };
+      });
+      mainEl.querySelectorAll('.ma-spotlight-img').forEach(img => {
+        img.onerror = () => {
+          const fb = document.createElement('div');
+          fb.className = 'ma-spotlight-fallback';
           fb.setAttribute('aria-hidden', 'true');
           fb.textContent = '📜';
           img.replaceWith(fb);
@@ -3214,6 +3400,7 @@ body.lg-scrolled .topbar {
   function resetArticleForm() {
     document.getElementById('admin-article-form').reset();
     document.getElementById('af-id').value = '';
+    if (document.getElementById('af-img-pos')) document.getElementById('af-img-pos').value = 'center 15%';
     document.getElementById('kv-builder').innerHTML = '';
     document.getElementById('af-preview').style.display = 'none';
     document.getElementById('af-body').style.display = 'block';
@@ -3276,6 +3463,7 @@ body.lg-scrolled .topbar {
       verticalScript: document.getElementById('af-vertical').value.trim(),
       infoboxImage: document.getElementById('af-img').value.trim(),
       infoboxCaption: document.getElementById('af-img-cap').value.trim(),
+      imagePosition: (document.getElementById('af-img-pos')?.value || '').trim() || 'center 15%',
       flagUrl: (document.getElementById('af-flag')?.value || '').trim(),
       emblemUrl: (document.getElementById('af-emblem')?.value || '').trim(),
       prevId: document.getElementById('af-prev').value,
@@ -3421,6 +3609,7 @@ body.lg-scrolled .topbar {
         document.getElementById('af-vertical').value = a.verticalScript || '';
         document.getElementById('af-img').value = a.infoboxImage || '';
         document.getElementById('af-img-cap').value = a.infoboxCaption || '';
+        if (document.getElementById('af-img-pos')) document.getElementById('af-img-pos').value = a.imagePosition || 'center 15%';
         if (document.getElementById('af-flag')) document.getElementById('af-flag').value = a.flagUrl || '';
         if (document.getElementById('af-emblem')) document.getElementById('af-emblem').value = a.emblemUrl || '';
         document.getElementById('af-prev').value = a.prevId || '';
@@ -3714,7 +3903,11 @@ body.lg-scrolled .topbar {
 })();
 </script>
 <div class="drawer-backdrop" id="drawer-backdrop"></div>
-<div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Зургийн томруулалт">
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Хаах">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
 <button class="btn-top" id="btn-top" aria-label="Дээш">↑</button>
 
 <script>
@@ -3770,17 +3963,31 @@ body.lg-scrolled .topbar {
     }
   });
 
-  // 4. Image Lightbox (click/tap any article, infobox, or chat image)
+  // 4. Image Lightbox (click/tap any gallery, article, infobox, or chat image)
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightbox-img');
+  const lbCap = document.getElementById('lightbox-caption');
+  const lbClose = document.getElementById('lightbox-close');
+  const closeLightbox = () => lb?.classList.remove('open');
   document.addEventListener('click', (e) => {
-    const img = e.target.closest('.article-body img, .infobox-img-wrap img, .chat-msg-img');
+    const img = e.target.closest('.article-gallery img, .article-body img, .infobox-img-wrap img, .chat-msg-img');
     if (img && img.src) {
       lbImg.src = img.src;
+      lbImg.alt = img.alt || '';
+      const fig = img.closest('figure');
+      const capEl = fig ? fig.querySelector('figcaption') : null;
+      const capText = (capEl?.textContent || img.closest('.infobox-img-wrap')?.querySelector('.infobox-caption')?.textContent || img.alt || '').trim();
+      if (lbCap) lbCap.textContent = capText;
       lb.classList.add('open');
     }
   });
-  lb?.addEventListener('click', () => lb.classList.remove('open'));
+  lbClose?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeLightbox();
+  });
+  lb?.addEventListener('click', (e) => {
+    if (e.target === lb) closeLightbox();
+  });
 
   // 5. Keyboard Shortcuts ('/' focus search, 'Escape' close modals/lightbox)
   document.addEventListener('keydown', (e) => {
