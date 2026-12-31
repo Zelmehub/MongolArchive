@@ -2193,6 +2193,13 @@ body.lg-scrolled .topbar {
   border-color: transparent;
   font-weight: 600;
 }
+.ma-map-zoom-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
 .ma-filter-search {
   height: 34px;
   min-width: 190px;
@@ -2596,13 +2603,21 @@ body.lg-scrolled .topbar {
           <div id="picker-map"></div>
           <div class="form-row">
             <div class="form-group">
+              <label>Ангилал</label>
+              <select class="form-control" id="pf-category">
+                <option value="city">Эртний хот суурин</option>
+                <option value="site">Түүхэн газар</option>
+                <option value="battle">Тулааны талбар</option>
+              </select>
+            </div>
+            <div class="form-group">
               <label>Зургийн URL</label>
               <input type="url" class="form-control" id="pf-img">
             </div>
-            <div class="form-group">
-              <label>Товч тайлбар</label>
-              <input type="text" class="form-control" id="pf-summary">
-            </div>
+          </div>
+          <div class="form-group">
+            <label>Товч тайлбар</label>
+            <input type="text" class="form-control" id="pf-summary">
           </div>
           <button type="submit" class="btn btn-primary">Цэг хадгалах</button>
         </form>
@@ -2674,11 +2689,56 @@ body.lg-scrolled .topbar {
   const STORAGE_KEY = 'mongolarchive_db_v1';
   const SESSION_KEY = 'mongolarchive_session_v1';
 
-  // Clean Slate Empty DB
+  // 20 Historically Accurate Default Map Pins (Eurasia & Mongolia)
+  const DEFAULT_MAP_PINS = [
+    { id: 'seed-pin-1', name: 'Хархорум (Karakorum)', title: 'Хархорум (Karakorum)', lat: 47.1975, lng: 102.8236, description: 'Их Монгол Улсын нийслэл, Өгөөдэй хааны байгуулсан эзэнт гүрний улс төр, худалдааны төв.', summary: 'Их Монгол Улсын нийслэл, Өгөөдэй хааны байгуулсан эзэнт гүрний улс төр, худалдааны төв.', articleSlug: 'ikh-mongol-uls', category: 'city' },
+    { id: 'seed-pin-2', name: 'Аварга орд', title: 'Аварга орд', lat: 47.1167, lng: 109.1667, description: 'Чингис хааны анхны их орд өргөө, 1206 оны Их Хуралдай болсон түүхэн газар (Хэнтий аймаг).', summary: 'Чингис хааны анхны их орд өргөө, 1206 оны Их Хуралдай болсон түүхэн газар (Хэнтий аймаг).', articleSlug: 'ikh-mongol-uls', category: 'site' },
+    { id: 'seed-pin-3', name: 'Орду-Балык (Хар балгас)', title: 'Орду-Балык (Хар балгас)', lat: 47.4314, lng: 102.6606, description: 'Уйгурын хаант улсын нийслэл, Орхоны хөндий дэх дундад зууны томоохон хот суурин.', summary: 'Уйгурын хаант улсын нийслэл, Орхоны хөндий дэх дундад зууны томоохон хот суурин.', articleSlug: 'uiguryin-khaant-uls', category: 'city' },
+    { id: 'seed-pin-4', name: 'Луут хот (Лунчэн)', title: 'Луут хот (Лунчэн)', lat: 47.8833, lng: 101.4500, description: 'Хүннү гүрний хаадын их тахилга, хуралдай хийдэг байсан түүхэн төв (Архангай).', summary: 'Хүннү гүрний хаадын их тахилга, хуралдай хийдэг байсан түүхэн төв (Архангай).', articleSlug: '', category: 'site' },
+    { id: 'seed-pin-5', name: 'Дайду (Ханбалык / Бээжин)', title: 'Дайду (Ханбалык / Бээжин)', lat: 39.9042, lng: 116.4074, description: 'Хубилай хааны байгуулсан Их Юань гүрний өвлийн нийслэл.', summary: 'Хубилай хааны байгуулсан Их Юань гүрний өвлийн нийслэл.', articleSlug: 'yuan-guren', category: 'city' },
+    { id: 'seed-pin-6', name: 'Шанду (Дээд нийслэл)', title: 'Шанду (Дээд нийслэл)', lat: 42.3597, lng: 116.1789, description: 'Юань гүрний зуны нийслэл, Марко Поло Хубилай хаантай уулзсан түүхэн хот.', summary: 'Юань гүрний зуны нийслэл, Марко Поло Хубилай хаантай уулзсан түүхэн хот.', articleSlug: 'yuan-guren', category: 'city' },
+    { id: 'seed-pin-7', name: 'Сарай-Бат (Хуучин Сарай)', title: 'Сарай-Бат (Хуучин Сарай)', lat: 47.1833, lng: 47.4667, description: 'Бат хааны 1242 онд Ижил мөрний адагт байгуулсан Алтан Ордны улсын анхны нийслэл.', summary: 'Бат хааны 1242 онд Ижил мөрний адагт байгуулсан Алтан Ордны улсын анхны нийслэл.', articleSlug: 'altan-ordny-uls', category: 'city' },
+    { id: 'seed-pin-8', name: 'Сарай-Берке (Шинэ Сарай)', title: 'Сарай-Берке (Шинэ Сарай)', lat: 48.6667, lng: 45.3500, description: 'Берке хааны байгуулж, Өзбек хааны үед Алтан Ордны улсын цэцэглэн хөгжсөн нийслэл болсон хот.', summary: 'Берке хааны байгуулж, Өзбек хааны үед Алтан Ордны улсын цэцэглэн хөгжсөн нийслэл болсон хот.', articleSlug: 'altan-ordny-uls', category: 'city' },
+    { id: 'seed-pin-9', name: 'Болгар хот', title: 'Болгар хот', lat: 54.9833, lng: 49.0500, description: 'Ижил мөрний Булгарын төв, Алтан Ордны улсын умард худалдаа, зоос цутгах чухал хот.', summary: 'Ижил мөрний Булгарын төв, Алтан Ордны улсын умард худалдаа, зоос цутгах чухал хот.', articleSlug: 'altan-ordny-uls', category: 'city' },
+    { id: 'seed-pin-10', name: 'Бахчисарай', title: 'Бахчисарай', lat: 44.7528, lng: 33.8608, description: 'Алтан Ордны залгамж Крымийн ханлигийн нийслэл, Хансарай ордны өлгий.', summary: 'Алтан Ордны залгамж Крымийн ханлигийн нийслэл, Хансарай ордны өлгий.', articleSlug: 'altan-ordny-uls', category: 'city' },
+    { id: 'seed-pin-11', name: 'Марага', title: 'Марага', lat: 37.3919, lng: 46.2392, description: 'Хүлэгү хааны байгуулсан Ил Хаант Улсын анхны нийслэл, Насир ад-Дин ат-Тусийн одон орны оргил.', summary: 'Хүлэгү хааны байгуулсан Ил Хаант Улсын анхны нийслэл, Насир ад-Дин ат-Тусийн одон орны оргил.', articleSlug: 'il-khaant-uls', category: 'city' },
+    { id: 'seed-pin-12', name: 'Табриз', title: 'Табриз', lat: 38.0962, lng: 46.2738, description: 'Ил Хаант Улсын худалдаа, соёл, уран барилгын гол нийслэл хот.', summary: 'Ил Хаант Улсын худалдаа, соёл, уран барилгын гол нийслэл хот.', articleSlug: 'il-khaant-uls', category: 'city' },
+    { id: 'seed-pin-13', name: 'Солтание', title: 'Солтание', lat: 36.4344, lng: 48.7947, description: 'Өлзийт хааны байгуулсан Ил Хаант Улсын сүүлчийн нийслэл, алдарт Өлзийт хааны бунхан оршдог газар.', summary: 'Өлзийт хааны байгуулсан Ил Хаант Улсын сүүлчийн нийслэл, алдарт Өлзийт хааны бунхан оршдог газар.', articleSlug: 'il-khaant-uls', category: 'city' },
+    { id: 'seed-pin-14', name: 'Алмалык', title: 'Алмалык', lat: 44.2333, lng: 80.5333, description: 'Ил мөрний хөндий дэх Цагадайн улс болон Моголистаны анхны нийслэл хот.', summary: 'Ил мөрний хөндий дэх Цагадайн улс болон Моголистаны анхны нийслэл хот.', articleSlug: 'tsagada-in-uls', category: 'city' },
+    { id: 'seed-pin-15', name: 'Самарканд', title: 'Самарканд', lat: 39.6542, lng: 66.9597, description: 'Мавераннахрын сувд, Доголон Төмөрийн эзэнт гүрний нийслэл, Улугбекийн одон орны ордонтой хот.', summary: 'Мавераннахрын сувд, Доголон Төмөрийн эзэнт гүрний нийслэл, Улугбекийн одон орны ордонтой хот.', articleSlug: 'tomoriin-ezent-guren', category: 'city' },
+    { id: 'seed-pin-16', name: 'Бухар', title: 'Бухар', lat: 39.7747, lng: 64.4286, description: 'Мавераннахр дахь Торгоны замын эртний соёл, шашин, эрдэм ухааны төв хот.', summary: 'Мавераннахр дахь Торгоны замын эртний соёл, шашин, эрдэм ухааны төв хот.', articleSlug: 'maverannahr', category: 'city' },
+    { id: 'seed-pin-17', name: 'Херат', title: 'Херат', lat: 34.3529, lng: 62.2040, description: 'Шахрух хааны үед Төмөрийн эзэнт гүрний нийслэл болж, уран зураг яруу найраг цэцэглэсэн хот.', summary: 'Шахрух хааны үед Төмөрийн эзэнт гүрний нийслэл болж, уран зураг яруу найраг цэцэглэсэн хот.', articleSlug: 'tomoriin-ezent-guren', category: 'city' },
+    { id: 'seed-pin-18', name: 'Агра', title: 'Агра', lat: 27.1767, lng: 78.0081, description: 'Бабур хааны байгуулсан Их Моголын эзэнт гүрний нийслэл, Таж Махал цогцолбор орших хот.', summary: 'Бабур хааны байгуулсан Их Моголын эзэнт гүрний нийслэл, Таж Махал цогцолбор орших хот.', articleSlug: 'ikh-mogolyn-ezent-guren', category: 'city' },
+    { id: 'seed-pin-19', name: 'Хуучин Дели (Шахжаханабад)', title: 'Хуучин Дели (Шахжаханабад)', lat: 28.6562, lng: 77.2410, description: 'Шах Жахан хааны байгуулсан Их Моголын эзэнт гүрний сүр жавхлант нийслэл, Улаан цайз.', summary: 'Шах Жахан хааны байгуулсан Их Моголын эзэнт гүрний сүр жавхлант нийслэл, Улаан цайз.', articleSlug: 'ikh-mogolyn-ezent-guren', category: 'city' },
+    { id: 'seed-pin-20', name: 'Их Хүрээ (Улаанбаатар)', title: 'Их Хүрээ (Улаанбаатар)', lat: 47.9188, lng: 106.9176, description: 'Өндөр гэгээн Занабазарын өргөөнөөс эхтэй Халх Монголын шашин, соёл, улс төрийн төв.', summary: 'Өндөр гэгээн Занабазарын өргөөнөөс эхтэй Халх Монголын шашин, соёл, улс төрийн төв.', articleSlug: 'uls-toriin-butraliin-ue', category: 'city' }
+  ];
+
+  function mergeDefaultPins(existingPins) {
+    const list = Array.isArray(existingPins) ? existingPins.map(p => ({ ...p })) : [];
+    let added = false;
+    const norm = (s) => String(s || '').trim().toLowerCase();
+    for (const seed of DEFAULT_MAP_PINS) {
+      const seedName = norm(seed.name);
+      const exists = list.some(p => {
+        if (p.id && p.id === seed.id) return true;
+        if (norm(p.name || p.title) === seedName) return true;
+        const dLat = Math.abs(Number(p.lat) - seed.lat);
+        const dLng = Math.abs(Number(p.lng) - seed.lng);
+        return Number.isFinite(dLat) && Number.isFinite(dLng) && dLat < 0.01 && dLng < 0.01;
+      });
+      if (!exists) {
+        list.push({ ...seed });
+        added = true;
+      }
+    }
+    return { list, added };
+  }
+
+  // Clean Slate Empty DB (seeded with 20 default map pins)
   const emptyDB = () => ({
     articles: [],
     eras: [],
-    pins: [],
+    pins: DEFAULT_MAP_PINS.map(p => ({ ...p })),
     channels: [],
     messages: [],
     users: []
@@ -2936,7 +2996,20 @@ body.lg-scrolled .topbar {
           fsMod.onSnapshot(
             fsMod.collection(fb.store, col),
             (snap) => {
-              db[col] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+              const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+              if (col === 'pins') {
+                const merged = mergeDefaultPins(rows);
+                db.pins = merged.list;
+                try {
+                  const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+                  const localMerged = mergeDefaultPins(cached.pins || rows);
+                  if (localMerged.added || !Array.isArray(cached.pins)) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...cached, pins: localMerged.list }));
+                  }
+                } catch (_) {}
+              } else {
+                db[col] = rows;
+              }
               renderAll();
             },
             (err) => {
@@ -2975,9 +3048,19 @@ body.lg-scrolled .topbar {
     pill.textContent = 'Local';
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) db = { ...emptyDB(), ...JSON.parse(raw) };
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        db = { ...emptyDB(), ...parsed };
+        const merged = mergeDefaultPins(parsed.pins);
+        db.pins = merged.list;
+        if (merged.added || !Array.isArray(parsed.pins)) saveLocal();
+      } else {
+        db = emptyDB();
+        saveLocal();
+      }
     } catch (_) {
       db = emptyDB();
+      saveLocal();
     }
   }
 
@@ -3750,22 +3833,45 @@ body.lg-scrolled .topbar {
   // 9. HISTORICAL MAP VIEW (Leaflet + OpenStreetMap)
   // =========================================================================
   let mapCategoryFilter = 'all';
+  let mapZoomScope = 'empire';
+  let mainMapFittedOnce = false;
   const MAP_CATEGORIES = [
     { id: 'all', label: 'Бүх дурсгал' },
     { id: 'city', label: 'Эртний хот суурин' },
     { id: 'site', label: 'Түүхэн газар' },
     { id: 'battle', label: 'Тулааны талбар' }
   ];
+  const MAP_MONGOLIA_BOUNDS = [[41.5, 87.5], [52.2, 120.0]];
+  const MAP_EMPIRE_BOUNDS = [[25.0, 31.0], [56.5, 118.5]];
 
   function classifyPinCategory(p) {
     const raw = String(p.category || '').toLowerCase();
     if (raw === 'city' || raw.includes('хот') || raw.includes('суурин') || raw.includes('нийслэл')) return 'city';
     if (raw === 'battle' || raw.includes('тулаан') || raw.includes('дайн')) return 'battle';
     if (raw === 'site' || raw.includes('газар') || raw.includes('дурсгал') || raw.includes('бунхан') || raw.includes('хөшөө')) return 'site';
-    const text = `${p.title || ''} ${p.summary || ''}`.toLowerCase();
+    const text = `${p.name || p.title || ''} ${p.description || p.summary || ''}`.toLowerCase();
     if (/(тулаан|байлдаан|дайн|довтолгоо)/.test(text)) return 'battle';
     if (/(хот|нийслэл|хархорум|балбас|суурин|ордос|өргөө|хүрээ)/.test(text)) return 'city';
     return 'site';
+  }
+
+  function focusMapScope(scope, animate = true) {
+    mapZoomScope = scope === 'mongolia' ? 'mongolia' : 'empire';
+    if (mainMap) {
+      if (mapZoomScope === 'mongolia') {
+        if (animate && mainMap.flyToBounds) mainMap.flyToBounds(MAP_MONGOLIA_BOUNDS, { padding: [24, 24], duration: 0.65 });
+        else mainMap.fitBounds(MAP_MONGOLIA_BOUNDS, { padding: [24, 24] });
+      } else {
+        const pts = db.pins
+          .filter(p => Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng)))
+          .filter(p => mapCategoryFilter === 'all' || classifyPinCategory(p) === mapCategoryFilter)
+          .map(p => [Number(p.lat), Number(p.lng)]);
+        const target = pts.length >= 2 ? L.latLngBounds(pts) : MAP_EMPIRE_BOUNDS;
+        if (animate && mainMap.flyToBounds) mainMap.flyToBounds(target, { padding: [28, 28], duration: 0.65, maxZoom: 6 });
+        else mainMap.fitBounds(target, { padding: [28, 28], maxZoom: 6 });
+      }
+    }
+    renderMapFilterBar();
   }
 
   function renderMapFilterBar() {
@@ -3779,11 +3885,16 @@ body.lg-scrolled .topbar {
       bar.style.margin = '0 0 10px';
       mapEl.parentNode.insertBefore(bar, mapEl);
     }
-    bar.innerHTML = `<div class="ma-filter-pills" role="group" aria-label="Дурсгалын төрөл">${
-      MAP_CATEGORIES.map(c =>
-        `<button type="button" class="ma-filter-pill ${mapCategoryFilter === c.id ? 'active' : ''}" data-map-cat="${c.id}">${c.label}</button>`
-      ).join('')
-    }</div>`;
+    bar.innerHTML = `
+      <div class="ma-filter-pills" role="group" aria-label="Дурсгалын төрөл">${
+        MAP_CATEGORIES.map(c =>
+          `<button type="button" class="ma-filter-pill ${mapCategoryFilter === c.id ? 'active' : ''}" data-map-cat="${c.id}">${c.label}</button>`
+        ).join('')
+      }</div>
+      <div class="ma-map-zoom-group" role="group" aria-label="Газрын зургийн хамрах хүрээ">
+        <button type="button" class="ma-filter-pill ${mapZoomScope === 'mongolia' ? 'active' : ''}" data-map-zoom="mongolia">Монгол орон</button>
+        <button type="button" class="ma-filter-pill ${mapZoomScope === 'empire' ? 'active' : ''}" data-map-zoom="empire">Их Эзэнт Гүрэн</button>
+      </div>`;
     bar.querySelectorAll('[data-map-cat]').forEach(btn => {
       btn.onclick = () => {
         mapCategoryFilter = btn.dataset.mapCat || 'all';
@@ -3791,12 +3902,15 @@ body.lg-scrolled .topbar {
         initMainMap();
       };
     });
+    bar.querySelectorAll('[data-map-zoom]').forEach(btn => {
+      btn.onclick = () => focusMapScope(btn.dataset.mapZoom, true);
+    });
   }
 
   function initMainMap() {
     renderMapFilterBar();
     if (!mainMap) {
-      mainMap = L.map('history-map').setView([46.8625, 103.8467], 5);
+      mainMap = L.map('history-map').setView([43.5, 76.0], 3);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors',
         maxZoom: 19
@@ -3804,25 +3918,44 @@ body.lg-scrolled .topbar {
       mainMarkersLayer = L.layerGroup().addTo(mainMap);
     }
     mainMarkersLayer.clearLayers();
+    const visibleCoords = [];
     for (const p of db.pins) {
-      if (Number.isNaN(Number(p.lat)) || Number.isNaN(Number(p.lng))) continue;
+      const lat = Number(p.lat);
+      const lng = Number(p.lng);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
       if (mapCategoryFilter !== 'all' && classifyPinCategory(p) !== mapCategoryFilter) continue;
+      visibleCoords.push([lat, lng]);
+      const pinName = p.name || p.title || '';
+      const pinDesc = p.description || p.summary || '';
       const linkedArt = p.articleSlug ? db.articles.find(a => a.slug === p.articleSlug) : null;
       const eraLabel = p.era || (linkedArt ? linkedArt.era : '');
       const thumbUrl = p.image || (linkedArt ? getArticleThumb(linkedArt) : '');
-      const summaryText = cleanExcerpt(p.summary || (linkedArt ? linkedArt.body : ''), 130);
+      const summaryText = cleanExcerpt(pinDesc || (linkedArt ? linkedArt.body : ''), 150);
       const html = `
         <div class="popup-card">
-          ${thumbUrl ? `<img src="${escHtml(thumbUrl)}" alt="${escHtml(p.title)}" style="object-position:center 12%;">` : ''}
-          <h4>${escHtml(p.title)}</h4>
+          ${thumbUrl ? `<img src="${escHtml(thumbUrl)}" alt="${escHtml(pinName)}" style="object-position:center 12%;">` : ''}
+          <h4>${escHtml(pinName)}</h4>
           ${eraLabel ? `<div style="margin:2px 0 6px;"><span class="era-badge">${escHtml(eraLabel)}</span></div>` : ''}
           ${summaryText ? `<p>${escHtml(summaryText)}</p>` : ''}
-          ${p.articleSlug ? `<a class="btn btn-sm btn-primary" style="color:#fff;display:inline-flex;align-items:center;text-decoration:none;margin-top:6px;" href="#/article/${encodeURIComponent(p.articleSlug)}">Нийтлэл унших →</a>` : ''}
+          ${linkedArt ? `<a class="btn btn-sm btn-primary" style="color:#fff;display:inline-flex;align-items:center;text-decoration:none;margin-top:6px;" href="#/article/${encodeURIComponent(linkedArt.slug)}">Нийтлэл унших →</a>` : ''}
         </div>
       `;
-      L.marker([Number(p.lat), Number(p.lng)]).bindPopup(html).addTo(mainMarkersLayer);
+      L.marker([lat, lng]).bindPopup(html).addTo(mainMarkersLayer);
     }
-    setTimeout(() => { if (mainMap) mainMap.invalidateSize(); }, 60);
+    setTimeout(() => {
+      if (!mainMap) return;
+      mainMap.invalidateSize();
+      if (!mainMapFittedOnce) {
+        mainMapFittedOnce = true;
+        if (mapZoomScope === 'mongolia') {
+          mainMap.fitBounds(MAP_MONGOLIA_BOUNDS, { padding: [24, 24] });
+        } else if (visibleCoords.length >= 2) {
+          mainMap.fitBounds(L.latLngBounds(visibleCoords), { padding: [28, 28], maxZoom: 6 });
+        } else {
+          mainMap.fitBounds(MAP_EMPIRE_BOUNDS, { padding: [28, 28] });
+        }
+      }
+    }, 80);
   }
 
   // =========================================================================
@@ -4289,14 +4422,19 @@ body.lg-scrolled .topbar {
 
   document.getElementById('admin-pin-form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const pinName = document.getElementById('pf-title').value.trim();
+    const pinDesc = document.getElementById('pf-summary').value.trim();
     const pin = {
       id: document.getElementById('pf-id').value || uid('pin'),
-      title: document.getElementById('pf-title').value.trim(),
+      name: pinName,
+      title: pinName,
       articleSlug: document.getElementById('pf-article').value,
+      category: document.getElementById('pf-category').value || 'site',
       lat: Number(document.getElementById('pf-lat').value),
       lng: Number(document.getElementById('pf-lng').value),
       image: document.getElementById('pf-img').value.trim(),
-      summary: document.getElementById('pf-summary').value.trim()
+      description: pinDesc,
+      summary: pinDesc
     };
     await persistDoc('pins', pin);
     e.target.reset();
@@ -4426,7 +4564,7 @@ body.lg-scrolled .topbar {
       <tr><th>Газар</th><th>Координат</th><th>Үйлдэл</th></tr>
       ${db.pins.map(p => `
         <tr>
-          <td>${escHtml(p.title)}</td>
+          <td>${escHtml(p.name || p.title)}</td>
           <td>${Number(p.lat).toFixed(4)}, ${Number(p.lng).toFixed(4)}</td>
           <td>
             <button type="button" class="btn btn-sm" data-epin="${escHtml(p.id)}">Засах</button>
@@ -4439,12 +4577,13 @@ body.lg-scrolled .topbar {
       b.onclick = () => {
         const p = db.pins.find(x => x.id === b.dataset.epin);
         document.getElementById('pf-id').value = p.id;
-        document.getElementById('pf-title').value = p.title;
+        document.getElementById('pf-title').value = p.name || p.title || '';
         document.getElementById('pf-article').value = p.articleSlug || '';
+        document.getElementById('pf-category').value = classifyPinCategory(p);
         document.getElementById('pf-lat').value = p.lat;
         document.getElementById('pf-lng').value = p.lng;
         document.getElementById('pf-img').value = p.image || '';
-        document.getElementById('pf-summary').value = p.summary || '';
+        document.getElementById('pf-summary').value = p.description || p.summary || '';
       };
     });
     document.querySelectorAll('[data-dpin]').forEach(b => {
