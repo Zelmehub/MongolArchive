@@ -4333,6 +4333,135 @@ body::before, body::after, .lg-aurora, .aurora-bg {
   color: var(--sys-label) !important;
 }
 /* === END FINAL APPLE DESIGN POLISH === */
+
+/* === EXACT APPLE 3-COLUMN SKELETON (.ma-boot-card / .ma-skel-bar) === */
+#ma-boot-loader {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  background: var(--sys-bg) !important;
+  background-image: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: block !important;
+  overflow: hidden !important;
+}
+
+#ma-boot-loader::before {
+  content: "" !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 52px !important;
+  background: var(--sys-chrome) !important;
+  backdrop-filter: saturate(180%) blur(28px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(28px) !important;
+  border-bottom: 0.5px solid var(--sys-sep) !important;
+  z-index: 10000 !important;
+}
+
+#ma-boot-loader > div {
+  position: fixed !important;
+  top: 64px !important;
+  bottom: 16px !important;
+  left: 16px !important;
+  right: 16px !important;
+  display: grid !important;
+  grid-template-columns: 272px minmax(0, 1fr) 272px !important;
+  gap: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  box-sizing: border-box !important;
+}
+
+#ma-boot-loader .ma-boot-card {
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 20px 18px !important;
+  border-radius: 14px !important;
+  border: none !important;
+  background: var(--sys-surface) !important;
+  box-shadow: var(--sys-shadow-card) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+#ma-boot-loader .ma-boot-card:nth-child(2) {
+  padding: 28px 34px !important;
+}
+
+#ma-boot-loader .ma-skel-bar {
+  background: linear-gradient(90deg, var(--sys-fill) 25%, var(--sys-surface-2) 50%, var(--sys-fill) 75%) !important;
+  background-size: 200% 100% !important;
+  animation: maSysShimmer 1.25s ease-in-out infinite !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+#ma-boot-loader .ma-skel-title {
+  height: 30px !important;
+  border-radius: 8px !important;
+  margin-bottom: 14px !important;
+}
+
+#ma-boot-loader .ma-skel-sub {
+  height: 20px !important;
+  width: 48% !important;
+  margin: 22px 0 12px !important;
+}
+
+#ma-boot-loader .ma-skel-pills {
+  display: flex !important;
+  gap: 8px !important;
+  margin-bottom: 20px !important;
+}
+
+#ma-boot-loader .ma-skel-pill {
+  height: 22px !important;
+  border-radius: 6px !important;
+}
+
+@media (min-width: 1025px) and (max-width: 1240px) {
+  #ma-boot-loader > div {
+    grid-template-columns: 232px minmax(0, 1fr) 232px !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  #ma-boot-loader > div {
+    top: 56px !important;
+    bottom: 76px !important;
+    left: 8px !important;
+    right: 8px !important;
+    grid-template-columns: 1fr !important;
+  }
+  #ma-boot-loader .ma-boot-card:first-child,
+  #ma-boot-loader .ma-boot-card:last-child {
+    display: none !important;
+  }
+  #ma-boot-loader .ma-boot-card {
+    border-radius: 12px !important;
+    padding: 18px 16px !important;
+  }
+  #ma-boot-loader::before {
+    height: 50px !important;
+  }
+}
+/* === END EXACT APPLE 3-COLUMN SKELETON === */
 </style>
 <link rel="preconnect" href="https://translate.google.com" crossorigin>
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
