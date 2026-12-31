@@ -2689,49 +2689,129 @@ body.lg-scrolled .topbar {
   const STORAGE_KEY = 'mongolarchive_db_v1';
   const SESSION_KEY = 'mongolarchive_session_v1';
 
-  // 20 Historically Accurate Default Map Pins (Eurasia & Mongolia)
+  // 20 Historically Accurate Default Map Pins (Eurasia & Mongolia) with Wikimedia Commons Thumbnails
   const DEFAULT_MAP_PINS = [
-    { id: 'seed-pin-1', name: 'Хархорум (Karakorum)', title: 'Хархорум (Karakorum)', lat: 47.1975, lng: 102.8236, description: 'Их Монгол Улсын нийслэл, Өгөөдэй хааны байгуулсан эзэнт гүрний улс төр, худалдааны төв.', summary: 'Их Монгол Улсын нийслэл, Өгөөдэй хааны байгуулсан эзэнт гүрний улс төр, худалдааны төв.', articleSlug: 'ikh-mongol-uls', category: 'city' },
-    { id: 'seed-pin-2', name: 'Аварга орд', title: 'Аварга орд', lat: 47.1167, lng: 109.1667, description: 'Чингис хааны анхны их орд өргөө, 1206 оны Их Хуралдай болсон түүхэн газар (Хэнтий аймаг).', summary: 'Чингис хааны анхны их орд өргөө, 1206 оны Их Хуралдай болсон түүхэн газар (Хэнтий аймаг).', articleSlug: 'ikh-mongol-uls', category: 'site' },
-    { id: 'seed-pin-3', name: 'Орду-Балык (Хар балгас)', title: 'Орду-Балык (Хар балгас)', lat: 47.4314, lng: 102.6606, description: 'Уйгурын хаант улсын нийслэл, Орхоны хөндий дэх дундад зууны томоохон хот суурин.', summary: 'Уйгурын хаант улсын нийслэл, Орхоны хөндий дэх дундад зууны томоохон хот суурин.', articleSlug: 'uiguryin-khaant-uls', category: 'city' },
-    { id: 'seed-pin-4', name: 'Луут хот (Лунчэн)', title: 'Луут хот (Лунчэн)', lat: 47.8833, lng: 101.4500, description: 'Хүннү гүрний хаадын их тахилга, хуралдай хийдэг байсан түүхэн төв (Архангай).', summary: 'Хүннү гүрний хаадын их тахилга, хуралдай хийдэг байсан түүхэн төв (Архангай).', articleSlug: '', category: 'site' },
-    { id: 'seed-pin-5', name: 'Дайду (Ханбалык / Бээжин)', title: 'Дайду (Ханбалык / Бээжин)', lat: 39.9042, lng: 116.4074, description: 'Хубилай хааны байгуулсан Их Юань гүрний өвлийн нийслэл.', summary: 'Хубилай хааны байгуулсан Их Юань гүрний өвлийн нийслэл.', articleSlug: 'yuan-guren', category: 'city' },
-    { id: 'seed-pin-6', name: 'Шанду (Дээд нийслэл)', title: 'Шанду (Дээд нийслэл)', lat: 42.3597, lng: 116.1789, description: 'Юань гүрний зуны нийслэл, Марко Поло Хубилай хаантай уулзсан түүхэн хот.', summary: 'Юань гүрний зуны нийслэл, Марко Поло Хубилай хаантай уулзсан түүхэн хот.', articleSlug: 'yuan-guren', category: 'city' },
-    { id: 'seed-pin-7', name: 'Сарай-Бат (Хуучин Сарай)', title: 'Сарай-Бат (Хуучин Сарай)', lat: 47.1833, lng: 47.4667, description: 'Бат хааны 1242 онд Ижил мөрний адагт байгуулсан Алтан Ордны улсын анхны нийслэл.', summary: 'Бат хааны 1242 онд Ижил мөрний адагт байгуулсан Алтан Ордны улсын анхны нийслэл.', articleSlug: 'altan-ordny-uls', category: 'city' },
-    { id: 'seed-pin-8', name: 'Сарай-Берке (Шинэ Сарай)', title: 'Сарай-Берке (Шинэ Сарай)', lat: 48.6667, lng: 45.3500, description: 'Берке хааны байгуулж, Өзбек хааны үед Алтан Ордны улсын цэцэглэн хөгжсөн нийслэл болсон хот.', summary: 'Берке хааны байгуулж, Өзбек хааны үед Алтан Ордны улсын цэцэглэн хөгжсөн нийслэл болсон хот.', articleSlug: 'altan-ordny-uls', category: 'city' },
-    { id: 'seed-pin-9', name: 'Болгар хот', title: 'Болгар хот', lat: 54.9833, lng: 49.0500, description: 'Ижил мөрний Булгарын төв, Алтан Ордны улсын умард худалдаа, зоос цутгах чухал хот.', summary: 'Ижил мөрний Булгарын төв, Алтан Ордны улсын умард худалдаа, зоос цутгах чухал хот.', articleSlug: 'altan-ordny-uls', category: 'city' },
-    { id: 'seed-pin-10', name: 'Бахчисарай', title: 'Бахчисарай', lat: 44.7528, lng: 33.8608, description: 'Алтан Ордны залгамж Крымийн ханлигийн нийслэл, Хансарай ордны өлгий.', summary: 'Алтан Ордны залгамж Крымийн ханлигийн нийслэл, Хансарай ордны өлгий.', articleSlug: 'altan-ordny-uls', category: 'city' },
-    { id: 'seed-pin-11', name: 'Марага', title: 'Марага', lat: 37.3919, lng: 46.2392, description: 'Хүлэгү хааны байгуулсан Ил Хаант Улсын анхны нийслэл, Насир ад-Дин ат-Тусийн одон орны оргил.', summary: 'Хүлэгү хааны байгуулсан Ил Хаант Улсын анхны нийслэл, Насир ад-Дин ат-Тусийн одон орны оргил.', articleSlug: 'il-khaant-uls', category: 'city' },
-    { id: 'seed-pin-12', name: 'Табриз', title: 'Табриз', lat: 38.0962, lng: 46.2738, description: 'Ил Хаант Улсын худалдаа, соёл, уран барилгын гол нийслэл хот.', summary: 'Ил Хаант Улсын худалдаа, соёл, уран барилгын гол нийслэл хот.', articleSlug: 'il-khaant-uls', category: 'city' },
-    { id: 'seed-pin-13', name: 'Солтание', title: 'Солтание', lat: 36.4344, lng: 48.7947, description: 'Өлзийт хааны байгуулсан Ил Хаант Улсын сүүлчийн нийслэл, алдарт Өлзийт хааны бунхан оршдог газар.', summary: 'Өлзийт хааны байгуулсан Ил Хаант Улсын сүүлчийн нийслэл, алдарт Өлзийт хааны бунхан оршдог газар.', articleSlug: 'il-khaant-uls', category: 'city' },
-    { id: 'seed-pin-14', name: 'Алмалык', title: 'Алмалык', lat: 44.2333, lng: 80.5333, description: 'Ил мөрний хөндий дэх Цагадайн улс болон Моголистаны анхны нийслэл хот.', summary: 'Ил мөрний хөндий дэх Цагадайн улс болон Моголистаны анхны нийслэл хот.', articleSlug: 'tsagada-in-uls', category: 'city' },
-    { id: 'seed-pin-15', name: 'Самарканд', title: 'Самарканд', lat: 39.6542, lng: 66.9597, description: 'Мавераннахрын сувд, Доголон Төмөрийн эзэнт гүрний нийслэл, Улугбекийн одон орны ордонтой хот.', summary: 'Мавераннахрын сувд, Доголон Төмөрийн эзэнт гүрний нийслэл, Улугбекийн одон орны ордонтой хот.', articleSlug: 'tomoriin-ezent-guren', category: 'city' },
-    { id: 'seed-pin-16', name: 'Бухар', title: 'Бухар', lat: 39.7747, lng: 64.4286, description: 'Мавераннахр дахь Торгоны замын эртний соёл, шашин, эрдэм ухааны төв хот.', summary: 'Мавераннахр дахь Торгоны замын эртний соёл, шашин, эрдэм ухааны төв хот.', articleSlug: 'maverannahr', category: 'city' },
-    { id: 'seed-pin-17', name: 'Херат', title: 'Херат', lat: 34.3529, lng: 62.2040, description: 'Шахрух хааны үед Төмөрийн эзэнт гүрний нийслэл болж, уран зураг яруу найраг цэцэглэсэн хот.', summary: 'Шахрух хааны үед Төмөрийн эзэнт гүрний нийслэл болж, уран зураг яруу найраг цэцэглэсэн хот.', articleSlug: 'tomoriin-ezent-guren', category: 'city' },
-    { id: 'seed-pin-18', name: 'Агра', title: 'Агра', lat: 27.1767, lng: 78.0081, description: 'Бабур хааны байгуулсан Их Моголын эзэнт гүрний нийслэл, Таж Махал цогцолбор орших хот.', summary: 'Бабур хааны байгуулсан Их Моголын эзэнт гүрний нийслэл, Таж Махал цогцолбор орших хот.', articleSlug: 'ikh-mogolyn-ezent-guren', category: 'city' },
-    { id: 'seed-pin-19', name: 'Хуучин Дели (Шахжаханабад)', title: 'Хуучин Дели (Шахжаханабад)', lat: 28.6562, lng: 77.2410, description: 'Шах Жахан хааны байгуулсан Их Моголын эзэнт гүрний сүр жавхлант нийслэл, Улаан цайз.', summary: 'Шах Жахан хааны байгуулсан Их Моголын эзэнт гүрний сүр жавхлант нийслэл, Улаан цайз.', articleSlug: 'ikh-mogolyn-ezent-guren', category: 'city' },
-    { id: 'seed-pin-20', name: 'Их Хүрээ (Улаанбаатар)', title: 'Их Хүрээ (Улаанбаатар)', lat: 47.9188, lng: 106.9176, description: 'Өндөр гэгээн Занабазарын өргөөнөөс эхтэй Халх Монголын шашин, соёл, улс төрийн төв.', summary: 'Өндөр гэгээн Занабазарын өргөөнөөс эхтэй Халх Монголын шашин, соёл, улс төрийн төв.', articleSlug: 'uls-toriin-butraliin-ue', category: 'city' }
+    { id: 'seed-pin-1', name: 'Хархорум (Karakorum)', title: 'Хархорум (Karakorum)', lat: 47.1975, lng: 102.8236, description: 'Их Монгол Улсын нийслэл, Өгөөдэй хааны байгуулсан эзэнт гүрний улс төр, худалдааны төв.', summary: 'Их Монгол Улсын нийслэл, Өгөөдэй хааны байгуулсан эзэнт гүрний улс төр, худалдааны төв.', articleSlug: 'ikh-mongol-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Erdene_Zuu_Monastery_Karakorum.jpg/640px-Erdene_Zuu_Monastery_Karakorum.jpg' },
+    { id: 'seed-pin-2', name: 'Аварга орд', title: 'Аварга орд', lat: 47.1167, lng: 109.1667, description: 'Чингис хааны анхны их орд өргөө, 1206 оны Их Хуралдай болсон түүхэн газар (Хэнтий аймаг).', summary: 'Чингис хааны анхны их орд өргөө, 1206 оны Их Хуралдай болсон түүхэн газар (Хэнтий аймаг).', articleSlug: 'ikh-mongol-uls', category: 'site', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Genghis_Khan_monument_at_Deluun_Boldog.jpg/640px-Genghis_Khan_monument_at_Deluun_Boldog.jpg' },
+    { id: 'seed-pin-3', name: 'Орду-Балык (Хар балгас)', title: 'Орду-Балык (Хар балгас)', lat: 47.4314, lng: 102.6606, description: 'Уйгурын хаант улсын нийслэл, Орхоны хөндий дэх дундад зууны томоохон хот суурин.', summary: 'Уйгурын хаант улсын нийслэл, Орхоны хөндий дэх дундад зууны томоохон хот суурин.', articleSlug: 'uiguryin-khaant-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Ordu-Baliq_ruins.jpg/640px-Ordu-Baliq_ruins.jpg' },
+    { id: 'seed-pin-4', name: 'Луут хот (Лунчэн)', title: 'Луут хот (Лунчэн)', lat: 47.8833, lng: 101.4500, description: 'Хүннү гүрний хаадын их тахилга, хуралдай хийдэг байсан түүхэн төв (Архангай).', summary: 'Хүннү гүрний хаадын их тахилга, хуралдай хийдэг байсан түүхэн төв (Архангай).', articleSlug: '', category: 'site', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Orkhon_Valley_Mongolia.jpg/640px-Orkhon_Valley_Mongolia.jpg' },
+    { id: 'seed-pin-5', name: 'Дайду (Ханбалык / Бээжин)', title: 'Дайду (Ханбалык / Бээжин)', lat: 39.9042, lng: 116.4074, description: 'Хубилай хааны байгуулсан Их Юань гүрний өвлийн нийслэл.', summary: 'Хубилай хааны байгуулсан Их Юань гүрний өвлийн нийслэл.', articleSlug: 'yuan-guren', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Forbidden_City_Beijing_Shenwumen_Gate.jpg/640px-Forbidden_City_Beijing_Shenwumen_Gate.jpg' },
+    { id: 'seed-pin-6', name: 'Шанду (Дээд нийслэл)', title: 'Шанду (Дээд нийслэл)', lat: 42.3597, lng: 116.1789, description: 'Юань гүрний зуны нийслэл, Марко Поло Хубилай хаантай уулзсан түүхэн хот.', summary: 'Юань гүрний зуны нийслэл, Марко Поло Хубилай хаантай уулзсан түүхэн хот.', articleSlug: 'yuan-guren', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Site_of_Xanadu.jpg/640px-Site_of_Xanadu.jpg' },
+    { id: 'seed-pin-7', name: 'Сарай-Бат (Хуучин Сарай)', title: 'Сарай-Бат (Хуучин Сарай)', lat: 47.1833, lng: 47.4667, description: 'Бат хааны 1242 онд Ижил мөрний адагт байгуулсан Алтан Ордны улсын анхны нийслэл.', summary: 'Бат хааны 1242 онд Ижил мөрний адагт байгуулсан Алтан Ордны улсын анхны нийслэл.', articleSlug: 'altan-ordny-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Sarai_Batu_reconstruction.jpg/640px-Sarai_Batu_reconstruction.jpg' },
+    { id: 'seed-pin-8', name: 'Сарай-Берке (Шинэ Сарай)', title: 'Сарай-Берке (Шинэ Сарай)', lat: 48.6667, lng: 45.3500, description: 'Берке хааны байгуулж, Өзбек хааны үед Алтан Ордны улсын цэцэглэн хөгжсөн нийслэл болсон хот.', summary: 'Берке хааны байгуулж, Өзбек хааны үед Алтан Ордны улсын цэцэглэн хөгжсөн нийслэл болсон хот.', articleSlug: 'altan-ordny-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Volga_river_near_Volgograd.jpg/640px-Volga_river_near_Volgograd.jpg' },
+    { id: 'seed-pin-9', name: 'Болгар хот', title: 'Болгар хот', lat: 54.9833, lng: 49.0500, description: 'Ижил мөрний Булгарын төв, Алтан Ордны улсын умард худалдаа, зоос цутгах чухал хот.', summary: 'Ижил мөрний Булгарын төв, Алтан Ордны улсын умард худалдаа, зоос цутгах чухал хот.', articleSlug: 'altan-ordny-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Bolgar_settlement_Tatarstan.jpg/640px-Bolgar_settlement_Tatarstan.jpg' },
+    { id: 'seed-pin-10', name: 'Бахчисарай', title: 'Бахчисарай', lat: 44.7528, lng: 33.8608, description: 'Алтан Ордны залгамж Крымийн ханлигийн нийслэл, Хансарай ордны өлгий.', summary: 'Алтан Ордны залгамж Крымийн ханлигийн нийслэл, Хансарай ордны өлгий.', articleSlug: 'altan-ordny-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Bakhchisaray_Palace.jpg/640px-Bakhchisaray_Palace.jpg' },
+    { id: 'seed-pin-11', name: 'Марага', title: 'Марага', lat: 37.3919, lng: 46.2392, description: 'Хүлэгү хааны байгуулсан Ил Хаант Улсын анхны нийслэл, Насир ад-Дин ат-Тусийн одон орны оргил.', summary: 'Хүлэгү хааны байгуулсан Ил Хаант Улсын анхны нийслэл, Насир ад-Дин ат-Тусийн одон орны оргил.', articleSlug: 'il-khaant-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Maragheh_observatory.jpg/640px-Maragheh_observatory.jpg' },
+    { id: 'seed-pin-12', name: 'Табриз', title: 'Табриз', lat: 38.0962, lng: 46.2738, description: 'Ил Хаант Улсын худалдаа, соёл, уран барилгын гол нийслэл хот.', summary: 'Ил Хаант Улсын худалдаа, соёл, уран барилгын гол нийслэл хот.', articleSlug: 'il-khaant-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Blue_Mosque_Tabriz.jpg/640px-Blue_Mosque_Tabriz.jpg' },
+    { id: 'seed-pin-13', name: 'Солтание', title: 'Солтание', lat: 36.4344, lng: 48.7947, description: 'Өлзийт хааны байгуулсан Ил Хаант Улсын сүүлчийн нийслэл, алдарт Өлзийт хааны бунхан оршдог газар.', summary: 'Өлзийт хааны байгуулсан Ил Хаант Улсын сүүлчийн нийслэл, алдарт Өлзийт хааны бунхан оршдог газар.', articleSlug: 'il-khaant-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Soltaniyeh_Dome.jpg/640px-Soltaniyeh_Dome.jpg' },
+    { id: 'seed-pin-14', name: 'Алмалык', title: 'Алмалык', lat: 44.2333, lng: 80.5333, description: 'Ил мөрний хөндий дэх Цагадайн улс болон Моголистаны анхны нийслэл хот.', summary: 'Ил мөрний хөндий дэх Цагадайн улс болон Моголистаны анхны нийслэл хот.', articleSlug: 'tsagada-in-uls', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Ili_River_valley.jpg/640px-Ili_River_valley.jpg' },
+    { id: 'seed-pin-15', name: 'Самарканд', title: 'Самарканд', lat: 39.6542, lng: 66.9597, description: 'Мавераннахрын сувд, Доголон Төмөрийн эзэнт гүрний нийслэл, Улугбекийн одон орны ордонтой хот.', summary: 'Мавераннахрын сувд, Доголон Төмөрийн эзэнт гүрний нийслэл, Улугбекийн одон орны ордонтой хот.', articleSlug: 'tomoriin-ezent-guren', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Registan_Square_Samarkand.jpg/640px-Registan_Square_Samarkand.jpg' },
+    { id: 'seed-pin-16', name: 'Бухар', title: 'Бухар', lat: 39.7747, lng: 64.4286, description: 'Мавераннахр дахь Торгоны замын эртний соёл, шашин, эрдэм ухааны төв хот.', summary: 'Мавераннахр дахь Торгоны замын эртний соёл, шашин, эрдэм ухааны төв хот.', articleSlug: 'maverannahr', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Po-i-Kalyan_Bukhara.jpg/640px-Po-i-Kalyan_Bukhara.jpg' },
+    { id: 'seed-pin-17', name: 'Херат', title: 'Херат', lat: 34.3529, lng: 62.2040, description: 'Шахрух хааны үед Төмөрийн эзэнт гүрний нийслэл болж, уран зураг яруу найраг цэцэглэсэн хот.', summary: 'Шахрух хааны үед Төмөрийн эзэнт гүрний нийслэл болж, уран зураг яруу найраг цэцэглэсэн хот.', articleSlug: 'tomoriin-ezent-guren', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Citadel_of_Herat.jpg/640px-Citadel_of_Herat.jpg' },
+    { id: 'seed-pin-18', name: 'Агра', title: 'Агра', lat: 27.1767, lng: 78.0081, description: 'Бабур хааны байгуулсан Их Моголын эзэнт гүрний нийслэл, Таж Махал цогцолбор орших хот.', summary: 'Бабур хааны байгуулсан Их Моголын эзэнт гүрний нийслэл, Таж Махал цогцолбор орших хот.', articleSlug: 'ikh-mogolyn-ezent-guren', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Taj_Mahal%2C_Agra%2C_India_edit3.jpg/640px-Taj_Mahal%2C_Agra%2C_India_edit3.jpg' },
+    { id: 'seed-pin-19', name: 'Хуучин Дели (Шахжаханабад)', title: 'Хуучин Дели (Шахжаханабад)', lat: 28.6562, lng: 77.2410, description: 'Шах Жахан хааны байгуулсан Их Моголын эзэнт гүрний сүр жавхлант нийслэл, Улаан цайз.', summary: 'Шах Жахан хааны байгуулсан Их Моголын эзэнт гүрний сүр жавхлант нийслэл, Улаан цайз.', articleSlug: 'ikh-mogolyn-ezent-guren', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Delhi_fort.jpg/640px-Delhi_fort.jpg' },
+    { id: 'seed-pin-20', name: 'Их Хүрээ (Улаанбаатар)', title: 'Их Хүрээ (Улаанбаатар)', lat: 47.9188, lng: 106.9176, description: 'Өндөр гэгээн Занабазарын өргөөнөөс эхтэй Халх Монголын шашин, соёл, улс төрийн төв.', summary: 'Өндөр гэгээн Занабазарын өргөөнөөс эхтэй Халх Монголын шашин, соёл, улс төрийн төв.', articleSlug: 'uls-toriin-butraliin-ue', category: 'city', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Gandan_Monastery_Ulaanbaatar.jpg/640px-Gandan_Monastery_Ulaanbaatar.jpg' }
   ];
 
-  function mergeDefaultPins(existingPins) {
-    const list = Array.isArray(existingPins) ? existingPins.map(p => ({ ...p })) : [];
-    let added = false;
-    const norm = (s) => String(s || '').trim().toLowerCase();
-    for (const seed of DEFAULT_MAP_PINS) {
-      const seedName = norm(seed.name);
-      const exists = list.some(p => {
-        if (p.id && p.id === seed.id) return true;
-        if (norm(p.name || p.title) === seedName) return true;
-        const dLat = Math.abs(Number(p.lat) - seed.lat);
-        const dLng = Math.abs(Number(p.lng) - seed.lng);
-        return Number.isFinite(dLat) && Number.isFinite(dLng) && dLat < 0.01 && dLng < 0.01;
-      });
-      if (!exists) {
-        list.push({ ...seed });
-        added = true;
+  function normalizePinName(raw) {
+    return String(raw || '')
+      .replace(/\([^)]*\)/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  function areSameMapLocation(a, b) {
+    if (!a || !b) return false;
+    if (a.id && b.id && a.id === b.id) return true;
+    const na = normalizePinName(a.name || a.title);
+    const nb = normalizePinName(b.name || b.title);
+    if (na && nb && na === nb) return true;
+    const dLat = Math.abs(Number(a.lat) - Number(b.lat));
+    const dLng = Math.abs(Number(a.lng) - Number(b.lng));
+    return Number.isFinite(dLat) && Number.isFinite(dLng) && dLat < 0.15 && dLng < 0.15;
+  }
+
+  function pinQualityScore(p) {
+    let score = 0;
+    if (String(p.image || p.img || '').trim()) score += 4;
+    if (String(p.articleSlug || '').trim()) score += 2;
+    if (String(p.description || p.summary || '').trim().length > 20) score += 1;
+    if (p.id && !String(p.id).startsWith('seed-pin-')) score += 0.5;
+    return score;
+  }
+
+  function combinePinPair(primary, secondary) {
+    const pick = pinQualityScore(secondary) > pinQualityScore(primary) ? secondary : primary;
+    const other = pick === secondary ? primary : secondary;
+    const name = pick.name || pick.title || other.name || other.title || '';
+    const desc = pick.description || pick.summary || other.description || other.summary || '';
+    const img = String(pick.image || pick.img || other.image || other.img || '').trim();
+    const slug = String(pick.articleSlug || other.articleSlug || '').trim();
+    const cat = pick.category || other.category || 'site';
+    return {
+      ...other,
+      ...pick,
+      name,
+      title: name,
+      description: desc,
+      summary: desc,
+      image: img,
+      articleSlug: slug,
+      category: cat
+    };
+  }
+
+  function dedupeMapPins(rawPins) {
+    const list = [];
+    let changed = false;
+    for (const item of (Array.isArray(rawPins) ? rawPins : [])) {
+      if (!item || typeof item !== 'object') { changed = true; continue; }
+      const idx = list.findIndex(existing => areSameMapLocation(existing, item));
+      if (idx >= 0) {
+        list[idx] = combinePinPair(list[idx], item);
+        changed = true;
+      } else {
+        const name = item.name || item.title || '';
+        const desc = item.description || item.summary || '';
+        const img = String(item.image || item.img || '').trim();
+        list.push({ ...item, name, title: name, description: desc, summary: desc, image: img });
       }
     }
-    return { list, added };
+    return { list, changed };
+  }
+
+  function mergeDefaultPins(existingPins) {
+    const deduped = dedupeMapPins(existingPins);
+    const list = deduped.list;
+    let changed = deduped.changed;
+    for (const seed of DEFAULT_MAP_PINS) {
+      const idx = list.findIndex(p => areSameMapLocation(p, seed));
+      if (idx >= 0) {
+        const cur = list[idx];
+        if (!cur.image && seed.image) {
+          cur.image = seed.image;
+          changed = true;
+        }
+        if (!cur.articleSlug && seed.articleSlug) {
+          cur.articleSlug = seed.articleSlug;
+          changed = true;
+        }
+        if (!cur.description && seed.description) {
+          cur.description = seed.description;
+          cur.summary = seed.summary;
+          changed = true;
+        }
+        if (!cur.category && seed.category) {
+          cur.category = seed.category;
+          changed = true;
+        }
+      } else {
+        list.push({ ...seed });
+        changed = true;
+      }
+    }
+    return { list, added: changed, changed };
   }
 
   // Clean Slate Empty DB (seeded with 20 default map pins)
@@ -3929,11 +4009,11 @@ body.lg-scrolled .topbar {
       const pinDesc = p.description || p.summary || '';
       const linkedArt = p.articleSlug ? db.articles.find(a => a.slug === p.articleSlug) : null;
       const eraLabel = p.era || (linkedArt ? linkedArt.era : '');
-      const thumbUrl = p.image || (linkedArt ? getArticleThumb(linkedArt) : '');
+      const thumbUrl = p.image || p.img || (linkedArt ? getArticleThumb(linkedArt) : '');
       const summaryText = cleanExcerpt(pinDesc || (linkedArt ? linkedArt.body : ''), 150);
       const html = `
         <div class="popup-card">
-          ${thumbUrl ? `<img src="${escHtml(thumbUrl)}" alt="${escHtml(pinName)}" style="object-position:center 12%;">` : ''}
+          ${thumbUrl ? `<img src="${escHtml(thumbUrl)}" alt="${escHtml(pinName)}" loading="lazy" style="width:100%;height:130px;object-fit:cover;object-position:center 12%;border-radius:8px;" onerror="this.style.display='none'">` : ''}
           <h4>${escHtml(pinName)}</h4>
           ${eraLabel ? `<div style="margin:2px 0 6px;"><span class="era-badge">${escHtml(eraLabel)}</span></div>` : ''}
           ${summaryText ? `<p>${escHtml(summaryText)}</p>` : ''}
