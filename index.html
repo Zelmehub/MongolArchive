@@ -1034,7 +1034,8 @@ body.lg-scrolled .topbar {
   max-height: 120px;
 }
 .infobox-img-wrap { padding: 12px; text-align: center; border-bottom: 0.5px solid var(--separator); }
-.infobox-img-wrap img { width: 100%; max-height: 360px; object-fit: contain; object-position: top center; background: var(--surface-alt); border-radius: var(--radius-sm); cursor: zoom-in; display: block; }
+.infobox-img-wrap img { width: 100%; max-height: 210px; object-fit: contain; object-position: center; background: #f8fafc; border-radius: 6px; cursor: zoom-in; display: block; }
+[data-theme="dark"] .infobox-img-wrap img { background: var(--surface-alt); }
 .infobox-caption { font-size: 12px; color: var(--text-muted); margin-top: 8px; line-height: 1.4; }
 .infobox-symbols {
   display: grid;
@@ -4208,6 +4209,188 @@ body.lg-scrolled .topbar {
     });
   }
 
+  // Parse both == Heading == and Markdown ## / ### headings (even inline without double newline)
+  function parseArticleBody(rawBody) {
+    let text = String(rawBody || '').replace(/\r\n?/g, '\n').trim();
+    if (!text) return '';
+
+    // Ensure inline wiki/markdown headings always start on their own line even if preceded by text
+    text = text
+      .replace(/([^\n])[ \t]+(===\s*[^=\n]+?\s*===)/g, '$1\n\n$2')
+      .replace(/([^\n])[ \t]+(==\s*[^=\n]+?\s*==)/g, '$1\n\n$2')
+      .replace(/([^\n])[ \t]+(###[ \t]+[^\n]+)/g, '$1\n\n$2')
+      .replace(/([^\n])[ \t]+(##[ \t]+[^\n]+)/g, '$1\n\n$2');
+
+    // Convert wiki == / === and markdown ## / ### headings on their own lines into <h2> / <h3>
+    const convertHeadingLine = (line) => {
+      const t = line.trim();
+      let m = t.match(/^===\s*(.+?)\s*===$/);
+      if (m) return `<h3>${m[1].trim()}</h3>`;
+      m = t.match(/^==\s*(.+?)\s*==$/);
+      if (m) return `<h2>${m[1].trim()}</h2>`;
+      m = t.match(/^###[ \t]+(.+?)[ \t]*#*$/);
+      if (m) return `<h3>${m[1].trim()}</h3>`;
+      m = t.match(/^##[ \t]+(.+?)[ \t]*#*$/);
+      if (m) return `<h2>${m[1].trim()}</h2>`;
+      return null;
+    };
+
+    const hasBlockHtml = /<(p|div|h[1-6]|ul|ol|li|table|figure|blockquote|section)\b/i.test(text);
+    let htmlOut = '';
+    if (hasBlockHtml) {
+      // Preserve authored HTML while converting any raw ## / ### / == headings
+      htmlOut = text.split('\n').map(line => {
+        const h = convertHeadingLine(line);
+        if (h) return h;
+        // Also fix headings wrapped inside bare <p>## Heading</p>
+        return line
+          .replace(/<p[^>]*>\s*===\s*(.+?)\s*===\s*<\/p>/gi, '<h3>$1</h3>')
+          .replace(/<p[^>]*>\s*==\s*(.+?)\s*==\s*<\/p>/gi, '<h2>$1</h2>')
+          .replace(/<p[^>]*>\s*###[ \t]+(.+?)\s*<\/p>/gi, '<h3>$1</h3>')
+          .replace(/<p[^>]*>\s*##[ \t]+(.+?)\s*<\/p>/gi, '<h2>$1</h2>');
+      }).join('\n');
+    } else {
+      // Pure plain-text / Markdown article: split into headings and paragraphs
+      const lines = text.split('\n');
+      const out = [];
+      let buf = [];
+      const flushBuf = () => {
+        const joined = buf.map(s => s.trim()).filter(Boolean).join('<br>');
+        if (joined) out.push(`<p>${joined}</p>`);
+        buf = [];
+      };
+      for (const line of lines) {
+        const t = line.trim();
+        if (!t) {
+          flushBuf();
+          continue;
+        }
+        const h = convertHeadingLine(t);
+        if (h) {
+          flushBuf();
+          out.push(h);
+        } else {
+          buf.push(t);
+        }
+      }
+      flushBuf();
+      htmlOut = out.join('\n');
+    }
+    return processWikiLinks(htmlOut);
+  }
+
+  // Verified English Wikipedia article title map for auto-fetching Infobox maps/banners
+  const ARTICLE_WIKI_MAP = {
+    'togon-uls': ['Tuyuhun', 'Qinghai_Lake'],
+    'khunnu-guren': ['Xiongnu'],
+    'syanbi-guren': ['Xianbei'],
+    'toba-wei': ['Northern_Wei'],
+    'jujany-khaant-uls': ['Rouran_Khaganate'],
+    'turegiin-khaant-uls': ['First_Turkic_Khaganate'],
+    'avaryn-khaant-uls': ['Avar_Khaganate'],
+    'khazaryn-khaant-uls': ['Khazars'],
+    'kidan-guren': ['Liao_dynasty'],
+    'ikh-mongol-uls': ['Mongol_Empire'],
+    'yuan-guren': ['Yuan_dynasty'],
+    'altan-ordny-uls': ['Golden_Horde'],
+    'il-khaant-uls': ['Ilkhanate'],
+    'tsagada-in-uls': ['Chagatai_Khanate'],
+    'tomoriin-ezent-guren': ['Timurid_Empire'],
+    'ikh-mogolyn-ezent-guren': ['Mughal_Empire'],
+    'sakha-yakut': ['Sakha_Republic']
+  };
+  const ARTICLE_WIKI_CAPTIONS = {
+    'togon-uls': 'Тогон улсын (Туюйхунь) газар нутаг',
+    'khunnu-guren': 'Хүннү гүрний газар нутаг',
+    'syanbi-guren': 'Сяньби гүрний газар нутаг',
+    'toba-wei': 'Тоба Вэй (Умард Вэй) улсын газар нутаг',
+    'jujany-khaant-uls': 'Жужаны хаант улсын газар нутаг',
+    'turegiin-khaant-uls': 'Түрэгийн хаант улсын газар нутаг',
+    'avaryn-khaant-uls': 'Аварын хаант улсын газар нутаг',
+    'khazaryn-khaant-uls': 'Хазарын хаант улсын газар нутаг',
+    'kidan-guren': 'Кидан (Ляо) гүрний газар нутаг',
+    'ikh-mongol-uls': 'Их Монгол Улсын газар нутаг',
+    'yuan-guren': 'Юань гүрний газар нутаг',
+    'altan-ordny-uls': 'Алтан Ордны улсын газар нутаг',
+    'il-khaant-uls': 'Ил Хаант Улсын газар нутаг',
+    'tsagada-in-uls': 'Цагадайн улсын газар нутаг',
+    'tomoriin-ezent-guren': 'Төмөрийн эзэнт гүрний газар нутаг',
+    'ikh-mogolyn-ezent-guren': 'Их Моголын эзэнт гүрний газар нутаг',
+    'sakha-yakut': 'Саха (Якут) улсын газар нутаг'
+  };
+  const articleWikiInFlight = new Set();
+
+  async function resolveArticleInfoboxImage(article) {
+    if (!article || !article.slug) return;
+    const existingImg = String(article.infoboxImage || article.mapImage || article.image || '').trim();
+    if (existingImg) return;
+    const topics = ARTICLE_WIKI_MAP[article.slug];
+    if (!topics || !topics.length) return;
+    if (articleWikiInFlight.has(article.slug)) return;
+    articleWikiInFlight.add(article.slug);
+
+    try {
+      let fetchedUrl = '';
+      for (const topic of topics) {
+        try {
+          const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}?origin=*`);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const candidate = (data && data.thumbnail && data.thumbnail.source)
+            || (data && data.originalimage && data.originalimage.source)
+            || '';
+          if (candidate && /^https?:\/\//i.test(candidate)) {
+            fetchedUrl = candidate;
+            break;
+          }
+        } catch (_) {}
+      }
+      if (!fetchedUrl) return;
+
+      const caption = (article.infoboxCaption && article.infoboxCaption.trim())
+        || ARTICLE_WIKI_CAPTIONS[article.slug]
+        || `${article.title} - газар нутаг`;
+
+      article.infoboxImage = fetchedUrl;
+      article.infoboxCaption = caption;
+
+      // Persist in db & localStorage
+      const idx = db.articles.findIndex(a => a.id === article.id || a.slug === article.slug);
+      if (idx >= 0) {
+        db.articles[idx].infoboxImage = fetchedUrl;
+        db.articles[idx].infoboxCaption = caption;
+      }
+      try {
+        saveLocal();
+      } catch (_) {}
+
+      // Persist to Firebase Cloud silently when connected and writable
+      if (activeMode === 'firebase' && fb && fb.store && currentUser && currentUser.role === 'Админ' && article.id && !String(article.id).startsWith('seed-')) {
+        try {
+          const fsMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+          await fsMod.setDoc(fsMod.doc(fb.store, 'articles', article.id), {
+            infoboxImage: fetchedUrl,
+            infoboxCaption: caption
+          }, { merge: true });
+        } catch (_) {}
+      }
+
+      // Update live Infobox slot if user is still viewing this article
+      if (activeArticleSlug === article.slug) {
+        const slot = document.getElementById('infobox-map-slot');
+        if (slot) {
+          slot.outerHTML = `
+            <div class="infobox-img-wrap">
+              <img src="${escHtml(fetchedUrl)}" alt="${escHtml(article.title)}" loading="lazy">
+              <div class="infobox-caption">${escHtml(caption)}</div>
+            </div>`;
+        }
+      }
+    } finally {
+      articleWikiInFlight.delete(article.slug);
+    }
+  }
+
   let articleSortMode = 'chrono';
   let hideEmptyEras = (() => {
     try { return localStorage.getItem('ma_hide_empty_eras') === '1'; } catch (_) { return false; }
@@ -4841,7 +5024,7 @@ body.lg-scrolled .topbar {
     if (layoutEl) layoutEl.classList.remove('no-infobox');
 
     // Render full article
-    const processedBody = processWikiLinks(article.body || '');
+    const processedBody = parseArticleBody(article.body || '');
     const refsLines = (article.references || '').split('\n').map(s => s.trim()).filter(Boolean);
     const readWords = cleanExcerpt(article.body || '', 999999).split(/\s+/).filter(Boolean).length;
     const readMins = Math.max(1, Math.round(readWords / 200));
@@ -5090,12 +5273,12 @@ body.lg-scrolled .topbar {
           ${article.flagUrl ? `<div><img src="${escHtml(article.flagUrl)}" alt="Төрийн далбаа"><span>Төрийн далбаа</span></div>` : ''}
           ${article.emblemUrl ? `<div><img src="${escHtml(article.emblemUrl)}" alt="Төрийн сүлд"><span>Төрийн сүлд</span></div>` : ''}
         </div>` : ''}
-      ${article.infoboxImage ? `
+      ${(article.infoboxImage || article.mapImage || article.image) ? `
         <div class="infobox-img-wrap">
-          <img src="${escHtml(article.infoboxImage)}" alt="${escHtml(article.title)}">
-          ${article.infoboxCaption ? `<div class="infobox-caption">${escHtml(article.infoboxCaption)}</div>` : ''}
+          <img src="${escHtml(article.infoboxImage || article.mapImage || article.image)}" alt="${escHtml(article.title)}" loading="lazy">
+          ${(article.infoboxCaption || ARTICLE_WIKI_CAPTIONS[article.slug]) ? `<div class="infobox-caption">${escHtml(article.infoboxCaption || ARTICLE_WIKI_CAPTIONS[article.slug])}</div>` : ''}
         </div>
-      ` : ''}
+      ` : `<div id="infobox-map-slot"></div>`}
       <table class="infobox-table">
         ${article.era ? `<tr><th>Түүхэн үе</th><td>${escHtml(article.era)}</td></tr>` : ''}
         ${article.year !== null && article.year !== undefined && article.year !== '' ? `<tr><th>Он цаг</th><td>${formatYear(article.year)}</td></tr>` : ''}
@@ -5113,6 +5296,7 @@ body.lg-scrolled .topbar {
         </div>
       ` : ''}
     `;
+    resolveArticleInfoboxImage(article);
     const expandBtn = document.getElementById('btn-infobox-expand');
     if (expandBtn) {
       expandBtn.onclick = () => {
