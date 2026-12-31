@@ -2033,13 +2033,40 @@ body.lg-scrolled .topbar {
 }
 #mobile-toc-list a.toc-h3 { padding-left: 24px; font-size: 13px; }
 
+/* Mobile Infobox Collapsible Rows (>5 rows on <1024px) */
+.infobox-expand-btn {
+  display: none;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: none;
+  border-top: 0.5px solid var(--separator);
+  background: var(--surface-alt);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.infobox-expand-btn:hover { background: var(--primary-soft); }
+
 /* Mobile & Tablet Responsive Overrides (< 1024px) */
 @media (max-width: 1023px) {
   html, body {
     height: auto;
+    min-height: 100vh;
+    max-width: 100vw;
     overflow-y: auto;
     overflow-x: hidden;
   }
+  .app-main, .view-section {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  .app-main { padding-bottom: 24px; }
+  .nav-tabs { display: none; }
   .hamburger {
     display: inline-flex;
     width: 40px;
@@ -2053,6 +2080,7 @@ body.lg-scrolled .topbar {
     flex-direction: column;
     padding: 12px 12px 24px;
     gap: 14px;
+    max-width: 100vw;
   }
   .wiki-content { width: 100%; min-width: 0; }
   .wiki-content .wiki-infobox {
@@ -2063,6 +2091,9 @@ body.lg-scrolled .topbar {
     margin: 16px 0 20px;
     border-radius: var(--radius);
   }
+  .wiki-infobox:not(.expanded) .infobox-table tr.ma-kv-extra { display: none; }
+  .wiki-infobox:not(.expanded) .infobox-table tr.infobox-sec-row.ma-kv-sec-extra { display: none; }
+  .infobox-expand-btn { display: flex; }
   .wiki-sidebar {
     position: fixed;
     top: var(--nav-h);
@@ -2086,6 +2117,19 @@ body.lg-scrolled .topbar {
     margin-bottom: 8px;
     border-bottom: 0.5px solid var(--separator);
   }
+  #mobile-drawer-auth {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 4px 2px;
+    margin-top: 6px;
+    border-top: 0.5px solid var(--separator);
+  }
+  #mobile-drawer-auth .btn { flex: 1; min-height: 40px; }
+  .ma-filter-pill,
+  .ma-sort-btn,
+  .ma-bc-link { min-height: 40px; display: inline-flex; align-items: center; }
+  #btn-floating-toc { bottom: 20px; }
   .mobile-drawer-nav button {
     display: flex;
     align-items: center;
@@ -2239,6 +2283,7 @@ body.lg-scrolled .topbar {
           <button type="button" data-drawer-view="timeline">Он цагийн хэлхээс</button>
           <button type="button" data-drawer-view="map">Түүхэн газрын зураг</button>
           <button type="button" data-drawer-view="chat">Хэлэлцүүлэг</button>
+          <div id="mobile-drawer-auth"></div>
         </nav>
         <div class="sidebar-title">Түүхэн үеүүд</div>
         <div class="era-toggle-wrap">
@@ -3054,6 +3099,35 @@ body.lg-scrolled .topbar {
       document.getElementById('btn-login-open').onclick = () => showAuthModal('login');
       document.getElementById('btn-reg-open').onclick = () => showAuthModal('register');
     }
+    const drawerAuth = document.getElementById('mobile-drawer-auth');
+    if (drawerAuth) {
+      const closeMobileDrawer = () => {
+        document.getElementById('wiki-sidebar')?.classList.remove('drawer-open');
+        document.getElementById('drawer-backdrop')?.classList.remove('open');
+      };
+      if (currentUser) {
+        drawerAuth.innerHTML = `
+          <div class="user-chip" id="drawer-open-profile" style="width:100%;justify-content:flex-start;">
+            <span class="avatar" style="background:${escHtml(currentUser.color || '#3366cc')}">${escHtml(initials(currentUser.username))}</span>
+            <span style="font-weight:600;">${escHtml(currentUser.username)}</span>
+            <span class="role-badge role-${escHtml(currentUser.role)}">${escHtml(currentUser.role)}</span>
+          </div>
+        `;
+        drawerAuth.querySelector('#drawer-open-profile').onclick = () => {
+          closeMobileDrawer();
+          document.getElementById('prof-color').value = currentUser.color || '#3366cc';
+          document.getElementById('prof-bio').value = currentUser.bio || '';
+          openModal('modal-profile');
+        };
+      } else {
+        drawerAuth.innerHTML = `
+          <button type="button" class="btn btn-sm" id="drawer-login-open">Нэвтрэх</button>
+          <button type="button" class="btn btn-sm btn-primary" id="drawer-reg-open">Бүртгүүлэх</button>
+        `;
+        drawerAuth.querySelector('#drawer-login-open').onclick = () => { closeMobileDrawer(); showAuthModal('login'); };
+        drawerAuth.querySelector('#drawer-reg-open').onclick = () => { closeMobileDrawer(); showAuthModal('register'); };
+      }
+    }
   }
 
   let authMode = 'login';
@@ -3190,8 +3264,15 @@ body.lg-scrolled .topbar {
         a.onclick = () => {
           activeEraFilter = a.dataset.era || null;
           activeArticleSlug = null;
-          if (location.hash !== '#article/') location.hash = '#article/';
+          if (location.hash !== '#/' && typeof history !== 'undefined' && history.replaceState) {
+            history.replaceState(null, '', '#/');
+          }
+          document.getElementById('wiki-sidebar')?.classList.remove('drawer-open');
+          document.getElementById('drawer-backdrop')?.classList.remove('open');
           renderEncyclopedia();
+          const mainScroll = document.getElementById('article-main');
+          if (mainScroll) mainScroll.scrollTop = 0;
+          if (window.innerWidth < 1024) window.scrollTo({ top: 0, behavior: 'smooth' });
         };
       });
     }
@@ -3521,27 +3602,35 @@ body.lg-scrolled .topbar {
 
     const GOV_KEYS = new Set(['Нийслэл хот', 'Нийслэл', 'Төрийн хэлбэр', 'Оршин тогтносон', 'Мөнгөний нэгж', 'Нийтлэг хэл', 'Хууль тогтоох байгууллага', 'Төрийн дуулал']);
     const DEMO_KEYS = new Set(['Түүхэн бичиглэлд', 'Хүн ам', 'Ард түмний нэршил', 'Залгамж гүрнүүд']);
+    let kvRenderCount = 0;
     const renderKvRowHtml = (r) => {
       const k = String(r.k || '').trim();
       const v = String(r.v || '').trim();
       const isCjk = k === 'Түүхэн бичиглэлд';
       const valHtml = processWikiLinks(escHtml(v));
-      return `<tr><th>${escHtml(k)}</th><td${isCjk ? ' class="infobox-cjk"' : ''}>${valHtml}</td></tr>`;
+      const extraCls = kvRenderCount >= 5 ? ' class="ma-kv-extra"' : '';
+      kvRenderCount++;
+      return `<tr${extraCls}><th>${escHtml(k)}</th><td${isCjk ? ' class="infobox-cjk"' : ''}>${valHtml}</td></tr>`;
+    };
+    const renderSecRowHtml = (title, rows) => {
+      if (!rows.length) return '';
+      const secExtra = kvRenderCount >= 5 ? ' ma-kv-sec-extra' : '';
+      return `<tr class="infobox-sec-row${secExtra}"><th colspan="2">${title}</th></tr>${rows.map(renderKvRowHtml).join('')}`;
     };
     const govRows = kvRows.filter(r => GOV_KEYS.has(String(r.k || '').trim()));
     const demoRows = kvRows.filter(r => DEMO_KEYS.has(String(r.k || '').trim()));
     const otherRows = kvRows.filter(r => !GOV_KEYS.has(String(r.k || '').trim()) && !DEMO_KEYS.has(String(r.k || '').trim()));
     const hasGrouped = govRows.length > 0 || demoRows.length > 0;
     const tableBodyHtml = hasGrouped
-      ? `
-        ${govRows.length ? `<tr class="infobox-sec-row"><th colspan="2">Төрийн байгуулал</th></tr>${govRows.map(renderKvRowHtml).join('')}` : ''}
-        ${demoRows.length ? `<tr class="infobox-sec-row"><th colspan="2">Түүх ба Хүн ам зүй</th></tr>${demoRows.map(renderKvRowHtml).join('')}` : ''}
-        ${otherRows.length ? `<tr class="infobox-sec-row"><th colspan="2">Нэмэлт мэдээлэл</th></tr>${otherRows.map(renderKvRowHtml).join('')}` : ''}
-      `
+      ? renderSecRowHtml('Төрийн байгуулал', govRows) +
+        renderSecRowHtml('Түүх ба Хүн ам зүй', demoRows) +
+        renderSecRowHtml('Нэмэлт мэдээлэл', otherRows)
       : kvRows.map(renderKvRowHtml).join('');
+    const hasExtraKvRows = kvRenderCount > 5;
 
     const hasBothSymbols = Boolean(article.flagUrl && article.emblemUrl);
 
+    infoEl.classList.remove('expanded');
     infoEl.style.display = 'block';
     infoEl.innerHTML = `
       <div class="infobox-header">${escHtml(article.title)}</div>
@@ -3566,6 +3655,7 @@ body.lg-scrolled .topbar {
         ${article.year !== null && article.year !== undefined && article.year !== '' ? `<tr><th>Он цаг</th><td>${formatYear(article.year)}</td></tr>` : ''}
         ${tableBodyHtml}
       </table>
+      ${hasExtraKvRows ? `<button type="button" class="infobox-expand-btn" id="btn-infobox-expand">Дэлгэрэнгүй мэдээлэл ▼</button>` : ''}
       ${(prevArt || nextArt) ? `
         <div class="infobox-nav">
           <button type="button" ${prevArt ? `onclick="location.hash='#/article/${encodeURIComponent(prevArt.slug)}'"` : 'disabled'}>
@@ -3577,6 +3667,13 @@ body.lg-scrolled .topbar {
         </div>
       ` : ''}
     `;
+    const expandBtn = document.getElementById('btn-infobox-expand');
+    if (expandBtn) {
+      expandBtn.onclick = () => {
+        const exp = infoEl.classList.toggle('expanded');
+        expandBtn.textContent = exp ? 'Хураах ▲' : 'Дэлгэрэнгүй мэдээлэл ▼';
+      };
+    }
   }
 
   // =========================================================================
