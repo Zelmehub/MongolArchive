@@ -525,17 +525,23 @@ body.lg-scrolled .topbar {
   border-radius: var(--radius-pill);
   background: var(--surface-alt);
   border: 0.5px solid var(--separator);
+  height: 36px;
 }
 .nav-tab {
   border: none;
   background: transparent;
-  padding: 6px 13px;
+  height: 28px;
+  padding: 0 12px;
   border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 500;
+  line-height: 1;
   color: var(--text-secondary);
   cursor: pointer;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: background 0.2s var(--ease-spring), color 0.18s var(--ease-apple), box-shadow 0.2s var(--ease-spring);
 }
 .nav-tab:hover { color: var(--text); }
@@ -550,10 +556,9 @@ body.lg-scrolled .topbar {
   color: #ffffff;
 }
 
-
 .theme-toggle {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 0.5px solid var(--separator);
   background: var(--surface-alt);
@@ -562,6 +567,7 @@ body.lg-scrolled .topbar {
   align-items: center;
   justify-content: center;
   font-size: 15px;
+  line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
   transition: background 0.18s var(--ease-apple), transform 0.14s var(--ease-apple);
@@ -575,13 +581,16 @@ body.lg-scrolled .topbar {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  height: 36px;
+  padding: 0 15px;
   border: 0.5px solid var(--separator-strong);
   background: var(--surface);
   color: var(--text);
-  padding: 7px 14px;
   border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.16s var(--ease-apple), transform 0.1s var(--ease-apple), box-shadow 0.16s var(--ease-apple);
 }
@@ -600,13 +609,16 @@ body.lg-scrolled .topbar {
 .btn-danger:hover { opacity: 0.92; }
 .btn-gold { background: var(--gold); border-color: transparent; color: #ffffff; }
 .btn-gold:hover { opacity: 0.92; }
-.btn-sm { padding: 5px 11px; font-size: 12px; }
+.btn-sm { height: 32px; padding: 0 12px; font-size: 12.5px; }
+.auth-area .btn,
+.auth-area .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; }
 
 .user-chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 3px 11px 3px 4px;
+  height: 36px;
+  padding: 0 12px 0 4px;
   border: 0.5px solid var(--separator);
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -1247,14 +1259,16 @@ body.lg-scrolled .topbar {
 }
 
 @media (max-width: 768px) {
-  .hamburger { display: inline-flex; width: 42px; height: 42px; flex-shrink: 0; }
+  .hamburger { display: inline-flex; width: 38px; height: 38px; flex-shrink: 0; }
   .brand span, .status-pills { display: none; }
   .topbar { padding: 0 10px; gap: 6px; height: var(--nav-h); }
   .search-wrap { min-width: 0; flex: 1; }
   .search-input { font-size: 16px; height: 38px; padding-left: 32px; }
   .theme-toggle { width: 38px; height: 38px; }
-  .auth-area .btn { min-height: 36px; padding: 6px 10px; font-size: 12.5px; }
-  .user-chip { padding: 2px 8px 2px 3px; max-width: 130px; overflow: hidden; }
+  .btn-members-toggle { width: 38px; height: 38px; }
+  .auth-area .btn,
+  .auth-area .btn-sm { height: 38px; padding: 0 12px; font-size: 12.5px; }
+  .user-chip { height: 38px; padding: 0 8px 0 4px; max-width: 130px; overflow: hidden; }
   .user-chip .role-badge { display: none; }
 
   /* Floating Liquid Glass Bottom Tab Bar */
@@ -2677,15 +2691,22 @@ body.lg-scrolled .topbar {
   const searchInput = document.getElementById('global-search');
   const searchBox = document.getElementById('search-results');
 
-  searchInput.addEventListener('input', () => {
+  function runGlobalSearch() {
+    if (!searchInput || !searchBox) return;
     const q = searchInput.value.trim();
     if (!q) { searchBox.classList.remove('open'); return; }
-    const hits = Engine.search(db.articles, q).slice(0, 8);
+    const articles = Array.isArray(db.articles) ? db.articles : [];
+    let hits = Engine.search(articles, q);
+    // Fallback to JS search if Wasm returned no matches for Unicode/Cyrillic queries
+    if ((!Array.isArray(hits) || !hits.length) && Engine.isWasm) {
+      hits = jsSearch(articles, q);
+    }
+    hits = (hits || []).slice(0, 8);
     if (!hits.length) {
       searchBox.innerHTML = `<div style="padding:10px 12px;font-size:12.5px;color:var(--text-muted);">Илэрц олдсонгүй.</div>`;
     } else {
       searchBox.innerHTML = hits.map(h => {
-        const a = db.articles.find(x => x.id === h.id);
+        const a = articles.find(x => x.id === h.id);
         if (!a) return '';
         return `
           <div class="search-item" data-slug="${escHtml(a.slug)}">
@@ -2702,15 +2723,33 @@ body.lg-scrolled .topbar {
         el.onclick = () => {
           searchBox.classList.remove('open');
           searchInput.value = '';
-          location.hash = `#article/${encodeURIComponent(el.dataset.slug)}`;
+          activeArticleSlug = el.dataset.slug;
+          switchView('encyclopedia', true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         };
       });
     }
     searchBox.classList.add('open');
-  });
+  }
+
+  if (searchInput && searchBox) {
+    searchInput.addEventListener('input', runGlobalSearch);
+    searchInput.addEventListener('focus', () => {
+      if (searchInput.value.trim()) runGlobalSearch();
+    });
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        searchBox.classList.remove('open');
+        searchInput.blur();
+      } else if (e.key === 'Enter') {
+        const first = searchBox.querySelector('.search-item');
+        if (first) { e.preventDefault(); first.click(); }
+      }
+    });
+  }
 
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.search-wrap')) searchBox.classList.remove('open');
+    if (!e.target.closest('.search-wrap')) searchBox?.classList.remove('open');
   });
 
   // =========================================================================
