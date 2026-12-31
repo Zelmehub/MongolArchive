@@ -88,7 +88,8 @@ GITHUB PAGES DEPLOYMENT:
 -->
 <link rel="manifest" href="manifest.json">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MongolArchive">
@@ -1740,7 +1741,9 @@ body.lg-scrolled .topbar {
   html, body, :root[data-theme="dark"] { background: #ffffff !important; color: #111827 !important; }
   .topbar, .wiki-sidebar, .nav-tabs, .footer, .ma-inner-footer,
   .infobox-nav, .pdf-print-btn, .toast, .modal-backdrop, .lightbox,
-  .drawer-backdrop, #ma-boot-loader { display: none !important; }
+  .drawer-backdrop, #ma-boot-loader, #btn-floating-toc, #mobile-toc-sheet,
+  .ma-cite-btn, .ma-reader-controls, .ma-article-footer-nav,
+  .ma-related-section, .ma-toc-box, .btn-top, #btn-hamburger { display: none !important; }
   .wiki-layout { display: block !important; padding: 0 !important; }
   .wiki-content { box-shadow: none !important; padding: 0 !important; }
   .wiki-infobox { float: right !important; width: 245px !important; margin: 0 0 12px 16px !important; position: static !important; box-shadow: none !important; break-inside: avoid; }
@@ -1967,6 +1970,202 @@ body.lg-scrolled .topbar {
   resize: vertical;
   font-family: inherit;
 }
+/* Reader Controls (Font Size & Print/PDF) */
+.article-body { font-size: var(--article-font-size, 15px); }
+.ma-reader-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.ma-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  border: 0.5px solid var(--separator-strong);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s var(--ease-apple), color 0.14s var(--ease-apple);
+}
+.ma-ctrl-btn:hover { background: var(--primary-soft); color: var(--primary); }
+.ma-ctrl-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* Active Scrollspy Highlight */
+.sidebar-link.toc-active,
+.ma-toc-box a.toc-active,
+#mobile-toc-list a.toc-active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+.ma-toc-box a.toc-active,
+#mobile-toc-list a.toc-active {
+  padding: 2px 6px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* Mobile Drawer Main Navigation (hidden on desktop >= 1024px) */
+.mobile-drawer-nav { display: none; }
+
+/* Floating Mobile TOC Button & Slide-up Sheet */
+#btn-floating-toc {
+  display: none;
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--bottom-nav-h) + 22px + env(safe-area-inset-bottom, 0px));
+  z-index: 940;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 0.5px solid var(--separator-strong);
+  background: var(--lg-tint-strong);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--lg-shadow);
+  cursor: pointer;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s var(--ease-apple), transform 0.2s var(--ease-apple);
+}
+#btn-floating-toc.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+#mobile-toc-sheet {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(0, 0, 0, 0.35);
+  align-items: flex-end;
+  justify-content: center;
+}
+#mobile-toc-sheet.open { display: flex; }
+.mobile-toc-panel {
+  width: 100%;
+  max-width: 520px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 16px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  box-shadow: var(--lg-shadow-modal);
+}
+.mobile-toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.mobile-toc-head h4 { margin: 0; font-size: 16px; font-weight: 700; color: var(--text); }
+#mobile-toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+#mobile-toc-list a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+#mobile-toc-list a.toc-h3 { padding-left: 24px; font-size: 13px; }
+
+/* Mobile & Tablet Responsive Overrides (< 1024px) */
+@media (max-width: 1023px) {
+  html, body {
+    height: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .hamburger {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+  .search-input { font-size: 16px; }
+  .wiki-layout,
+  .wiki-layout.no-infobox {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 12px 24px;
+    gap: 14px;
+  }
+  .wiki-content { width: 100%; min-width: 0; }
+  .wiki-content .wiki-infobox {
+    width: 100%;
+    max-width: 100%;
+    position: static;
+    max-height: none;
+    margin: 16px 0 20px;
+    border-radius: var(--radius);
+  }
+  .wiki-sidebar {
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    bottom: 0;
+    width: min(290px, 84vw);
+    max-height: none;
+    height: calc(100dvh - var(--nav-h));
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    z-index: 990;
+    transform: translateX(-105%);
+    transition: transform 0.24s var(--ease-apple);
+    -webkit-overflow-scrolling: touch;
+  }
+  .wiki-sidebar.drawer-open { transform: translateX(0); }
+  .mobile-drawer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+    border-bottom: 0.5px solid var(--separator);
+  }
+  .mobile-drawer-nav button {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+  .mobile-drawer-nav button.active { background: var(--primary-soft); color: var(--primary); }
+  .sidebar-link,
+  .era-toggle-btn,
+  .ma-cite-btn,
+  .ma-ctrl-btn,
+  .btn,
+  .btn-sm {
+    min-height: 40px;
+  }
+  #btn-floating-toc { display: inline-flex; }
+}
+@media (min-width: 769px) and (max-width: 1023px) {
+  #btn-floating-toc { bottom: 22px; }
+}
 </style>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -2092,6 +2291,12 @@ body.lg-scrolled .topbar {
   <section class="view-section active" id="view-encyclopedia">
     <div class="wiki-layout" id="wiki-layout">
       <aside class="wiki-sidebar" id="wiki-sidebar">
+        <nav class="mobile-drawer-nav" aria-label="Үндсэн цэс">
+          <button type="button" data-drawer-view="encyclopedia">Нэвтэрхий толь</button>
+          <button type="button" data-drawer-view="timeline">Он цагийн хэлхээс</button>
+          <button type="button" data-drawer-view="map">Түүхэн газрын зураг</button>
+          <button type="button" data-drawer-view="chat">Хэлэлцүүлэг</button>
+        </nav>
         <div class="sidebar-title">Түүхэн үеүүд</div>
         <div class="era-toggle-wrap">
           <button type="button" class="era-toggle-btn" id="btn-toggle-empty-eras" aria-pressed="false">Хоосон үеийг нуух</button>
@@ -3210,6 +3415,11 @@ body.lg-scrolled .topbar {
           <span>Зохиогч: ${escHtml(article.author || 'Админ')}</span>
           <span>Шинэчилсэн: ${escHtml(article.updatedAt || '-')}</span>
           <button type="button" class="ma-cite-btn" id="btn-open-cite">Эш татах</button>
+          <span class="ma-reader-controls" role="group" aria-label="Унших тохиргоо">
+            <button type="button" class="ma-ctrl-btn" id="btn-font-dec" title="Үсэг багасгах">А-</button>
+            <button type="button" class="ma-ctrl-btn" id="btn-font-inc" title="Үсэг томруулах">А+</button>
+            <button type="button" class="ma-ctrl-btn" id="btn-print-article" title="Хэвлэх / PDF">Хэвлэх / PDF</button>
+          </span>
         </div>
       </header>
       <div class="article-body" id="rendered-article-body">${processedBody}</div>
@@ -3312,6 +3522,17 @@ body.lg-scrolled .topbar {
       });
       if (refsLines.length) tocItems.push(`<li><a class="sidebar-link" data-scroll="sec-references">Эх сурвалж</a></li>`);
       tocList.innerHTML = tocItems.join('');
+      const mobileTocList = document.getElementById('mobile-toc-list');
+      if (mobileTocList) {
+        mobileTocList.innerHTML = tocItems.join('');
+        mobileTocList.querySelectorAll('[data-scroll]').forEach(link => {
+          link.onclick = () => {
+            document.getElementById('mobile-toc-sheet')?.classList.remove('open');
+            const target = document.getElementById(link.dataset.scroll);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+        });
+      }
       if (headings.length >= 2) {
         const inlineToc = document.createElement('details');
         inlineToc.className = 'ma-toc-box';
@@ -3335,6 +3556,9 @@ body.lg-scrolled .topbar {
         };
       });
     }
+    if (window.bindReaderControls) window.bindReaderControls();
+    if (window.syncInfoboxPlacement) setTimeout(window.syncInfoboxPlacement, 0);
+    if (window.updateScrollspy) setTimeout(window.updateScrollspy, 40);
 
     // Right Infobox
     const prevArt = db.articles.find(a => a.id === article.prevId);
@@ -4256,6 +4480,16 @@ body.lg-scrolled .topbar {
 })();
 </script>
 <div class="drawer-backdrop" id="drawer-backdrop"></div>
+<button type="button" id="btn-floating-toc" aria-label="Агуулга">☰ Агуулга</button>
+<div id="mobile-toc-sheet" role="dialog" aria-modal="true" aria-label="Агуулга">
+  <div class="mobile-toc-panel">
+    <div class="mobile-toc-head">
+      <h4>Агуулга</h4>
+      <button type="button" class="modal-close" id="btn-close-mobile-toc" aria-label="Хаах">&times;</button>
+    </div>
+    <ul id="mobile-toc-list"></ul>
+  </div>
+</div>
 <div class="modal-backdrop" id="modal-cite">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-cite-title" style="max-width:480px;">
     <div class="modal-header">
@@ -4392,6 +4626,110 @@ body.lg-scrolled .topbar {
       document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
     }
   });
+
+  // 5b. Mobile Drawer Main Navigation + Infobox Placement + Reader Controls + Scrollspy TOC
+  document.querySelectorAll('[data-drawer-view]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetView = btn.dataset.drawerView;
+      const tab = document.querySelector(`.nav-tab[data-view="${targetView}"]`);
+      if (tab) tab.click();
+      document.querySelectorAll('[data-drawer-view]').forEach(b => b.classList.toggle('active', b === btn));
+      closeDrawers();
+    });
+  });
+
+  const FONT_SIZES = [15, 17, 19];
+  let curFontIdx = (() => {
+    try {
+      const saved = Number(localStorage.getItem('ma_font_size'));
+      const idx = FONT_SIZES.indexOf(saved);
+      return idx >= 0 ? idx : 0;
+    } catch (_) { return 0; }
+  })();
+  const applyArticleFontSize = () => {
+    const sz = FONT_SIZES[curFontIdx] || 15;
+    document.documentElement.style.setProperty('--article-font-size', sz + 'px');
+    const dec = document.getElementById('btn-font-dec');
+    const inc = document.getElementById('btn-font-inc');
+    if (dec) dec.disabled = curFontIdx <= 0;
+    if (inc) inc.disabled = curFontIdx >= FONT_SIZES.length - 1;
+    try { localStorage.setItem('ma_font_size', String(sz)); } catch (_) {}
+  };
+  applyArticleFontSize();
+
+  window.bindReaderControls = () => {
+    const dec = document.getElementById('btn-font-dec');
+    const inc = document.getElementById('btn-font-inc');
+    const pr = document.getElementById('btn-print-article');
+    if (dec) dec.onclick = () => { if (curFontIdx > 0) { curFontIdx--; applyArticleFontSize(); } };
+    if (inc) inc.onclick = () => { if (curFontIdx < FONT_SIZES.length - 1) { curFontIdx++; applyArticleFontSize(); } };
+    if (pr) pr.onclick = () => window.print();
+    applyArticleFontSize();
+  };
+
+  window.syncInfoboxPlacement = () => {
+    const layout = document.getElementById('wiki-layout');
+    const info = document.getElementById('article-infobox');
+    const body = document.getElementById('rendered-article-body');
+    if (!layout || !info) return;
+    const isMobile = window.matchMedia('(max-width: 1023px)').matches;
+    if (info.style.display === 'none') {
+      if (info.parentNode !== layout) layout.appendChild(info);
+      return;
+    }
+    if (isMobile && body) {
+      const tocBox = body.querySelector('.ma-toc-box');
+      const firstH2 = body.querySelector('h2');
+      if (tocBox) {
+        if (info.nextSibling !== tocBox) body.insertBefore(info, tocBox);
+      } else if (firstH2) {
+        if (info.nextSibling !== firstH2) body.insertBefore(info, firstH2);
+      } else if (info.parentNode !== body) {
+        body.prepend(info);
+      }
+    } else if (info.parentNode !== layout) {
+      layout.appendChild(info);
+    }
+  };
+  window.matchMedia('(max-width: 1023px)').addEventListener('change', () => window.syncInfoboxPlacement());
+
+  const floatTocBtn = document.getElementById('btn-floating-toc');
+  const mobileTocSheet = document.getElementById('mobile-toc-sheet');
+  floatTocBtn?.addEventListener('click', () => mobileTocSheet?.classList.add('open'));
+  document.getElementById('btn-close-mobile-toc')?.addEventListener('click', () => mobileTocSheet?.classList.remove('open'));
+  mobileTocSheet?.addEventListener('click', (e) => {
+    if (e.target === mobileTocSheet) mobileTocSheet.classList.remove('open');
+  });
+
+  window.updateScrollspy = () => {
+    const body = document.getElementById('rendered-article-body');
+    const headings = body ? Array.from(body.querySelectorAll('h2, h3')).filter(h => h.id) : [];
+    const isMobile = window.matchMedia('(max-width: 1023px)').matches;
+    if (floatTocBtn) {
+      if (isMobile && headings.length >= 2) {
+        const inlineToc = body.querySelector('.ma-toc-box');
+        const pastToc = inlineToc ? inlineToc.getBoundingClientRect().bottom < 64 : window.scrollY > 360;
+        floatTocBtn.classList.toggle('show', pastToc);
+      } else {
+        floatTocBtn.classList.remove('show');
+      }
+    }
+    if (!headings.length) return;
+    const threshold = isMobile ? 120 : 140;
+    let activeId = headings[0].id;
+    for (const h of headings) {
+      if (h.getBoundingClientRect().top <= threshold) activeId = h.id;
+      else break;
+    }
+    document.querySelectorAll('#toc-list [data-scroll], #mobile-toc-list [data-scroll]').forEach(el => {
+      el.classList.toggle('toc-active', el.dataset.scroll === activeId);
+    });
+    document.querySelectorAll('.ma-toc-box [data-inline-scroll]').forEach(el => {
+      el.classList.toggle('toc-active', el.dataset.inlineScroll === activeId);
+    });
+  };
+  document.getElementById('article-main')?.addEventListener('scroll', window.updateScrollspy, { passive: true });
+  window.addEventListener('scroll', window.updateScrollspy, { passive: true });
 
   // 6. Back-to-Top Button
   const btnTop = document.getElementById('btn-top');
