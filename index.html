@@ -870,12 +870,19 @@ body.lg-scrolled .topbar {
   transition: transform 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple), background 0.16s var(--ease-apple);
 }
 .ma-card:hover { background: var(--surface); transform: translateY(-2px); box-shadow: var(--shadow-hover); text-decoration: none; }
-.ma-card-thumb {
+.ma-card-thumb-wrap {
+  position: relative;
   width: 100%;
   height: 110px;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+  background: var(--surface-muted);
+}
+.ma-card-thumb {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center 12%;
-  border-radius: 8px 8px 0 0;
   display: block;
   background: var(--surface-muted);
 }
@@ -2469,6 +2476,59 @@ body.lg-scrolled .topbar {
   backdrop-filter: blur(6px);
 }
 .ma-card-bookmark.saved { background: #d97706; border-color: #fbbf24; }
+.ma-card-crop-btn {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0.5px solid rgba(255,255,255,0.5);
+  background: rgba(17, 24, 39, 0.62);
+  color: #ffffff;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  opacity: 0.9;
+  transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+.ma-card-crop-btn:hover { background: var(--primary, #2563eb); transform: scale(1.08); opacity: 1; }
+.ma-crop-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 230 / 110;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1.5px solid var(--border, #d1d5db);
+  background: #111827;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.ma-crop-stage:active { cursor: grabbing; }
+.ma-crop-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.ma-crop-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.28) 1px, transparent 1px);
+  background-size: 33.333% 33.333%;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+}
 .sidebar-link.ma-bm-link { font-weight: 600; }
 
 /* Interactive Quiz View */
@@ -3004,7 +3064,16 @@ body.lg-scrolled .topbar {
             </div>
             <div class="form-group">
               <label>Картны фокус (object-position)</label>
-              <input type="text" class="form-control" id="af-card-img-pos" value="center 20%" placeholder="center 20%">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <input type="text" class="form-control" id="af-card-img-pos" value="center 20%" placeholder="center 20%" style="flex:1;">
+                <button type="button" class="btn btn-sm" id="btn-crop-card-img" style="white-space:nowrap;">✂ Таслах</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Картны томруулалт (zoom: 1 - 4)</label>
+              <input type="number" class="form-control" id="af-card-img-zoom" value="1" min="1" max="4" step="0.05">
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">
@@ -3214,6 +3283,39 @@ body.lg-scrolled .topbar {
           <button type="submit" class="btn btn-primary">Илгээх</button>
         </div>
       </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-card-crop">
+  <div class="modal" style="max-width:540px;">
+    <div class="modal-header">
+      <h3 id="crop-modal-title">Картны зураг таслах</h3>
+      <button type="button" class="btn btn-sm" data-close="modal-card-crop">Хаах</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+      <div style="font-size:12.5px;color:var(--text-muted);">Зургаа хулганаар эсвэл хуруугаар чирж байрлуулаад доорх гулсуураар томруулна уу.</div>
+      <div class="ma-crop-stage" id="crop-stage">
+        <img id="crop-preview-img" src="" alt="Crop preview">
+        <div class="ma-crop-grid"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <label for="crop-zoom-range" style="font-size:12.5px;font-weight:600;white-space:nowrap;">Томруулалт</label>
+        <input type="range" id="crop-zoom-range" min="1" max="4" step="0.05" value="1" style="flex:1;">
+        <span id="crop-zoom-val" style="font-size:12.5px;font-weight:700;min-width:44px;text-align:right;">100%</span>
+      </div>
+      <div class="form-group" style="margin:0;">
+        <label for="crop-url-input" style="font-size:12px;">Зургийн URL (хүсвэл шууд солино)</label>
+        <input type="url" class="form-control" id="crop-url-input" placeholder="https://...">
+      </div>
+      <div id="crop-meta-info" style="font-size:11.5px;color:var(--text-muted);">Байрлал: 50% 20% - Томруулалт: 100%</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;">
+        <button type="button" class="btn btn-sm" id="btn-crop-reset">Анхны болгох</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn" data-close="modal-card-crop">Болих</button>
+          <button type="button" class="btn btn-primary" id="btn-crop-save">Хадгалах</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -5235,6 +5337,29 @@ body.lg-scrolled .topbar {
     return m ? m[1] : '';
   }
 
+  function parseObjPos(raw) {
+    const s = String(raw || '50% 20%').trim().toLowerCase();
+    const parts = s.split(/\s+/);
+    const toPct = (tok, fallback) => {
+      if (!tok) return fallback;
+      if (tok === 'left' || tok === 'top') return 0;
+      if (tok === 'center') return 50;
+      if (tok === 'right' || tok === 'bottom') return 100;
+      const n = parseFloat(tok);
+      return Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : fallback;
+    };
+    const x = toPct(parts[0], 50);
+    const y = toPct(parts[1] || 'center', 20);
+    return { x, y };
+  }
+
+  function getCardImgStyle(a) {
+    const pos = (a && a.cardImagePosition) ? a.cardImagePosition : ((a && a.imagePosition) || 'center 12%');
+    const zoomRaw = Number(a && a.cardImageZoom);
+    const zoom = (Number.isFinite(zoomRaw) && zoomRaw > 1) ? Math.min(4, Math.max(1, zoomRaw)) : 1;
+    return `object-position:${escHtml(pos)};transform-origin:${escHtml(pos)};${zoom > 1 ? `transform:scale(${zoom.toFixed(2)});` : ''}`;
+  }
+
   function linkifyReference(raw) {
     const escaped = escHtml(raw);
     const mdTokens = [];
@@ -5776,13 +5901,16 @@ body.lg-scrolled .topbar {
         <div class="ma-card-grid">
           ${visibleOrdered.map(a => {
             const thumb = getArticleThumb(a);
-            const imgPos = a.imagePosition || 'center 12%';
+            const imgPos = a.cardImagePosition || a.imagePosition || 'center 12%';
+            const imgStyle = getCardImgStyle(a);
             const saved = isBookmarked(a.slug);
+            const showCropBtn = isAdmin() && Boolean(thumb);
             return `
             <a href="#article/${encodeURIComponent(a.slug)}" class="ma-card">
               <button type="button" class="ma-card-bookmark ${saved ? 'saved' : ''}" data-bm-slug="${escHtml(a.slug)}" title="${saved ? 'Хадгалсан' : 'Хадгалах'}" aria-label="${saved ? 'Хадгалсан' : 'Хадгалах'}">${saved ? '★' : '☆'}</button>
+              ${showCropBtn ? `<button type="button" class="ma-card-crop-btn" data-crop-id="${escHtml(a.id)}" title="Зураг таслах / байрлал засах" aria-label="Зураг таслах">✂</button>` : ''}
               ${thumb
-                ? `<img src="${escHtml(thumb)}" alt="${escHtml(a.title)}" class="ma-card-thumb" style="object-position:${escHtml(imgPos)};" loading="lazy">`
+                ? `<div class="ma-card-thumb-wrap"><img src="${escHtml(thumb)}" alt="${escHtml(a.title)}" class="ma-card-thumb" style="${imgStyle}" loading="lazy"></div>`
                 : `<div class="ma-card-thumb-fallback" data-art-card-thumb="${escHtml(a.slug)}" data-img-pos="${escHtml(imgPos)}" aria-hidden="true">📜</div>`}
               <div class="ma-card-body">
                 <div class="ma-card-title">${escHtml(a.title)}</div>
@@ -5822,6 +5950,13 @@ body.lg-scrolled .topbar {
           e.stopPropagation();
           toggleBookmark(b.dataset.bmSlug);
           renderEncyclopedia();
+        };
+      });
+      mainEl.querySelectorAll('.ma-card-crop-btn').forEach(b => {
+        b.onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openCardCropModal({ articleId: b.dataset.cropId });
         };
       });
 
@@ -7381,11 +7516,185 @@ body.lg-scrolled .topbar {
     if (document.getElementById('af-img-pos')) document.getElementById('af-img-pos').value = 'center 12%';
     if (document.getElementById('af-card-img')) document.getElementById('af-card-img').value = '';
     if (document.getElementById('af-card-img-pos')) document.getElementById('af-card-img-pos').value = 'center 20%';
+    if (document.getElementById('af-card-img-zoom')) document.getElementById('af-card-img-zoom').value = '1';
     document.getElementById('kv-builder').innerHTML = '';
     document.getElementById('af-preview').style.display = 'none';
     document.getElementById('af-body').style.display = 'block';
   }
   document.getElementById('btn-art-new').onclick = resetArticleForm;
+
+  // Interactive Card Image Cropper Modal (zero-CORS CSS transform crop)
+  let cropState = {
+    mode: 'article',
+    articleId: null,
+    url: '',
+    x: 50,
+    y: 20,
+    zoom: 1,
+    dragging: false,
+    startX: 0,
+    startY: 0,
+    startPosX: 50,
+    startPosY: 20
+  };
+
+  function updateCropPreview() {
+    const img = document.getElementById('crop-preview-img');
+    const zoomRange = document.getElementById('crop-zoom-range');
+    const zoomVal = document.getElementById('crop-zoom-val');
+    const meta = document.getElementById('crop-meta-info');
+    if (!img) return;
+    const x = Math.round(Math.min(100, Math.max(0, cropState.x)));
+    const y = Math.round(Math.min(100, Math.max(0, cropState.y)));
+    const zoom = Math.min(4, Math.max(1, Number(cropState.zoom) || 1));
+    cropState.x = x;
+    cropState.y = y;
+    cropState.zoom = zoom;
+    const posStr = `${x}% ${y}%`;
+    if (cropState.url && img.getAttribute('src') !== cropState.url) {
+      img.src = cropState.url;
+    }
+    img.style.objectPosition = posStr;
+    img.style.transformOrigin = posStr;
+    img.style.transform = zoom > 1 ? `scale(${zoom.toFixed(2)})` : '';
+    if (zoomRange) zoomRange.value = String(zoom);
+    if (zoomVal) zoomVal.textContent = `${Math.round(zoom * 100)}%`;
+    if (meta) meta.textContent = `Байрлал: ${posStr} - Томруулалт: ${Math.round(zoom * 100)}%`;
+  }
+
+  function openCardCropModal(opts = {}) {
+    const titleEl = document.getElementById('crop-modal-title');
+    const urlInput = document.getElementById('crop-url-input');
+    if (opts.articleId) {
+      const a = (db.articles || []).find(item => item.id === opts.articleId);
+      if (!a) return;
+      const thumb = getArticleThumb(a);
+      const pos = parseObjPos(a.cardImagePosition || a.imagePosition || 'center 20%');
+      cropState.mode = 'article';
+      cropState.articleId = a.id;
+      cropState.url = a.cardImage || thumb || '';
+      cropState.x = pos.x;
+      cropState.y = pos.y;
+      cropState.zoom = Math.min(4, Math.max(1, Number(a.cardImageZoom) || 1));
+      if (titleEl) titleEl.textContent = `Зураг таслах: ${a.title}`;
+    } else {
+      const formUrl = (document.getElementById('af-card-img')?.value || '').trim() ||
+        (document.getElementById('af-img')?.value || '').trim();
+      if (!formUrl) {
+        toast('Эхлээд картны эсвэл Infobox зургийн URL оруулна уу.');
+        return;
+      }
+      const pos = parseObjPos(document.getElementById('af-card-img-pos')?.value || 'center 20%');
+      cropState.mode = 'form';
+      cropState.articleId = null;
+      cropState.url = formUrl;
+      cropState.x = pos.x;
+      cropState.y = pos.y;
+      cropState.zoom = Math.min(4, Math.max(1, Number(document.getElementById('af-card-img-zoom')?.value) || 1));
+      if (titleEl) titleEl.textContent = 'Картны зураг таслах';
+    }
+    if (urlInput) urlInput.value = cropState.url;
+    updateCropPreview();
+    openModal('modal-card-crop');
+  }
+
+  (function bindCardCropModal() {
+    const stage = document.getElementById('crop-stage');
+    const zoomRange = document.getElementById('crop-zoom-range');
+    const urlInput = document.getElementById('crop-url-input');
+    const resetBtn = document.getElementById('btn-crop-reset');
+    const saveBtn = document.getElementById('btn-crop-save');
+    const formCropBtn = document.getElementById('btn-crop-card-img');
+
+    if (formCropBtn) {
+      formCropBtn.onclick = () => openCardCropModal({ mode: 'form' });
+    }
+    if (stage) {
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        cropState.dragging = true;
+        cropState.startX = e.clientX;
+        cropState.startY = e.clientY;
+        cropState.startPosX = cropState.x;
+        cropState.startPosY = cropState.y;
+        try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      stage.addEventListener('pointermove', (e) => {
+        if (!cropState.dragging) return;
+        const rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const scaleFactor = Math.max(1, cropState.zoom * 0.65);
+        const dxPct = ((e.clientX - cropState.startX) / rect.width) * (100 / scaleFactor);
+        const dyPct = ((e.clientY - cropState.startY) / rect.height) * (100 / scaleFactor);
+        cropState.x = Math.min(100, Math.max(0, cropState.startPosX - dxPct));
+        cropState.y = Math.min(100, Math.max(0, cropState.startPosY - dyPct));
+        updateCropPreview();
+      });
+      const endDrag = () => { cropState.dragging = false; };
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+      stage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.1 : -0.1;
+        cropState.zoom = Math.min(4, Math.max(1, Number((cropState.zoom + delta).toFixed(2))));
+        updateCropPreview();
+      }, { passive: false });
+    }
+    if (zoomRange) {
+      zoomRange.addEventListener('input', () => {
+        cropState.zoom = Math.min(4, Math.max(1, Number(zoomRange.value) || 1));
+        updateCropPreview();
+      });
+    }
+    if (urlInput) {
+      urlInput.addEventListener('input', () => {
+        cropState.url = urlInput.value.trim();
+        updateCropPreview();
+      });
+    }
+    if (resetBtn) {
+      resetBtn.onclick = () => {
+        cropState.x = 50;
+        cropState.y = 20;
+        cropState.zoom = 1;
+        updateCropPreview();
+      };
+    }
+    if (saveBtn) {
+      saveBtn.onclick = async () => {
+        const posStr = `${Math.round(cropState.x)}% ${Math.round(cropState.y)}%`;
+        const zoomNum = Number(Math.min(4, Math.max(1, cropState.zoom)).toFixed(2));
+        if (cropState.mode === 'form') {
+          if (document.getElementById('af-card-img') && cropState.url) {
+            document.getElementById('af-card-img').value = cropState.url;
+          }
+          if (document.getElementById('af-card-img-pos')) {
+            document.getElementById('af-card-img-pos').value = posStr;
+          }
+          if (document.getElementById('af-card-img-zoom')) {
+            document.getElementById('af-card-img-zoom').value = String(zoomNum);
+          }
+          closeModal('modal-card-crop');
+          toast('Картны зургийн таслалт формд орлоо. Хадгалах товч дарж баталгаажуулна уу.');
+          return;
+        }
+        const a = (db.articles || []).find(item => item.id === cropState.articleId);
+        if (!a) return;
+        const updated = {
+          ...a,
+          cardImage: cropState.url || a.cardImage || '',
+          cardImagePosition: posStr,
+          cardImageZoom: zoomNum,
+          updatedAt: new Date().toISOString().slice(0, 10)
+        };
+        await persistDoc('articles', updated);
+        closeModal('modal-card-crop');
+        renderAll();
+        toast('Картны зургийн таслалт хадгалагдлаа.');
+      };
+    }
+  })();
+
 
   // Formatting Toolbar
   document.querySelectorAll('[data-fmt]').forEach(btn => {
@@ -7446,6 +7755,7 @@ body.lg-scrolled .topbar {
       imagePosition: (document.getElementById('af-img-pos')?.value || '').trim() || 'center 12%',
       cardImage: (document.getElementById('af-card-img')?.value || '').trim(),
       cardImagePosition: (document.getElementById('af-card-img-pos')?.value || '').trim() || 'center 20%',
+      cardImageZoom: Math.min(4, Math.max(1, Number(document.getElementById('af-card-img-zoom')?.value || 1) || 1)),
       flagUrl: (document.getElementById('af-flag')?.value || '').trim(),
       emblemUrl: (document.getElementById('af-emblem')?.value || '').trim(),
       prevId: document.getElementById('af-prev').value,
@@ -7619,6 +7929,7 @@ body.lg-scrolled .topbar {
         if (document.getElementById('af-img-pos')) document.getElementById('af-img-pos').value = a.imagePosition || 'center 12%';
         if (document.getElementById('af-card-img')) document.getElementById('af-card-img').value = a.cardImage || '';
         if (document.getElementById('af-card-img-pos')) document.getElementById('af-card-img-pos').value = a.cardImagePosition || 'center 20%';
+        if (document.getElementById('af-card-img-zoom')) document.getElementById('af-card-img-zoom').value = a.cardImageZoom || 1;
         if (document.getElementById('af-flag')) document.getElementById('af-flag').value = a.flagUrl || '';
         if (document.getElementById('af-emblem')) document.getElementById('af-emblem').value = a.emblemUrl || '';
         document.getElementById('af-prev').value = a.prevId || '';
