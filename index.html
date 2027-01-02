@@ -976,31 +976,63 @@ body.lg-scrolled .topbar {
   width: 100%;
   height: 110px;
   border-radius: 8px 8px 0 0;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 32px;
-  background: linear-gradient(135deg, var(--gold-bg) 0%, var(--primary-soft) 100%);
-  color: var(--gold);
   border-bottom: 0.5px solid var(--separator);
 }
+.ma-card-thumb-fallback svg { width: 100%; height: 100%; display: block; }
 .ma-card-body {
-  padding: 12px 14px 14px;
+  padding: 12px 14px 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
   flex: 1;
 }
-.ma-card-title { font-weight: 600; font-size: 15px; line-height: 1.3; color: var(--text); }
+.ma-card-title { font-weight: 700; font-size: 15px; line-height: 1.3; color: var(--text); }
+.ma-card-excerpt {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 .ma-card-meta {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--text-muted);
-  margin-top: auto;
 }
+.ma-card-meta .era-badge {
+  white-space: normal;
+  line-height: 1.3;
+  padding: 3px 8px;
+  border-radius: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 100%;
+}
+.ma-card-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 0.5px solid var(--separator);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.ma-card-date { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ma-card-readtime { white-space: nowrap; flex-shrink: 0; opacity: 0.9; }
 .ma-year-nowrap { white-space: nowrap; flex-shrink: 0; }
 
 .wiki-infobox {
@@ -2513,26 +2545,32 @@ body.drawer-open-lock { overflow: hidden; }
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
-  padding: 14px 18px;
-  margin: 0 0 18px;
-  border-radius: var(--radius-lg);
-  border: 0.5px solid var(--separator-strong);
-  background: linear-gradient(135deg, rgba(217, 119, 6, 0.08), rgba(37, 99, 235, 0.06));
+  gap: 12px;
+  padding: 11px 15px;
+  margin: 0 0 16px;
+  border-radius: 12px;
+  border: 1px solid #FDE68A;
+  background: #FFFBEB;
+  box-shadow: 0 1px 4px rgba(180, 83, 9, 0.06);
+}
+[data-theme="dark"] .ma-dyk-card {
+  background: rgba(217, 119, 6, 0.14);
+  border-color: rgba(251, 191, 36, 0.35);
+  box-shadow: none;
 }
 .ma-dyk-body { flex: 1; min-width: 0; }
 .ma-dyk-label {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   color: #b45309;
   letter-spacing: 0.02em;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 [data-theme="dark"] .ma-dyk-label { color: #fbbf24; }
 .ma-dyk-text {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--text);
 }
 .ma-dyk-actions {
@@ -5420,11 +5458,17 @@ body.drawer-open-lock { overflow: hidden; }
   let homeLastFilterKey = '';
 
   let articleSortMode = 'chrono';
-  let hideEmptyEras = (() => {
-    try { return localStorage.getItem('ma_hide_empty_eras') === '1'; } catch (_) { return false; }
+  let hideEmptyErasOverride = (() => {
+    try {
+      const v = localStorage.getItem('ma_hide_empty_eras');
+      return v === '1' ? true : (v === '0' ? false : null);
+    } catch (_) { return null; }
   })();
+  function isHideEmptyErasActive() {
+    if (hideEmptyErasOverride !== null) return hideEmptyErasOverride;
+    return !(typeof isAdmin === 'function' && isAdmin());
+  }
 
-  
   function cleanExcerpt(raw, maxLen = 180) {
     const txt = stripHtml(String(raw || ''))
       .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2')
@@ -5432,6 +5476,61 @@ body.drawer-open-lock { overflow: hidden; }
       .replace(/\s+/g, ' ')
       .trim();
     return txt.length > maxLen ? txt.slice(0, maxLen) + '...' : txt;
+  }
+
+  function getShortEraLabel(era) {
+    const s = String(era || '').trim();
+    if (!s) return '';
+    const map = {
+      'Язгуурын Монгол нутаг дахь эртний нүүдэлчдийн овог аймгууд': 'Эртний овог аймгууд',
+      'Язгуурын Монгол нутаг дахь эртний нүүдэлчдийн төрт улсууд': 'Эртний төрт улсууд',
+      'Их Монгол улсын өмнөх язгуурын Монгол нутаг': 'Их Монголын өмнөх үе',
+      'Их Монгол улсын залгамж гүрнүүд': 'Залгамж гүрнүүд',
+      'Орчин үеийн Монголчууд': 'Орчин үе'
+    };
+    return map[s] || s;
+  }
+
+  function calcReadingTime(raw) {
+    const txt = stripHtml(String(raw || ''))
+      .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2')
+      .replace(/\[\[([^\]]+)\]\]/g, '$1')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!txt) return '1 мин унших';
+    const words = txt.split(' ').filter(Boolean).length;
+    const mins = Math.max(1, Math.round(words / 190));
+    return `${mins} мин унших`;
+  }
+
+  function getCardDateRange(a) {
+    if (!a) return '';
+    const rows = Array.isArray(a.kvRows) ? a.kvRows : [];
+    const spanRow = rows.find(r => r && String(r.k || '').trim() === 'Оршин тогтносон');
+    if (spanRow && String(spanRow.v || '').trim()) {
+      return String(spanRow.v).trim().replace(/[–—]/g, '-');
+    }
+    if (a.year !== null && a.year !== undefined && a.year !== '') {
+      return formatYear(a.year);
+    }
+    return '';
+  }
+
+  function getEraFallbackSvg(era) {
+    const e = String(era || '').toLowerCase();
+    if (e.includes('овог аймаг') || e.includes('чулуун') || e.includes('зэс') || e.includes('хүрэл') || e.includes('төмөр')) {
+      return '<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-tr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#92400e"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><rect width="280" height="120" fill="url(#g-tr)"/><path d="M0 92 Q70 60 140 92 T280 92 V120 H0 Z" fill="rgba(255,255,255,0.14)"/><path d="M0 104 Q70 76 140 104 T280 104 V120 H0 Z" fill="rgba(255,255,255,0.10)"/><circle cx="140" cy="48" r="24" fill="none" stroke="rgba(254,243,199,0.55)" stroke-width="2"/><polygon points="140,30 152,58 128,58" fill="rgba(254,243,199,0.45)"/></svg>';
+    }
+    if (e.includes('төрт улс')) {
+      return '<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-st" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs><rect width="280" height="120" fill="url(#g-st)"/><g stroke="rgba(255,255,255,0.16)" fill="none" stroke-width="2"><rect x="116" y="34" width="48" height="48" rx="6" transform="rotate(45 140 58)"/><rect x="124" y="42" width="32" height="32" rx="4" transform="rotate(45 140 58)"/><path d="M0 24 H80 M200 24 H280 M0 96 H80 M200 96 H280"/></g><circle cx="140" cy="58" r="8" fill="rgba(253,230,138,0.8)"/></svg>';
+    }
+    if (e.includes('өмнөх')) {
+      return '<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-pr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs><rect width="280" height="120" fill="url(#g-pr)"/><g stroke="rgba(209,250,229,0.28)" fill="none" stroke-width="2"><circle cx="140" cy="60" r="34"/><circle cx="140" cy="60" r="22" stroke-dasharray="6 4"/><path d="M24 60 H94 M186 60 H256"/></g><circle cx="140" cy="60" r="7" fill="rgba(254,243,199,0.75)"/></svg>';
+    }
+    if (e.includes('их монгол улс') && !e.includes('залгамж') && !e.includes('өмнөх')) {
+      return '<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-em" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7f1d1d"/><stop offset="100%" stop-color="#b91c1c"/></linearGradient></defs><rect width="280" height="120" fill="url(#g-em)"/><g fill="none" stroke="rgba(253,230,138,0.45)" stroke-width="2"><circle cx="140" cy="56" r="26"/><path d="M140 22 V30 M140 82 V90 M106 56 H114 M166 56 H174"/></g><circle cx="140" cy="56" r="11" fill="rgba(253,230,138,0.65)"/><path d="M0 102 H280" stroke="rgba(253,230,138,0.28)" stroke-width="2"/></svg>';
+    }
+    return '<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-su" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs><rect width="280" height="120" fill="url(#g-su)"/><g stroke="rgba(255,255,255,0.18)" fill="none" stroke-width="1.8"><path d="M0 30 L40 60 L0 90 M280 30 L240 60 L280 90"/><polygon points="140,26 172,60 140,94 108,60"/><polygon points="140,38 160,60 140,82 120,60"/></g><circle cx="140" cy="60" r="6" fill="rgba(254,243,199,0.75)"/></svg>';
   }
 
   function getArticleThumb(a) {
@@ -5856,13 +5955,15 @@ body.drawer-open-lock { overflow: hidden; }
     const infoEl = document.getElementById('article-infobox');
     const emptyToggleBtn = document.getElementById('btn-toggle-empty-eras');
 
+    const hideEmptyNow = isHideEmptyErasActive();
     if (emptyToggleBtn) {
-      emptyToggleBtn.classList.toggle('active', hideEmptyEras);
-      emptyToggleBtn.setAttribute('aria-pressed', hideEmptyEras ? 'true' : 'false');
-      emptyToggleBtn.textContent = hideEmptyEras ? 'Бүх үеийг харуулах' : 'Хоосон үеийг нуух';
+      emptyToggleBtn.classList.toggle('active', hideEmptyNow);
+      emptyToggleBtn.setAttribute('aria-pressed', hideEmptyNow ? 'true' : 'false');
+      emptyToggleBtn.textContent = hideEmptyNow ? 'Бүх үеийг харуулах' : 'Хоосон үеийг нуух';
       emptyToggleBtn.onclick = () => {
-        hideEmptyEras = !hideEmptyEras;
-        try { localStorage.setItem('ma_hide_empty_eras', hideEmptyEras ? '1' : '0'); } catch (_) {}
+        const nextVal = !isHideEmptyErasActive();
+        hideEmptyErasOverride = nextVal;
+        try { localStorage.setItem('ma_hide_empty_eras', nextVal ? '1' : '0'); } catch (_) {}
         renderEncyclopedia();
       };
     }
@@ -5874,7 +5975,7 @@ body.drawer-open-lock { overflow: hidden; }
     } else {
       const eraItems = sortedEras
         .map(e => ({ e, cnt: db.articles.filter(a => a.era === e.name).length }))
-        .filter(({ e, cnt }) => !hideEmptyEras || cnt > 0 || activeEraFilter === e.name);
+        .filter(({ e, cnt }) => !hideEmptyNow || cnt > 0 || activeEraFilter === e.name);
       const bmList = getBookmarks();
       eraList.innerHTML =
         `<li><a class="sidebar-link ma-bm-link ${bookmarksOnlyFilter ? 'active' : ''}" data-bm="1">★ Хадгалсан (${bmList.length})</a></li>` +
@@ -6019,18 +6120,26 @@ body.drawer-open-lock { overflow: hidden; }
             const imgStyle = getCardImgStyle(a);
             const saved = isBookmarked(a.slug);
             const showCropBtn = isAdmin() && Boolean(thumb);
+            const shortEra = getShortEraLabel(a.era);
+            const excerpt = cleanExcerpt(a.body, 115);
+            const dateRange = getCardDateRange(a);
+            const readTime = calcReadingTime(a.body);
             return `
-            <a href="#article/${encodeURIComponent(a.slug)}" class="ma-card">
+            <a href="#article/${encodeURIComponent(a.slug)}" class="ma-card" data-card-era="${escHtml(a.era || '')}">
               <button type="button" class="ma-card-bookmark ${saved ? 'saved' : ''}" data-bm-slug="${escHtml(a.slug)}" title="${saved ? 'Хадгалсан' : 'Хадгалах'}" aria-label="${saved ? 'Хадгалсан' : 'Хадгалах'}">${saved ? '★' : '☆'}</button>
               ${showCropBtn ? `<button type="button" class="ma-card-crop-btn" data-crop-id="${escHtml(a.id)}" title="Зураг таслах / байрлал засах" aria-label="Зураг таслах">✂</button>` : ''}
               ${thumb
-                ? `<div class="ma-card-thumb-wrap"><img src="${escHtml(thumb)}" alt="${escHtml(a.title)}" class="ma-card-thumb" style="${imgStyle}" loading="lazy"></div>`
-                : `<div class="ma-card-thumb-fallback" data-art-card-thumb="${escHtml(a.slug)}" data-img-pos="${escHtml(imgPos)}" aria-hidden="true">📜</div>`}
+                ? `<div class="ma-card-thumb-wrap"><img src="${escHtml(thumb)}" alt="${escHtml(a.title)}" class="ma-card-thumb" data-era="${escHtml(a.era || '')}" style="${imgStyle}" loading="lazy"></div>`
+                : `<div class="ma-card-thumb-fallback" data-art-card-thumb="${escHtml(a.slug)}" data-img-pos="${escHtml(imgPos)}" aria-hidden="true">${getEraFallbackSvg(a.era)}</div>`}
               <div class="ma-card-body">
                 <div class="ma-card-title">${escHtml(a.title)}</div>
+                ${excerpt ? `<p class="ma-card-excerpt">${escHtml(excerpt)}</p>` : ''}
                 <div class="ma-card-meta">
-                  ${a.era ? `<span class="era-badge">${escHtml(a.era)}</span>` : ''}
-                  ${a.year !== null && a.year !== undefined && a.year !== '' ? `<span class="year-badge ma-year-nowrap" style="white-space:nowrap;flex-shrink:0;">${formatYear(a.year)}</span>` : ''}
+                  ${a.era ? `<span class="era-badge" title="${escHtml(a.era)}">${escHtml(shortEra)}</span>` : ''}
+                </div>
+                <div class="ma-card-footer">
+                  <span class="ma-card-date">${escHtml(dateRange || '-')}</span>
+                  <span class="ma-card-readtime">${escHtml(readTime)}</span>
                 </div>
               </div>
             </a>`;
@@ -6095,8 +6204,10 @@ body.drawer-open-lock { overflow: hidden; }
           const fb = document.createElement('div');
           fb.className = 'ma-card-thumb-fallback';
           fb.setAttribute('aria-hidden', 'true');
-          fb.textContent = '📜';
-          img.replaceWith(fb);
+          fb.innerHTML = getEraFallbackSvg(img.dataset.era || '');
+          const wrap = img.closest('.ma-card-thumb-wrap');
+          if (wrap) wrap.replaceWith(fb);
+          else img.replaceWith(fb);
         };
       });
       mainEl.querySelectorAll('.ma-spotlight-img').forEach(img => {
