@@ -2997,6 +2997,16 @@ body.lg-scrolled .topbar {
               <input type="text" class="form-control" id="af-img-pos" value="center 12%" placeholder="center 12%">
             </div>
           </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Картны нүүр зургийн URL (тусад нь, хоосон бол Infobox зураг ашиглана)</label>
+              <input type="url" class="form-control" id="af-card-img" placeholder="https://...">
+            </div>
+            <div class="form-group">
+              <label>Картны фокус (object-position)</label>
+              <input type="text" class="form-control" id="af-card-img-pos" value="center 20%" placeholder="center 20%">
+            </div>
+          </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">
             <div>
               <label>Төрийн далбаа (зургийн URL)</label>
@@ -5210,6 +5220,7 @@ body.lg-scrolled .topbar {
 
   function getArticleThumb(a) {
     if (!a) return '';
+    if (a.cardImage) return a.cardImage;
     if (a.infoboxImage) return a.infoboxImage;
     if (a.image) return a.image;
     if (a.thumbnail) return a.thumbnail;
@@ -7368,6 +7379,8 @@ body.lg-scrolled .topbar {
     document.getElementById('admin-article-form').reset();
     document.getElementById('af-id').value = '';
     if (document.getElementById('af-img-pos')) document.getElementById('af-img-pos').value = 'center 12%';
+    if (document.getElementById('af-card-img')) document.getElementById('af-card-img').value = '';
+    if (document.getElementById('af-card-img-pos')) document.getElementById('af-card-img-pos').value = 'center 20%';
     document.getElementById('kv-builder').innerHTML = '';
     document.getElementById('af-preview').style.display = 'none';
     document.getElementById('af-body').style.display = 'block';
@@ -7431,6 +7444,8 @@ body.lg-scrolled .topbar {
       infoboxImage: document.getElementById('af-img').value.trim(),
       infoboxCaption: document.getElementById('af-img-cap').value.trim(),
       imagePosition: (document.getElementById('af-img-pos')?.value || '').trim() || 'center 12%',
+      cardImage: (document.getElementById('af-card-img')?.value || '').trim(),
+      cardImagePosition: (document.getElementById('af-card-img-pos')?.value || '').trim() || 'center 20%',
       flagUrl: (document.getElementById('af-flag')?.value || '').trim(),
       emblemUrl: (document.getElementById('af-emblem')?.value || '').trim(),
       prevId: document.getElementById('af-prev').value,
@@ -7602,6 +7617,8 @@ body.lg-scrolled .topbar {
         document.getElementById('af-img').value = a.infoboxImage || '';
         document.getElementById('af-img-cap').value = a.infoboxCaption || '';
         if (document.getElementById('af-img-pos')) document.getElementById('af-img-pos').value = a.imagePosition || 'center 12%';
+        if (document.getElementById('af-card-img')) document.getElementById('af-card-img').value = a.cardImage || '';
+        if (document.getElementById('af-card-img-pos')) document.getElementById('af-card-img-pos').value = a.cardImagePosition || 'center 20%';
         if (document.getElementById('af-flag')) document.getElementById('af-flag').value = a.flagUrl || '';
         if (document.getElementById('af-emblem')) document.getElementById('af-emblem').value = a.emblemUrl || '';
         document.getElementById('af-prev').value = a.prevId || '';
