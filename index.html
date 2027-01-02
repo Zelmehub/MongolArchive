@@ -596,7 +596,7 @@ body.lg-scrolled .topbar {
 /* ---------- 6. Main Views & Encyclopedia 3-Column Layout ---------- */
 .app-main {
   position: relative;
-  z-index: 1;
+  z-index: auto;
   min-height: calc(100vh - var(--nav-h));
   padding-top: var(--nav-h);
   display: flex;
@@ -1535,7 +1535,7 @@ body.lg-scrolled .topbar {
 .empty-state { text-align: center; padding: 48px 20px; color: var(--text-muted); }
 .empty-icon { font-size: 38px; margin-bottom: 10px; opacity: 0.7; }
 
-.drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); z-index: 940; display: none; }
+.drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.38); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); z-index: 940; display: none; }
 .drawer-backdrop.open { display: block; }
 
 /* Back-to-Top Floating Glass Button */
@@ -1701,7 +1701,7 @@ body.lg-scrolled .topbar {
   .infobox-nav button { min-height: 44px; }
   .pdf-print-btn { min-height: 44px; }
   .ma-card-grid { grid-template-columns: 1fr; gap: 10px; }
-  .ma-card { padding: 14px 16px; min-height: 52px; }
+  .ma-card { padding: 0; min-height: 52px; }
 
   /* Slide-in Left Drawers */
   .wiki-sidebar, .chat-sidebar {
@@ -2208,12 +2208,17 @@ body.lg-scrolled .topbar {
     max-height: none;
     height: calc(100dvh - var(--nav-h));
     border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-    z-index: 990;
+    z-index: 995;
+    background: var(--surface, #ffffff);
+    box-shadow: 10px 0 36px rgba(0, 0, 0, 0.22);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-105%);
     transition: transform 0.24s var(--ease-apple);
     -webkit-overflow-scrolling: touch;
   }
-  .wiki-sidebar.drawer-open { transform: translateX(0); }
+  .wiki-sidebar.drawer-open { transform: translateX(0); pointer-events: auto; }
   .mobile-drawer-nav {
     display: flex;
     flex-direction: column;
