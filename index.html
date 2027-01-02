@@ -5470,12 +5470,73 @@ body.drawer-open-lock { overflow: hidden; }
   }
 
   function cleanExcerpt(raw, maxLen = 180) {
-    const txt = stripHtml(String(raw || ''))
+    let s = String(raw || '');
+    if (!s.trim()) return '';
+    // For full-text word counting callers (large maxLen), keep full stripped text
+    if (maxLen >= 5000) {
+      const full = stripHtml(s)
+        .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2')
+        .replace(/\[\[([^\]]+)\]\]/g, '$1')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/\*([^*]+)\*/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return full;
+    }
+    // Remove HTML headings, figures, tables, scripts/styles before splitting lines
+    s = s
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<h[1-6][^>]*>[\s\S]*?<\/h[1-6]>/gi, '\n')
+      .replace(/<figure[^>]*>[\s\S]*?<\/figure>/gi, '\n')
+      .replace(/<table[^>]*>[\s\S]*?<\/table>/gi, '\n')
+      .replace(/<li[^>]*>[\s\S]*?<\/li>/gi, '\n')
+      .replace(/<\/?(p|div|br|blockquote|hr|ul|ol)[^>]*>/gi, '\n');
+    const lines = stripHtml(s).split(/\r?\n/);
+    const cleanInline = (line) => line
       .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2')
       .replace(/\[\[([^\]]+)\]\]/g, '$1')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '$1')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/__([^_]+)__/g, '$1')
+      .replace(/\*([^*]+)\*/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
       .replace(/\s+/g, ' ')
       .trim();
-    return txt.length > maxLen ? txt.slice(0, maxLen) + '...' : txt;
+
+    const isSkippable = (rawLine) => {
+      const t = rawLine.trim();
+      if (!t) return true;
+      if (/^#{1,6}\s+/.test(t)) return true; // Markdown headings
+      if (/^={2,}/.test(t)) return true; // Wiki headings == ... ==
+      if (/^([-*_]\s*){3,}$/.test(t)) return true; // Horizontal rules
+      if (/^(\*|-|\+|•)\s+/.test(t)) return true; // Bullet lists
+      if (/^\d+[.)]\s+/.test(t)) return true; // Numbered lists
+      if (/^\|/.test(t)) return true; // Markdown table rows
+      if (/^>/.test(t)) return true; // Blockquote metadata
+      if (/^\*{2}[^*]+:?\*{2}(\s*:|\s|$)/.test(t)) return true; // Bold metadata lines (**Оршин тогтносон хугацаа:**)
+      return false;
+    };
+
+    let candidate = '';
+    for (const ln of lines) {
+      if (isSkippable(ln)) continue;
+      const cleaned = cleanInline(ln);
+      if (cleaned.length >= 25) {
+        candidate = cleaned;
+        break;
+      }
+      if (!candidate && cleaned.length > 0) candidate = cleaned;
+    }
+    if (!candidate) {
+      candidate = cleanInline(stripHtml(String(raw || '')));
+    }
+    if (candidate.length > maxLen) {
+      const cut = candidate.slice(0, maxLen);
+      const lastSpace = cut.lastIndexOf(' ');
+      return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).trim() + '...';
+    }
+    return candidate;
   }
 
   function getShortEraLabel(era) {
