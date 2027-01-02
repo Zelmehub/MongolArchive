@@ -2086,6 +2086,7 @@ body.drawer-open-lock { overflow: hidden; }
 
 /* Mobile Drawer Main Navigation (hidden on desktop >= 1024px) */
 .mobile-drawer-nav { display: none; }
+.mobile-nav-drawer { display: none; }
 
 /* Floating Mobile TOC Button & Slide-up Sheet */
 #btn-floating-toc {
@@ -2221,6 +2222,64 @@ body.drawer-open-lock { overflow: hidden; }
     padding: 10px 14px;
     border-radius: var(--radius-sm);
     flex: 0 0 auto;
+  }
+  .mobile-nav-drawer {
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    bottom: 0;
+    height: calc(100dvh - var(--nav-h));
+    width: min(280px, 84vw);
+    z-index: 1030;
+    background: var(--surface, #ffffff);
+    border-right: 0.5px solid var(--separator);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    box-shadow: 10px 0 36px rgba(0, 0, 0, 0.22);
+    padding: 14px 12px calc(32px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    transform: translateX(-105%);
+    transition: transform 0.24s var(--ease-apple);
+    pointer-events: none;
+  }
+  .mobile-nav-drawer.drawer-open {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+  .mobile-nav-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 6px 10px;
+    border-bottom: 0.5px solid var(--separator);
+    margin-bottom: 4px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .mobile-nav-drawer button[data-mnav-view] {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .mobile-nav-drawer button[data-mnav-view].active {
+    background: var(--primary-soft);
+    color: var(--primary);
   }
   .hamburger {
     display: inline-flex;
@@ -8258,15 +8317,36 @@ body.drawer-open-lock { overflow: hidden; }
     hb?.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     document.body.classList.toggle('drawer-open-lock', !!isOpen);
   };
+  const syncMobileNavActive = () => {
+    const activeId = document.querySelector('.view-section.active')?.id || '';
+    const activeName = activeId.replace(/^view-/, '');
+    document.querySelectorAll('#mobile-nav-drawer button[data-mnav-view]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mnavView === activeName);
+    });
+  };
   const closeAllMobileDrawers = () => {
     document.getElementById('wiki-sidebar')?.classList.remove('drawer-open');
     document.getElementById('chat-sidebar')?.classList.remove('drawer-open');
     document.getElementById('chat-members')?.classList.remove('drawer-open');
+    document.getElementById('mobile-nav-drawer')?.classList.remove('drawer-open');
     document.getElementById('nav-tabs')?.classList.remove('mobile-open');
     syncMobileDrawerState(false);
   };
   window.closeDrawers = closeAllMobileDrawers;
   window.syncMobileDrawerState = syncMobileDrawerState;
+
+  document.addEventListener('click', (e) => {
+    const mBtn = e.target.closest?.('#mobile-nav-drawer button[data-mnav-view]');
+    if (mBtn) {
+      const v = mBtn.dataset.mnavView;
+      closeAllMobileDrawers();
+      if (v) switchView(v);
+      return;
+    }
+    if (e.target.closest?.('#btn-close-mobile-nav-drawer')) {
+      closeAllMobileDrawers();
+    }
+  });
 
   const hbBtn = document.getElementById('btn-hamburger');
   if (hbBtn) {
@@ -8277,20 +8357,23 @@ body.drawer-open-lock { overflow: hidden; }
       const active = document.querySelector('.view-section.active')?.id;
       const target = active === 'view-encyclopedia'
         ? document.getElementById('wiki-sidebar')
-        : (active === 'view-chat' ? document.getElementById('chat-sidebar') : document.getElementById('nav-tabs'));
-      const cls = target && target.id === 'nav-tabs' ? 'mobile-open' : 'drawer-open';
+        : (active === 'view-chat'
+          ? document.getElementById('chat-sidebar')
+          : document.getElementById('mobile-nav-drawer'));
       const anyOpen =
         document.getElementById('wiki-sidebar')?.classList.contains('drawer-open') ||
         document.getElementById('chat-sidebar')?.classList.contains('drawer-open') ||
         document.getElementById('chat-members')?.classList.contains('drawer-open') ||
+        document.getElementById('mobile-nav-drawer')?.classList.contains('drawer-open') ||
         document.getElementById('nav-tabs')?.classList.contains('mobile-open');
-      if (anyOpen && (!target || target.classList.contains(cls))) {
+      if (anyOpen && (!target || target.classList.contains('drawer-open'))) {
         closeAllMobileDrawers();
         return;
       }
       closeAllMobileDrawers();
+      syncMobileNavActive();
       if (target) {
-        target.classList.add(cls);
+        target.classList.add('drawer-open');
         syncMobileDrawerState(true);
       }
     };
@@ -8326,6 +8409,17 @@ body.drawer-open-lock { overflow: hidden; }
 })();
 </script>
 <div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Үндсэн цэс">
+  <div class="mobile-nav-drawer-head">
+    <span>Үндсэн цэс</span>
+    <button type="button" class="modal-close" id="btn-close-mobile-nav-drawer" aria-label="Хаах">&times;</button>
+  </div>
+  <button type="button" data-mnav-view="encyclopedia">Нэвтэрхий толь</button>
+  <button type="button" data-mnav-view="timeline">Он цагийн хэлхээс</button>
+  <button type="button" data-mnav-view="map">Түүхэн газрын зураг</button>
+  <button type="button" data-mnav-view="quiz">Түүхэн сорил</button>
+  <button type="button" data-mnav-view="chat">Хэлэлцүүлэг</button>
+</aside>
 <button type="button" id="btn-floating-toc" aria-label="Агуулга">☰ Агуулга</button>
 <div id="mobile-toc-sheet" role="dialog" aria-modal="true" aria-label="Агуулга">
   <div class="mobile-toc-panel">
