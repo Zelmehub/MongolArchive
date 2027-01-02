@@ -326,7 +326,7 @@ button:active:not(:disabled),
   left: 0;
   right: 0;
   width: 100%;
-  z-index: 1000;
+  z-index: 1050;
   height: var(--nav-h);
   display: flex;
   align-items: center;
@@ -342,19 +342,25 @@ body.lg-scrolled .topbar {
 
 .hamburger {
   display: none;
-  width: 38px;
-  height: 38px;
+  position: relative;
+  z-index: 1051;
+  width: 40px;
+  height: 40px;
   border: none;
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text);
-  font-size: 18px;
+  font-size: 20px;
   cursor: pointer;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: background 0.15s var(--ease-apple);
 }
 .hamburger:hover { background: var(--surface-alt); }
+.hamburger:active { background: var(--surface-alt); transform: scale(0.95); }
 
 .brand {
   display: flex;
@@ -1535,8 +1541,9 @@ body.lg-scrolled .topbar {
 .empty-state { text-align: center; padding: 48px 20px; color: var(--text-muted); }
 .empty-icon { font-size: 38px; margin-bottom: 10px; opacity: 0.7; }
 
-.drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.38); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); z-index: 940; display: none; }
+.drawer-backdrop { position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.38); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); z-index: 1020; display: none; }
 .drawer-backdrop.open { display: block; }
+body.drawer-open-lock { overflow: hidden; }
 
 /* Back-to-Top Floating Glass Button */
 .btn-top {
@@ -1708,16 +1715,22 @@ body.lg-scrolled .topbar {
     position: fixed;
     top: var(--nav-h);
     left: 0;
-    bottom: calc(var(--bottom-nav-h) + 12px + env(safe-area-inset-bottom, 0px));
-    width: min(280px, 82vw);
+    bottom: 0;
+    height: calc(100dvh - var(--nav-h));
+    width: min(290px, 84vw);
     max-height: none;
     border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-    z-index: 955;
+    z-index: 1030;
+    background: var(--surface, #ffffff);
+    box-shadow: 10px 0 36px rgba(0, 0, 0, 0.22);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-105%);
     transition: transform 0.24s var(--ease-apple);
     -webkit-overflow-scrolling: touch;
   }
-  .wiki-sidebar.drawer-open, .chat-sidebar.drawer-open { transform: translateX(0); }
+  .wiki-sidebar.drawer-open, .chat-sidebar.drawer-open { transform: translateX(0); pointer-events: auto; }
   .sidebar-link { min-height: 42px; }
 
   /* Slide-in Right Chat Members Drawer */
@@ -1727,16 +1740,21 @@ body.lg-scrolled .topbar {
     position: fixed;
     top: var(--nav-h);
     right: 0;
-    bottom: calc(var(--bottom-nav-h) + 12px + env(safe-area-inset-bottom, 0px));
+    bottom: 0;
+    height: calc(100dvh - var(--nav-h));
     width: min(260px, 80vw);
     max-height: none;
     border-radius: var(--radius-lg) 0 0 var(--radius-lg);
-    z-index: 955;
+    z-index: 1030;
+    background: var(--surface, #ffffff);
+    box-shadow: -10px 0 36px rgba(0, 0, 0, 0.22);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     transform: translateX(105%);
     transition: transform 0.24s var(--ease-apple);
     -webkit-overflow-scrolling: touch;
   }
-  .chat-members.drawer-open { transform: translateX(0); }
+  .chat-members.drawer-open { transform: translateX(0); pointer-events: auto; }
 
   .timeline-container { padding: 16px 12px 32px; }
   .timeline-spine { padding-left: 22px; }
@@ -2164,14 +2182,46 @@ body.lg-scrolled .topbar {
     min-height: 100vh;
     max-width: 100vw;
     overflow-y: auto;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   .app-main, .view-section {
     max-width: 100vw;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   .app-main { padding-bottom: 24px; }
   .nav-tabs { display: none; }
+  .nav-tabs.mobile-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    bottom: 0;
+    height: calc(100dvh - var(--nav-h));
+    width: min(280px, 84vw);
+    margin: 0;
+    padding: 14px 12px calc(32px + env(safe-area-inset-bottom, 0px));
+    gap: 6px;
+    background: var(--surface, #ffffff);
+    border-right: 0.5px solid var(--separator);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    box-shadow: 10px 0 36px rgba(0, 0, 0, 0.22);
+    z-index: 1030;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .nav-tabs.mobile-open .nav-tab {
+    width: 100%;
+    min-height: 44px;
+    font-size: 15px;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    flex: 0 0 auto;
+  }
   .hamburger {
     display: inline-flex;
     width: 40px;
@@ -2208,7 +2258,7 @@ body.lg-scrolled .topbar {
     max-height: none;
     height: calc(100dvh - var(--nav-h));
     border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-    z-index: 995;
+    z-index: 1030;
     background: var(--surface, #ffffff);
     box-shadow: 10px 0 36px rgba(0, 0, 0, 0.22);
     overflow-y: auto;
@@ -8201,12 +8251,50 @@ body.lg-scrolled .topbar {
     switchView('encyclopedia');
   };
 
-  document.getElementById('btn-hamburger').onclick = () => {
-    const active = document.querySelector('.view-section.active')?.id;
-    if (active === 'view-encyclopedia') document.getElementById('wiki-sidebar').classList.toggle('drawer-open');
-    else if (active === 'view-chat') document.getElementById('chat-sidebar').classList.toggle('drawer-open');
-    else document.getElementById('nav-tabs').classList.toggle('mobile-open');
+  const syncMobileDrawerState = (isOpen) => {
+    const bd = document.getElementById('drawer-backdrop');
+    const hb = document.getElementById('btn-hamburger');
+    bd?.classList.toggle('open', !!isOpen);
+    hb?.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    document.body.classList.toggle('drawer-open-lock', !!isOpen);
   };
+  const closeAllMobileDrawers = () => {
+    document.getElementById('wiki-sidebar')?.classList.remove('drawer-open');
+    document.getElementById('chat-sidebar')?.classList.remove('drawer-open');
+    document.getElementById('chat-members')?.classList.remove('drawer-open');
+    document.getElementById('nav-tabs')?.classList.remove('mobile-open');
+    syncMobileDrawerState(false);
+  };
+  window.closeDrawers = closeAllMobileDrawers;
+  window.syncMobileDrawerState = syncMobileDrawerState;
+
+  const hbBtn = document.getElementById('btn-hamburger');
+  if (hbBtn) {
+    hbBtn.setAttribute('aria-expanded', 'false');
+    hbBtn.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const active = document.querySelector('.view-section.active')?.id;
+      const target = active === 'view-encyclopedia'
+        ? document.getElementById('wiki-sidebar')
+        : (active === 'view-chat' ? document.getElementById('chat-sidebar') : document.getElementById('nav-tabs'));
+      const cls = target && target.id === 'nav-tabs' ? 'mobile-open' : 'drawer-open';
+      const anyOpen =
+        document.getElementById('wiki-sidebar')?.classList.contains('drawer-open') ||
+        document.getElementById('chat-sidebar')?.classList.contains('drawer-open') ||
+        document.getElementById('chat-members')?.classList.contains('drawer-open') ||
+        document.getElementById('nav-tabs')?.classList.contains('mobile-open');
+      if (anyOpen && (!target || target.classList.contains(cls))) {
+        closeAllMobileDrawers();
+        return;
+      }
+      closeAllMobileDrawers();
+      if (target) {
+        target.classList.add(cls);
+        syncMobileDrawerState(true);
+      }
+    };
+  }
 
   document.querySelectorAll('[data-close]').forEach(btn => {
     btn.onclick = () => closeModal(btn.dataset.close);
@@ -8294,19 +8382,16 @@ body.lg-scrolled .topbar {
   // 2. Mobile Drawer Backdrop (tap outside to close)
   const backdrop = document.getElementById('drawer-backdrop');
   const closeDrawers = () => {
-    document.getElementById('wiki-sidebar')?.classList.remove('drawer-open');
-    document.getElementById('chat-sidebar')?.classList.remove('drawer-open');
-    document.getElementById('chat-members')?.classList.remove('drawer-open');
-    backdrop?.classList.remove('open');
+    if (typeof window.closeDrawers === 'function') window.closeDrawers();
+    else {
+      document.getElementById('wiki-sidebar')?.classList.remove('drawer-open');
+      document.getElementById('chat-sidebar')?.classList.remove('drawer-open');
+      document.getElementById('chat-members')?.classList.remove('drawer-open');
+      document.getElementById('nav-tabs')?.classList.remove('mobile-open');
+      backdrop?.classList.remove('open');
+      document.body.classList.remove('drawer-open-lock');
+    }
   };
-  document.getElementById('btn-hamburger')?.addEventListener('click', () => {
-    setTimeout(() => {
-      const open =
-        document.getElementById('wiki-sidebar')?.classList.contains('drawer-open') ||
-        document.getElementById('chat-sidebar')?.classList.contains('drawer-open');
-      backdrop?.classList.toggle('open', !!open);
-    }, 0);
-  });
   backdrop?.addEventListener('click', closeDrawers);
   document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', closeDrawers));
 
